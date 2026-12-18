@@ -5,133 +5,135 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cashelock — Personal Finance</title>
 <meta name="description" content="Track spending offline. No account, no ads — your data stays on your phone.">
-<meta name="theme-color" content="#f3f0ea" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0e0d0b" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0e0d0b">
 <link rel="icon" href="../assets/favicon.png">
 <link rel="alternate" hreflang="az" href="../">
 <link rel="alternate" hreflang="en" href="./">
 <link rel="stylesheet" href="../assets/site.css">
+<script type="module" src="../assets/scene.js"></script>
+<script type="module" src="../assets/demo.js"></script>
 </head>
 <body>
-<div class="wrap">
-  <header class="top">
+<canvas id="scene" aria-hidden="true"></canvas>
+
+<header class="top">
+  <div class="wrap">
     <a class="brand" href="./"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>Cashelock</a>
     <nav aria-label="Main">
+      <a href="#try">Try it</a>
       <a href="../privacy/#en">Privacy</a>
       <a href="../" lang="az" hreflang="az">Azərbaycanca</a>
     </nav>
-  </header>
+  </div>
+</header>
 
-  <main>
-    <div class="hero">
-      <div>
-        <h1>Your money ledger stays on your phone.</h1>
-        <p class="lede">Cashelock is a plain ledger for spending, budgets and savings. It needs no sign-up, shows no ads, and sends your records nowhere.</p>
+<main>
+  <section class="stop" data-pose="hero" data-shot="1-dashboard">
+    <div class="wrap"><div class="copy">
+      <h1>Your money ledger stays on your phone.</h1>
+      <p class="lede">Cashelock is a ledger for spending, budgets and savings. It needs no sign-up, shows no ads, and sends your records nowhere.</p>
+      <p class="actions"><a class="btn" href="#try">Try the app here</a> <a href="../privacy/#en">Privacy policy</a></p>
+      <p class="hint mouse">Grab a phone with the mouse to turn it. Scroll down.</p>
+      <p class="hint touch">Scroll down.</p>
+      <img class="fallback" src="../assets/shots/dark-1-dashboard.webp" width="660" height="1320" alt="The Cashelock home screen: total balance, wallets and spending analytics">
+    </div></div>
+  </section>
 
-        <div class="wire">
-          <table>
-            <caption>Everything the app sends over the internet</caption>
-            <thead>
-              <tr><th scope="col">Request</th><th scope="col">About you</th></tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><span class="host">www.cbar.az/currencies</span><span class="why">The Central Bank of Azerbaijan's official rate bulletin</span></td>
-                <td class="zero" data-label="About you"><span>nothing</span></td>
-              </tr>
-              <tr>
-                <td><span class="host">open.er-api.com/v6/latest/USD</span><span class="why">A fallback source for days the bulletin is not published</span></td>
-                <td class="zero" data-label="About you"><span>nothing</span></td>
-              </tr>
-            </tbody>
-            <tfoot>
-              <tr><td colspan="2"><strong>The list ends here.</strong> No analytics, no crash tracking, no advertising ID.</td></tr>
-            </tfoot>
-          </table>
-        </div>
+  <section class="stop" data-pose="right" data-shot="1-dashboard">
+    <div class="wrap"><div class="copy">
+      <h2>Every wallet on one screen</h2>
+      <p>Cash, bank card, savings and credit card. Your total balance and this month's income and spending show as soon as you open the app.</p>
+      <ul>
+        <li><b>Each wallet in its own currency</b><span>A cross-currency transfer records both sides separately.</span></li>
+        <li><b>Official rates</b><span>Conversion uses the Central Bank of Azerbaijan's official bulletin.</span></li>
+      </ul>
+    </div></div>
+  </section>
 
-        <p class="status"><span class="soon">For Android, coming soon to Google Play</span> <a href="../privacy/#en">Read the privacy policy</a></p>
-      </div>
-
-      <figure class="phone">
-        <picture>
-          <source srcset="../assets/shots/dark-1-dashboard.webp" media="(prefers-color-scheme: dark)">
-          <img src="../assets/shots/light-1-dashboard.webp" width="660" height="1320" alt="The Cashelock home screen in Azerbaijani: total balance, wallets and spending analytics">
-        </picture>
-      </figure>
-    </div>
-
-    <section aria-labelledby="does">
-      <h2 id="does">What you can do</h2>
-      <ul class="does">
-        <li><b>Wallets</b><span>Cash, bank card, savings and credit card. Each one in its own currency.</span></li>
-        <li><b>Expenses, income and transfers</b><span>15 categories. A cross-currency transfer records both sides separately.</span></li>
-        <li><b>Budgets</b><span>Weekly, monthly or yearly, with an alert as you approach the limit.</span></li>
+  <section class="stop to-right" data-pose="left" data-shot="2-budgets">
+    <div class="wrap"><div class="copy">
+      <h2>A budget warns you before the limit</h2>
+      <p>Set a weekly, monthly or yearly budget. Each row shows how much you have spent and how much is left.</p>
+      <ul>
         <li><b>Savings goals and debts</b><span>See how much you have put aside and how much is left.</span></li>
         <li><b>Subscriptions</b><span>Recurring payments are applied automatically when they fall due.</span></li>
-        <li><b>Calendar and analytics</b><span>See which day and which category your money went to.</span></li>
+      </ul>
+    </div></div>
+  </section>
+
+  <section class="stop" data-pose="right" data-shot="4-analytics">
+    <div class="wrap"><div class="copy">
+      <h2>Where the money goes</h2>
+      <p>A category breakdown and a spending trend. Look by week, month, quarter or year.</p>
+      <ul>
+        <li><b>15 categories</b><span>Expenses, income and transfers are counted separately.</span></li>
+        <li><b>Calendar</b><span>Shows how much you spent on each day.</span></li>
+      </ul>
+    </div></div>
+  </section>
+
+  <section class="stop to-right" data-pose="left" data-shot="5-add-expense">
+    <div class="wrap"><div class="copy">
+      <h2>Record an expense in a few taps</h2>
+      <p>Amount, wallet, category. You can type the amount with a comma too: 7,25.</p>
+      <ul>
         <li><b>Receipt scanner</b><span>Amount, merchant and date are read on the phone itself. The photo goes nowhere.</span></li>
         <li><b>Lock</b><span>PIN, fingerprint or face.</span></li>
       </ul>
-    </section>
+    </div></div>
+  </section>
 
-    <section class="screens" aria-labelledby="screens">
-      <div class="shots-head">
-        <h2 id="screens">Screens</h2>
-        <div class="mode" role="radiogroup" aria-label="Screenshot mode">
-          <input type="radio" name="mode" id="mode-light" checked><label for="mode-light">Light</label>
-          <input type="radio" name="mode" id="mode-dark"><label for="mode-dark">Dark</label>
+  <section class="stop" data-pose="flat" data-shot="6-settings">
+    <div class="wrap"><div class="copy">
+      <h2>Everything the app sends over the internet</h2>
+      <p>Your records are stored encrypted on the phone; the key is held in the Android Keystore. We run no servers. Only these two requests reach the network.</p>
+      <div class="wire">
+        <table>
+          <thead><tr><th scope="col">Request</th><th scope="col">About you</th></tr></thead>
+          <tbody>
+            <tr><td><span class="host">www.cbar.az/currencies</span><span class="why">The Central Bank of Azerbaijan's official rate bulletin</span></td><td class="zero" data-label="About you"><span>nothing</span></td></tr>
+            <tr><td><span class="host">open.er-api.com/v6/latest/USD</span><span class="why">A fallback source for days the bulletin is not published</span></td><td class="zero" data-label="About you"><span>nothing</span></td></tr>
+          </tbody>
+          <tfoot><tr><td colspan="2"><strong>The list ends here.</strong> No analytics, no crash tracking, no advertising ID.</td></tr></tfoot>
+        </table>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="stop try" id="try" data-pose="away">
+    <div class="wrap"><div class="try-grid">
+      <div class="copy">
+        <h2>Try the app here</h2>
+        <p>This is the app itself, running in your browser. Create a wallet, add an expense, set a budget.</p>
+        <p class="note">Demo records stay in this browser only. Encryption, biometric lock and the receipt scanner work only in the Android app.</p>
+        <div class="pick" role="radiogroup" aria-label="Phone frame">
+          <input type="radio" name="frame" id="frame-android" checked><label for="frame-android">Android</label>
+          <input type="radio" name="frame" id="frame-ios"><label for="frame-ios">iPhone</label>
+        </div>
+        <p class="note">The frame is only a look. The app is available for Android only.</p>
+        <button class="linkbtn" id="demo-restart" type="button" hidden>Reload the demo</button>
+      </div>
+      <div class="device">
+        <div class="glass">
+          <span class="cut" aria-hidden="true"></span>
+          <div class="poster">
+            <img src="../assets/shots/dark-1-dashboard.webp" width="660" height="1320" alt="" loading="lazy">
+            <button class="btn" id="demo-start" type="button">Start the demo</button>
+          </div>
+          <iframe id="demo-frame" title="Cashelock demo" data-src="../app/" hidden></iframe>
         </div>
       </div>
-      <ul class="shots">
-        <li>
-          <img class="light" src="../assets/shots/light-1-dashboard.webp" width="660" height="1320" loading="lazy" alt="Home screen, light mode">
-          <img class="dark" src="../assets/shots/dark-1-dashboard.webp" width="660" height="1320" loading="lazy" alt="Home screen, dark mode">
-          <p>Balance and wallets</p>
-        </li>
-        <li>
-          <img class="light" src="../assets/shots/light-2-budgets.webp" width="660" height="1320" loading="lazy" alt="Budgets screen, light mode">
-          <img class="dark" src="../assets/shots/dark-2-budgets.webp" width="660" height="1320" loading="lazy" alt="Budgets screen, dark mode">
-          <p>Budgets</p>
-        </li>
-        <li>
-          <img class="light" src="../assets/shots/light-4-analytics.webp" width="660" height="1320" loading="lazy" alt="Analytics screen, light mode">
-          <img class="dark" src="../assets/shots/dark-4-analytics.webp" width="660" height="1320" loading="lazy" alt="Analytics screen, dark mode">
-          <p>Analytics</p>
-        </li>
-        <li>
-          <img class="light" src="../assets/shots/light-5-add-expense.webp" width="660" height="1320" loading="lazy" alt="Add expense screen, light mode">
-          <img class="dark" src="../assets/shots/dark-5-add-expense.webp" width="660" height="1320" loading="lazy" alt="Add expense screen, dark mode">
-          <p>Add an expense</p>
-        </li>
-      </ul>
-    </section>
+    </div></div>
+  </section>
+</main>
 
-    <section aria-labelledby="keeps">
-      <h2 id="keeps">How your records are protected</h2>
-      <div class="keeps">
-        <div>
-          <h3>Encrypted, on the device only</h3>
-          <p>Everything you enter is stored encrypted on your phone. The key is generated on the device and held in the Android Keystore. We run no servers, so we cannot see your data.</p>
-        </div>
-        <div>
-          <h3>Kept out of cloud backup</h3>
-          <p>The app prevents your financial records from being copied into Google's cloud backup. You make your own backup, as an encrypted export file.</p>
-        </div>
-        <div>
-          <h3>Calculated in whole minor units</h3>
-          <p>Amounts are calculated in whole minor units, not fractions, so rounding errors cannot build up. A later change in exchange rates never rewrites past balances.</p>
-        </div>
-      </div>
-    </section>
-
-    <section aria-labelledby="langs">
-      <h2 id="langs">Four languages</h2>
-      <p class="langs">Azerbaijani, English, Russian and Turkish.</p>
-      <p>Dates and number formats follow the language you choose. You can type an amount with a comma too: 7,25.</p>
-    </section>
-  </main>
-</div>
+<section class="end">
+  <div class="wrap">
+    <p class="langs">Azerbaijani, English, Russian and Turkish.</p>
+    <p>Dates and number formats follow the language you choose. Light and dark mode follow your system setting, or pick one yourself.</p>
+    <p>For Android, coming soon to Google Play.</p>
+  </div>
+</section>
 
 <footer>
   <div class="wrap">

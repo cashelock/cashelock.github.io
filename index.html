@@ -5,133 +5,135 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cashelock — Şəxsi Maliyyə</title>
 <meta name="description" content="Xərclərinizi izləyin. Hesab yoxdur, reklam yoxdur — məlumat telefonunuzda qalır.">
-<meta name="theme-color" content="#f3f0ea" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0e0d0b" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0e0d0b">
 <link rel="icon" href="assets/favicon.png">
-<link rel="alternate" hreflang="en" href="en/">
 <link rel="alternate" hreflang="az" href="./">
+<link rel="alternate" hreflang="en" href="en/">
 <link rel="stylesheet" href="assets/site.css">
+<script type="module" src="assets/scene.js"></script>
+<script type="module" src="assets/demo.js"></script>
 </head>
 <body>
-<div class="wrap">
-  <header class="top">
+<canvas id="scene" aria-hidden="true"></canvas>
+
+<header class="top">
+  <div class="wrap">
     <a class="brand" href="./"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>Cashelock</a>
     <nav aria-label="Əsas">
+      <a href="#try">Sına</a>
       <a href="privacy/#az">Məxfilik</a>
       <a href="en/" lang="en" hreflang="en">English</a>
     </nav>
-  </header>
+  </div>
+</header>
 
-  <main>
-    <div class="hero">
-      <div>
-        <h1>Pulunuzun dəftəri telefonunuzda qalır.</h1>
-        <p class="lede">Cashelock xərcləri, büdcələri və yığımları izləyən sadə maliyyə dəftəridir. Qeydiyyat istəmir, reklam göstərmir, qeydlərinizi heç yerə göndərmir.</p>
+<main>
+  <section class="stop" data-pose="hero" data-shot="1-dashboard">
+    <div class="wrap"><div class="copy">
+      <h1>Pulunuzun dəftəri telefonunuzda qalır.</h1>
+      <p class="lede">Cashelock xərcləri, büdcələri və yığımları izləyən maliyyə dəftəridir. Qeydiyyat istəmir, reklam göstərmir, qeydlərinizi heç yerə göndərmir.</p>
+      <p class="actions"><a class="btn" href="#try">Tətbiqi burada sına</a> <a href="privacy/#az">Məxfilik siyasəti</a></p>
+      <p class="hint mouse">Telefonu siçanla tutub fırlada bilərsiniz. Aşağı sürüşdürün.</p>
+      <p class="hint touch">Aşağı sürüşdürün.</p>
+      <img class="fallback" src="assets/shots/dark-1-dashboard.webp" width="660" height="1320" alt="Cashelock əsas ekranı: ümumi balans, cüzdanlar və xərc analitikası">
+    </div></div>
+  </section>
 
-        <div class="wire">
-          <table>
-            <caption>Tətbiqin internetə göndərdiyi hər şey</caption>
-            <thead>
-              <tr><th scope="col">Sorğu</th><th scope="col">Sizin haqqınızda</th></tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><span class="host">www.cbar.az/currencies</span><span class="why">Mərkəzi Bankın rəsmi məzənnə bülleteni</span></td>
-                <td class="zero" data-label="Sizin haqqınızda"><span>heç nə</span></td>
-              </tr>
-              <tr>
-                <td><span class="host">open.er-api.com/v6/latest/USD</span><span class="why">Bülleten dərc olunmayan günlər üçün ehtiyat mənbə</span></td>
-                <td class="zero" data-label="Sizin haqqınızda"><span>heç nə</span></td>
-              </tr>
-            </tbody>
-            <tfoot>
-              <tr><td colspan="2"><strong>Siyahı burada bitir.</strong> Analitika, çökmə izləyicisi və reklam identifikatoru yoxdur.</td></tr>
-            </tfoot>
-          </table>
-        </div>
+  <section class="stop" data-pose="right" data-shot="1-dashboard">
+    <div class="wrap"><div class="copy">
+      <h2>Bütün cüzdanlar bir ekranda</h2>
+      <p>Nağd, bank kartı, yığım və kredit kartı. Ümumi balans və bu ayın gəlir-xərci açılan kimi görünür.</p>
+      <ul>
+        <li><b>Hər cüzdan öz valyutasında</b><span>Fərqli valyutalı köçürmə hər iki tərəfi ayrıca yazır.</span></li>
+        <li><b>Rəsmi məzənnə</b><span>Çevirmə Mərkəzi Bankın rəsmi bülleteni ilə aparılır.</span></li>
+      </ul>
+    </div></div>
+  </section>
 
-        <p class="status"><span class="soon">Android üçün, tezliklə Google Play-də</span> <a href="privacy/#az">Məxfilik siyasətini oxuyun</a></p>
-      </div>
-
-      <figure class="phone">
-        <picture>
-          <source srcset="assets/shots/dark-1-dashboard.webp" media="(prefers-color-scheme: dark)">
-          <img src="assets/shots/light-1-dashboard.webp" width="660" height="1320" alt="Cashelock əsas ekranı: ümumi balans, cüzdanlar və xərc analitikası">
-        </picture>
-      </figure>
-    </div>
-
-    <section aria-labelledby="does">
-      <h2 id="does">Nələr edə bilərsiniz</h2>
-      <ul class="does">
-        <li><b>Cüzdanlar</b><span>Nağd, bank kartı, yığım və kredit kartı. Hər biri öz valyutasında.</span></li>
-        <li><b>Xərc, gəlir və köçürmələr</b><span>15 kateqoriya. Fərqli valyutalı köçürmə hər iki tərəfi ayrıca yazır.</span></li>
-        <li><b>Büdcələr</b><span>Həftəlik, aylıq, illik. Limitə yaxınlaşanda xəbərdarlıq gəlir.</span></li>
+  <section class="stop to-right" data-pose="left" data-shot="2-budgets">
+    <div class="wrap"><div class="copy">
+      <h2>Büdcə limitə çatmamış xəbər verir</h2>
+      <p>Həftəlik, aylıq və ya illik büdcə qurun. Nə qədər xərclədiyiniz və nə qədər qaldığı hər sətirdə yazılır.</p>
+      <ul>
         <li><b>Yığım hədəfləri və borclar</b><span>Nə qədər yığdığınızı və nə qədər qaldığını görürsünüz.</span></li>
         <li><b>Abunəliklər</b><span>Təkrarlanan ödənişlər vaxtı çatanda avtomatik işlənir.</span></li>
-        <li><b>Təqvim və analitika</b><span>Pulun hansı gün və hansı kateqoriyaya getdiyini göstərir.</span></li>
+      </ul>
+    </div></div>
+  </section>
+
+  <section class="stop" data-pose="right" data-shot="4-analytics">
+    <div class="wrap"><div class="copy">
+      <h2>Pul hara gedir</h2>
+      <p>Kateqoriya bölgüsü və xərc tendensiyası. Həftə, ay, rüb və ya il üzrə baxın.</p>
+      <ul>
+        <li><b>15 kateqoriya</b><span>Xərc, gəlir və köçürmələr ayrıca sayılır.</span></li>
+        <li><b>Təqvim</b><span>Hansı gün nə qədər xərclədiyinizi göstərir.</span></li>
+      </ul>
+    </div></div>
+  </section>
+
+  <section class="stop to-right" data-pose="left" data-shot="5-add-expense">
+    <div class="wrap"><div class="copy">
+      <h2>Xərci bir neçə toxunuşla yazın</h2>
+      <p>Məbləğ, cüzdan, kateqoriya. Məbləği vergüllə də yaza bilərsiniz: 7,25.</p>
+      <ul>
         <li><b>Qəbz skaneri</b><span>Məbləğ, mağaza və tarix telefonun özündə oxunur. Şəkil heç yerə göndərilmir.</span></li>
         <li><b>Kilid</b><span>PIN kod, barmaq izi və ya üz.</span></li>
       </ul>
-    </section>
+    </div></div>
+  </section>
 
-    <section class="screens" aria-labelledby="screens">
-      <div class="shots-head">
-        <h2 id="screens">Ekranlar</h2>
-        <div class="mode" role="radiogroup" aria-label="Ekran görüntülərinin rejimi">
-          <input type="radio" name="mode" id="mode-light" checked><label for="mode-light">İşıqlı</label>
-          <input type="radio" name="mode" id="mode-dark"><label for="mode-dark">Qaranlıq</label>
+  <section class="stop" data-pose="flat" data-shot="6-settings">
+    <div class="wrap"><div class="copy">
+      <h2>Tətbiqin internetə göndərdiyi hər şey</h2>
+      <p>Qeydləriniz telefonda şifrələnmiş saxlanılır; açar Android Keystore-da qorunur. Serverimiz yoxdur. Şəbəkəyə yalnız bu iki sorğu çıxır.</p>
+      <div class="wire">
+        <table>
+          <thead><tr><th scope="col">Sorğu</th><th scope="col">Sizin haqqınızda</th></tr></thead>
+          <tbody>
+            <tr><td><span class="host">www.cbar.az/currencies</span><span class="why">Mərkəzi Bankın rəsmi məzənnə bülleteni</span></td><td class="zero" data-label="Sizin haqqınızda"><span>heç nə</span></td></tr>
+            <tr><td><span class="host">open.er-api.com/v6/latest/USD</span><span class="why">Bülleten dərc olunmayan günlər üçün ehtiyat mənbə</span></td><td class="zero" data-label="Sizin haqqınızda"><span>heç nə</span></td></tr>
+          </tbody>
+          <tfoot><tr><td colspan="2"><strong>Siyahı burada bitir.</strong> Analitika, çökmə izləyicisi və reklam identifikatoru yoxdur.</td></tr></tfoot>
+        </table>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="stop try" id="try" data-pose="away">
+    <div class="wrap"><div class="try-grid">
+      <div class="copy">
+        <h2>Tətbiqi burada sınayın</h2>
+        <p>Bu, tətbiqin özüdür, brauzerdə işləyir. Cüzdan yaradın, xərc əlavə edin, büdcə qurun.</p>
+        <p class="note">Demo qeydləri yalnız bu brauzerdə qalır. Şifrələmə, biometrik kilid və qəbz skaneri yalnız Android tətbiqində işləyir.</p>
+        <div class="pick" role="radiogroup" aria-label="Telefon çərçivəsi">
+          <input type="radio" name="frame" id="frame-android" checked><label for="frame-android">Android</label>
+          <input type="radio" name="frame" id="frame-ios"><label for="frame-ios">iPhone</label>
+        </div>
+        <p class="note">Çərçivə yalnız görünüşdür. Tətbiq hazırda yalnız Android üçündür.</p>
+        <button class="linkbtn" id="demo-restart" type="button" hidden>Demonu yenidən yüklə</button>
+      </div>
+      <div class="device">
+        <div class="glass">
+          <span class="cut" aria-hidden="true"></span>
+          <div class="poster">
+            <img src="assets/shots/dark-1-dashboard.webp" width="660" height="1320" alt="" loading="lazy">
+            <button class="btn" id="demo-start" type="button">Demonu başlat</button>
+          </div>
+          <iframe id="demo-frame" title="Cashelock demo" data-src="app/" hidden></iframe>
         </div>
       </div>
-      <ul class="shots">
-        <li>
-          <img class="light" src="assets/shots/light-1-dashboard.webp" width="660" height="1320" loading="lazy" alt="Əsas ekran, işıqlı rejim">
-          <img class="dark" src="assets/shots/dark-1-dashboard.webp" width="660" height="1320" loading="lazy" alt="Əsas ekran, qaranlıq rejim">
-          <p>Balans və cüzdanlar</p>
-        </li>
-        <li>
-          <img class="light" src="assets/shots/light-2-budgets.webp" width="660" height="1320" loading="lazy" alt="Büdcələr ekranı, işıqlı rejim">
-          <img class="dark" src="assets/shots/dark-2-budgets.webp" width="660" height="1320" loading="lazy" alt="Büdcələr ekranı, qaranlıq rejim">
-          <p>Büdcələr</p>
-        </li>
-        <li>
-          <img class="light" src="assets/shots/light-4-analytics.webp" width="660" height="1320" loading="lazy" alt="Analitika ekranı, işıqlı rejim">
-          <img class="dark" src="assets/shots/dark-4-analytics.webp" width="660" height="1320" loading="lazy" alt="Analitika ekranı, qaranlıq rejim">
-          <p>Analitika</p>
-        </li>
-        <li>
-          <img class="light" src="assets/shots/light-5-add-expense.webp" width="660" height="1320" loading="lazy" alt="Xərc əlavə etmə ekranı, işıqlı rejim">
-          <img class="dark" src="assets/shots/dark-5-add-expense.webp" width="660" height="1320" loading="lazy" alt="Xərc əlavə etmə ekranı, qaranlıq rejim">
-          <p>Xərc əlavə et</p>
-        </li>
-      </ul>
-    </section>
+    </div></div>
+  </section>
+</main>
 
-    <section aria-labelledby="keeps">
-      <h2 id="keeps">Qeydləriniz necə qorunur</h2>
-      <div class="keeps">
-        <div>
-          <h3>Şifrələnmiş, yalnız cihazda</h3>
-          <p>Bütün qeydlər telefonunuzda şifrələnmiş saxlanılır. Açar cihazınızda yaradılır və Android Keystore-da qorunur. Serverimiz yoxdur, ona görə məlumatınızı görə bilmirik.</p>
-        </div>
-        <div>
-          <h3>Bulud nüsxəsinə düşmür</h3>
-          <p>Tətbiq maliyyə qeydlərinin Google bulud ehtiyat nüsxəsinə köçürülməsinin qarşısını alır. Ehtiyat nüsxəni özünüz, şifrəli ixrac faylı ilə çıxarırsınız.</p>
-        </div>
-        <div>
-          <h3>Tam ədəd qəpiklə hesablanır</h3>
-          <p>Məbləğlər kəsr ədədlə yox, tam qəpiklə hesablanır, ona görə yuvarlaqlaşma xətası yığılmır. Sonradan dəyişən məzənnə keçmiş balansları dəyişmir.</p>
-        </div>
-      </div>
-    </section>
-
-    <section aria-labelledby="langs">
-      <h2 id="langs">Dörd dil</h2>
-      <p class="langs">Azərbaycanca, ingiliscə, rusca və türkcə.</p>
-      <p>Tarixlər və rəqəm formatları da seçdiyiniz dilə uyğunlaşır. Məbləği vergüllə də yaza bilərsiniz: 7,25.</p>
-    </section>
-  </main>
-</div>
+<section class="end">
+  <div class="wrap">
+    <p class="langs">Azərbaycanca, ingiliscə, rusca və türkcə.</p>
+    <p>Tarixlər və rəqəm formatları da seçdiyiniz dilə uyğunlaşır. İşıqlı və qaranlıq rejim sistem parametrini izləyir və ya özünüz seçirsiniz.</p>
+    <p>Android üçün, tezliklə Google Play-də.</p>
+  </div>
+</section>
 
 <footer>
   <div class="wrap">
