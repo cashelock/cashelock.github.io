@@ -2,7 +2,7 @@
 
 The public site for Cashelock, a personal finance ledger for Android
 (`az.cashelock.app`). Static files, served by GitHub Pages. The pages make no
-third-party requests: fonts, images, three.js and the app demo are all served
+third-party requests: fonts, images, scripts and the app demo are all served
 from this repository.
 
 | Path | What it is |
@@ -11,9 +11,7 @@ from this repository.
 | `en/index.html` | Landing page, English |
 | `privacy/index.html` | Privacy policy, English and Azerbaijani |
 | `assets/site.css` | Styles for the two landing pages |
-| `assets/scene.js` | The three.js scene: two phones that follow the scroll |
-| `assets/demo.js` | Loads the live app demo into the device frame on request |
-| `assets/vendor/` | three.js r170 (MIT), with its licence |
+| `assets/site.js` | Interactions: screen reel, feature switcher, cards, demo loader |
 | `app/` | The app's own web build, shown inside the device frame |
 | `assets/shots/` | App screenshots, resized from the store set |
 | `assets/fonts/` | Space Grotesk and JetBrains Mono, with their OFL licences |

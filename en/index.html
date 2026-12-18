@@ -2,138 +2,169 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cashelock — Personal Finance</title>
 <meta name="description" content="Track spending offline. No account, no ads — your data stays on your phone.">
-<meta name="theme-color" content="#0e0d0b">
+<meta name="theme-color" content="#0c0c0d">
 <link rel="icon" href="../assets/favicon.png">
 <link rel="alternate" hreflang="az" href="../">
 <link rel="alternate" hreflang="en" href="./">
 <link rel="stylesheet" href="../assets/site.css">
-<script type="module" src="../assets/scene.js"></script>
-<script type="module" src="../assets/demo.js"></script>
+<script type="module" src="../assets/site.js"></script>
 </head>
 <body>
-<canvas id="scene" aria-hidden="true"></canvas>
-
 <header class="top">
   <div class="wrap">
     <a class="brand" href="./"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>Cashelock</a>
     <nav aria-label="Main">
-      <a href="#try">Try it</a>
-      <a href="../privacy/#en">Privacy</a>
-      <a href="../" lang="az" hreflang="az">Azərbaycanca</a>
+      <a class="link wide" href="#features">What it does</a>
+      <a class="link wide" href="#privacy">Privacy</a>
+      <a class="link wide" href="#faq">Questions</a>
+      <a class="link" href="../" lang="az" hreflang="az">AZ</a>
+      <a class="btn primary small" href="#demo">Try it</a>
     </nav>
   </div>
 </header>
 
 <main>
-  <section class="stop" data-pose="hero" data-shot="1-dashboard">
-    <div class="wrap"><div class="copy">
-      <h1>Your money ledger stays on your phone.</h1>
-      <p class="lede">Cashelock is a ledger for spending, budgets and savings. It needs no sign-up, shows no ads, and sends your records nowhere.</p>
-      <p class="actions"><a class="btn" href="#try">Try the app here</a> <a href="../privacy/#en">Privacy policy</a></p>
-      <p class="hint mouse">Grab a phone with the mouse to turn it. Scroll down.</p>
-      <p class="hint touch">Scroll down.</p>
-      <img class="fallback" src="../assets/shots/dark-1-dashboard.webp" width="660" height="1320" alt="The Cashelock home screen: total balance, wallets and spending analytics">
-    </div></div>
-  </section>
-
-  <section class="stop" data-pose="right" data-shot="1-dashboard">
-    <div class="wrap"><div class="copy">
-      <h2>Every wallet on one screen</h2>
-      <p>Cash, bank card, savings and credit card. Your total balance and this month's income and spending show as soon as you open the app.</p>
-      <ul>
-        <li><b>Each wallet in its own currency</b><span>A cross-currency transfer records both sides separately.</span></li>
-        <li><b>Official rates</b><span>Conversion uses the Central Bank of Azerbaijan's official bulletin.</span></li>
-      </ul>
-    </div></div>
-  </section>
-
-  <section class="stop to-right" data-pose="left" data-shot="2-budgets">
-    <div class="wrap"><div class="copy">
-      <h2>A budget warns you before the limit</h2>
-      <p>Set a weekly, monthly or yearly budget. Each row shows how much you have spent and how much is left.</p>
-      <ul>
-        <li><b>Savings goals and debts</b><span>See how much you have put aside and how much is left.</span></li>
-        <li><b>Subscriptions</b><span>Recurring payments are applied automatically when they fall due.</span></li>
-      </ul>
-    </div></div>
-  </section>
-
-  <section class="stop" data-pose="right" data-shot="4-analytics">
-    <div class="wrap"><div class="copy">
-      <h2>Where the money goes</h2>
-      <p>A category breakdown and a spending trend. Look by week, month, quarter or year.</p>
-      <ul>
-        <li><b>15 categories</b><span>Expenses, income and transfers are counted separately.</span></li>
-        <li><b>Calendar</b><span>Shows how much you spent on each day.</span></li>
-      </ul>
-    </div></div>
-  </section>
-
-  <section class="stop to-right" data-pose="left" data-shot="5-add-expense">
-    <div class="wrap"><div class="copy">
-      <h2>Record an expense in a few taps</h2>
-      <p>Amount, wallet, category. You can type the amount with a comma too: 7,25.</p>
-      <ul>
-        <li><b>Receipt scanner</b><span>Amount, merchant and date are read on the phone itself. The photo goes nowhere.</span></li>
-        <li><b>Lock</b><span>PIN, fingerprint or face.</span></li>
-      </ul>
-    </div></div>
-  </section>
-
-  <section class="stop" data-pose="flat" data-shot="6-settings">
-    <div class="wrap"><div class="copy">
-      <h2>Everything the app sends over the internet</h2>
-      <p>Your records are stored encrypted on the phone; the key is held in the Android Keystore. We run no servers. Only these two requests reach the network.</p>
-      <div class="wire">
-        <table>
-          <thead><tr><th scope="col">Request</th><th scope="col">About you</th></tr></thead>
-          <tbody>
-            <tr><td><span class="host">www.cbar.az/currencies</span><span class="why">The Central Bank of Azerbaijan's official rate bulletin</span></td><td class="zero" data-label="About you"><span>nothing</span></td></tr>
-            <tr><td><span class="host">open.er-api.com/v6/latest/USD</span><span class="why">A fallback source for days the bulletin is not published</span></td><td class="zero" data-label="About you"><span>nothing</span></td></tr>
-          </tbody>
-          <tfoot><tr><td colspan="2"><strong>The list ends here.</strong> No analytics, no crash tracking, no advertising ID.</td></tr></tfoot>
-        </table>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1 class="rise">Your money ledger, on your phone only</h1>
+        <p class="sub rise d1">A ledger for spending, budgets and savings. No sign-up, no ads, and your records are sent nowhere</p>
+        <p class="actions rise d2"><a class="btn primary" href="#demo">Try the app</a><a class="btn quiet" href="#features">What it does</a></p>
+        <ul class="facts rise d3"><li>No account</li><li>No ads</li><li>Works offline</li></ul>
       </div>
-    </div></div>
-  </section>
-
-  <section class="stop try" id="try" data-pose="away">
-    <div class="wrap"><div class="try-grid">
-      <div class="copy">
-        <h2>Try the app here</h2>
-        <p>This is the app itself, running in your browser. Create a wallet, add an expense, set a budget.</p>
-        <p class="note">Demo records stay in this browser only. Encryption, biometric lock and the receipt scanner work only in the Android app.</p>
-        <div class="pick" role="radiogroup" aria-label="Phone frame">
-          <input type="radio" name="frame" id="frame-android" checked><label for="frame-android">Android</label>
-          <input type="radio" name="frame" id="frame-ios"><label for="frame-ios">iPhone</label>
-        </div>
-        <p class="note">The frame is only a look. The app is available for Android only.</p>
-        <button class="linkbtn" id="demo-restart" type="button" hidden>Reload the demo</button>
-      </div>
-      <div class="device">
-        <div class="glass">
-          <span class="cut" aria-hidden="true"></span>
-          <div class="poster">
-            <img src="../assets/shots/dark-1-dashboard.webp" width="660" height="1320" alt="" loading="lazy">
-            <button class="btn" id="demo-start" type="button">Start the demo</button>
+      <div class="rise d2">
+        <div class="stage">
+          <div class="pair">
+            <div class="phone ios dark behind" aria-hidden="true">
+              <span class="cut"></span>
+              <div class="screen"><div class="status"><span>9:41</span><i></i></div><div class="view"><img src="../assets/shots/dark-4-analytics.webp" alt="" width="660" height="1320"></div></div>
+            </div>
+            <div class="phone front">
+              <span class="cut" aria-hidden="true"></span>
+              <div class="screen"><div class="status" aria-hidden="true"><span>9:41</span><i></i></div>
+                <div class="view"><div class="reel" tabindex="0" aria-label="App screens, swipe to browse"><img src="../assets/shots/light-1-dashboard.webp" alt="Home" width="660" height="1320"><img src="../assets/shots/light-2-budgets.webp" alt="Budgets" width="660" height="1320" loading="lazy"><img src="../assets/shots/light-3-calendar.webp" alt="Calendar" width="660" height="1320" loading="lazy"><img src="../assets/shots/light-4-analytics.webp" alt="Analytics" width="660" height="1320" loading="lazy"><img src="../assets/shots/light-5-add-expense.webp" alt="Add expense" width="660" height="1320" loading="lazy"></div></div>
+              </div>
+            </div>
           </div>
-          <iframe id="demo-frame" title="Cashelock demo" data-src="../app/" hidden></iframe>
+        </div>
+        <div class="dots"><button type="button" aria-label="Home" aria-current="true"></button><button type="button" aria-label="Budgets" aria-current="false"></button><button type="button" aria-label="Calendar" aria-current="false"></button><button type="button" aria-label="Analytics" aria-current="false"></button><button type="button" aria-label="Add expense" aria-current="false"></button></div>
+        <p class="swipe-hint">Swipe the screen sideways</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="features">
+    <div class="wrap">
+      <div class="head"><h2>See it in one tap</h2><p>Pick a section and the phone shows that screen</p></div>
+      <div class="switcher">
+        <div class="side">
+          <div class="tabs" role="tablist" aria-label="See it in one tap"><button class="tab" type="button" role="tab" aria-selected="true" tabindex="0" data-src="../assets/shots/dark-1-dashboard.webp" data-alt="Home"><b>Balance and wallets</b><span>Cash, bank card, savings and credit card. Your total balance and this month's income and spending show as soon as you open the app.</span></button><button class="tab" type="button" role="tab" aria-selected="false" tabindex="-1" data-src="../assets/shots/dark-2-budgets.webp" data-alt="Budgets"><b>Budgets</b><span>Weekly, monthly or yearly, with an alert as you approach the limit. Savings goals and debts live here too.</span></button><button class="tab" type="button" role="tab" aria-selected="false" tabindex="-1" data-src="../assets/shots/dark-3-calendar.webp" data-alt="Calendar"><b>Calendar</b><span>Shows how much you spent on each day. Subscriptions are applied automatically when they fall due.</span></button><button class="tab" type="button" role="tab" aria-selected="false" tabindex="-1" data-src="../assets/shots/dark-4-analytics.webp" data-alt="Analytics"><b>Analytics</b><span>A category breakdown and a spending trend, by week, month, quarter or year.</span></button><button class="tab" type="button" role="tab" aria-selected="false" tabindex="-1" data-src="../assets/shots/dark-5-add-expense.webp" data-alt="Add expense"><b>Add an expense</b><span>Amount, wallet, category. The receipt scanner reads the amount, merchant and date on the phone itself.</span></button></div>
+        </div>
+        <div class="panel-text" aria-live="polite"><h3>Balance and wallets</h3><p>Cash, bank card, savings and credit card. Your total balance and this month's income and spending show as soon as you open the app.</p></div>
+        <div class="device">
+          <div class="phone ios dark">
+            <span class="cut" aria-hidden="true"></span>
+            <div class="screen"><div class="status" aria-hidden="true"><span>9:41</span><i></i></div>
+              <div class="view"><img src="../assets/shots/dark-1-dashboard.webp" alt="Home" width="660" height="1320"></div>
+            </div>
+          </div>
         </div>
       </div>
-    </div></div>
+    </div>
+  </section>
+
+  <section class="block" id="privacy">
+    <div class="wrap">
+      <div class="head"><h2>Your data stays with you</h2><p>We run no servers. We cannot see your records, because they never reach us</p></div>
+      <div class="bento">
+        <article class="card span2">
+          <h3>Everything the app sends over the internet</h3><p>There are only two requests, and both fetch a rate table.</p>
+          <div class="wire">
+            <div class="row"><span class="host">www.cbar.az/currencies</span><span class="zero">nothing</span><span class="why">The Central Bank of Azerbaijan's official rate bulletin</span></div>
+            <div class="row"><span class="host">open.er-api.com/v6/latest/USD</span><span class="zero">nothing</span><span class="why">A fallback source for days the bulletin is not published</span></div>
+            <div class="end">The list ends here. No analytics, no crash tracking, no advertising ID</div>
+          </div>
+        </article>
+        <article class="card">
+          <h3>Each wallet in its own currency</h3><p>Amounts are calculated in whole minor units, so rounding errors cannot build up.</p>
+          <div class="wallets" aria-hidden="true">
+            <div><span>Bank card</span><b>₼3,331.90</b></div>
+            <div><span>Savings</span><b>$420.00</b></div>
+            <div><span>Cash</span><b>€150.00</b></div>
+          </div>
+        </article>
+        <article class="card">
+          <h3>Four languages</h3><p>Dates and number formats follow the language too.</p>
+          <div class="seg" data-kind="lang" role="group" aria-label="Four languages">
+            <button type="button" aria-pressed="false" data-lang="az" data-text="Ümumi Balans">AZ</button>
+            <button type="button" aria-pressed="true" data-lang="en" data-text="Total Balance">EN</button>
+            <button type="button" aria-pressed="false" data-lang="ru" data-text="Общий Баланс">RU</button>
+            <button type="button" aria-pressed="false" data-lang="tr" data-text="Toplam Bakiye">TR</button>
+          </div>
+          <div class="sample"><small id="lang-label" lang="en">Total Balance</small><b>₼4,184.60</b></div>
+        </article>
+        <article class="card">
+          <h3>Light and dark</h3><p>Follows your system setting, or pick one yourself.</p>
+          <div class="seg" data-kind="mode" role="group" aria-label="Light and dark">
+            <button type="button" aria-pressed="true" data-src="../assets/shots/light-2-budgets.webp">Light</button>
+            <button type="button" aria-pressed="false" data-src="../assets/shots/dark-2-budgets.webp">Dark</button>
+          </div>
+          <div class="peek"><img id="mode-img" src="../assets/shots/light-2-budgets.webp" alt="Budgets screen" width="660" height="1320" loading="lazy"></div>
+        </article>
+        <article class="card">
+          <h3>Stored encrypted</h3><p>The key is generated on the phone and held in the Android Keystore. Records are kept out of Google's cloud backup.</p>
+        </article>
+        <article class="card span2">
+          <h3>Lock and backup</h3><p>Lock the app with a PIN, fingerprint or face. You make your own backup as an encrypted export file and restore it whenever you want.</p>
+        </article>
+        <article class="card">
+          <h3>Official rates</h3><p>Currency conversion uses the Central Bank of Azerbaijan's official bulletin.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="demo">
+    <div class="wrap demo-grid">
+      <div class="copy">
+        <div class="head" style="margin-bottom:0"><h2>Try the app here</h2><p>This is the app itself, running in your browser. Create a wallet, add an expense, set a budget</p></div>
+        <div class="seg" data-kind="frame" role="group" aria-label="Phone frame">
+          <button type="button" aria-pressed="true" data-frame="android">Android</button>
+          <button type="button" aria-pressed="false" data-frame="ios">iPhone</button>
+        </div>
+        <p class="actions"><a class="btn quiet" href="../app/">Open full screen</a></p>
+        <p class="note">Demo records stay in this browser only. Encryption, biometric lock and the receipt scanner work only in the Android app. The iPhone frame is only a look; the app is available for Android only.</p>
+      </div>
+      <div class="phone dark demo-phone">
+        <span class="cut" aria-hidden="true"></span>
+        <div class="screen"><div class="status" aria-hidden="true"><span>9:41</span><i></i></div>
+          <div class="view">
+            <div class="poster"><img src="../assets/shots/dark-1-dashboard.webp" alt="" width="660" height="1320" loading="lazy"><button class="btn primary" id="demo-start" type="button">Start the demo</button></div>
+            <iframe id="demo-frame" title="Cashelock demo" data-src="../app/" hidden></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="faq">
+    <div class="wrap">
+      <div class="head"><h2>Questions</h2></div>
+      <div class="faq">[('Do I need an account?', 'No. The app asks for no account, email or phone number.'), ('Where are my records stored?', 'Only on your phone, encrypted. The key is generated on the device and held in the Android Keystore. We run no servers.'), ('Why does the app use the internet?', 'Only to download a rate table: the Central Bank bulletin and one fallback source. Your financial records never leave the device.'), ('What if I change phones?', "Export an encrypted backup file and restore it on the new phone. Records are not copied into Google's cloud backup automatically."), ('Does it connect to my bank?', 'No. You enter transactions yourself or scan a receipt.'), ('Is there an iPhone version?', 'Not yet. The app is available for Android only.')]</div>
+    </div>
+  </section>
+
+  <section class="block closing">
+    <div class="wrap">
+      <h2>For Android, coming soon to Google Play</h2>
+      <p>Until then you can try the app in your browser</p>
+      <p class="actions"><a class="btn primary" href="#demo">Try the app</a><a class="btn quiet" href="../privacy/#en">Privacy policy</a></p>
+    </div>
   </section>
 </main>
-
-<section class="end">
-  <div class="wrap">
-    <p class="langs">Azerbaijani, English, Russian and Turkish.</p>
-    <p>Dates and number formats follow the language you choose. Light and dark mode follow your system setting, or pick one yourself.</p>
-    <p>For Android, coming soon to Google Play.</p>
-  </div>
-</section>
 
 <footer>
   <div class="wrap">
