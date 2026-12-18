@@ -10,6 +10,9 @@
 <link rel="alternate" hreflang="az" href="../">
 <link rel="alternate" hreflang="en" href="./">
 <link rel="preload" href="../assets/shots/light-1-dashboard.webp" as="image">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="preload" href="../assets/fonts/Inter_400Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../assets/fonts/SpaceGrotesk_700Bold.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="../assets/site.css">
 <script type="module" src="../assets/site.js"></script>
 </head>
@@ -51,7 +54,7 @@
         <div class="showcase">
           <div class="chip chip-a"><span class="badge"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg></span><span><strong>Encrypted</strong>Data stays on the device</span></div>
           <div class="chip chip-b"><div class="row"><span>Food budget</span><strong>₼182.10</strong></div><div class="bar"><i></i></div><div class="row" style="margin-top:6px"><span>Monthly limit</span><span>₼400.00</span></div></div>
-          <div class="phone"><span class="cam" aria-hidden="true"></span><div class="screen"><div class="sb" aria-hidden="true"><span>9:41</span><span class="icons"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="15" width="3.5" height="6" rx="1"/><rect x="7.5" y="11" width="3.5" height="10" rx="1"/><rect x="13" y="7" width="3.5" height="14" rx="1"/><rect x="18.5" y="3" width="3.5" height="18" rx="1"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.5 1.6 8.9a15 15 0 0 1 20.8 0z"/></svg><svg viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1.5" y="6" width="22" height="12" rx="3.5"/><rect x="4" y="8.5" width="15" height="7" rx="1.5" fill="currentColor" stroke="none"/><path d="M26 10v4" stroke-linecap="round"/></svg></span></div><div class="view"><div class="reel" tabindex="0" aria-label="App screens, swipe sideways"><img src="../assets/shots/light-1-dashboard.webp" alt="Home" width="1100" height="2200"><img src="../assets/shots/light-2-budgets.webp" alt="Budgets" width="1100" height="2200" loading="lazy" decoding="async"><img src="../assets/shots/light-3-calendar.webp" alt="Calendar" width="1100" height="2200" loading="lazy" decoding="async"><img src="../assets/shots/light-4-analytics.webp" alt="Analytics" width="1100" height="2200" loading="lazy" decoding="async"><img src="../assets/shots/light-5-add-expense.webp" alt="Add expense" width="1100" height="2200" loading="lazy" decoding="async"></div></div></div></div>
+          <div class="phone"><span class="cam" aria-hidden="true"></span><div class="screen"><div class="sb" aria-hidden="true"><span>9:41</span><span class="icons"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="15" width="3.5" height="6" rx="1"/><rect x="7.5" y="11" width="3.5" height="10" rx="1"/><rect x="13" y="7" width="3.5" height="14" rx="1"/><rect x="18.5" y="3" width="3.5" height="18" rx="1"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.5 1.6 8.9a15 15 0 0 1 20.8 0z"/></svg><svg viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1.5" y="6" width="22" height="12" rx="3.5"/><rect x="4" y="8.5" width="15" height="7" rx="1.5" fill="currentColor" stroke="none"/><path d="M26 10v4" stroke-linecap="round"/></svg></span></div><div class="view"><div class="reel" tabindex="0" role="region" aria-roledescription="carousel" aria-label="App screens, swipe sideways"><img src="../assets/shots/light-1-dashboard.webp" alt="Home" width="1100" height="2200"><img src="../assets/shots/light-2-budgets.webp" alt="Budgets" width="1100" height="2200" loading="lazy" decoding="async"><img src="../assets/shots/light-3-calendar.webp" alt="Calendar" width="1100" height="2200" loading="lazy" decoding="async"><img src="../assets/shots/light-4-analytics.webp" alt="Analytics" width="1100" height="2200" loading="lazy" decoding="async"><img src="../assets/shots/light-5-add-expense.webp" alt="Add expense" width="1100" height="2200" loading="lazy" decoding="async"></div></div></div></div>
         </div>
         <div class="dots"><button type="button" aria-label="Home" aria-current="true"></button><button type="button" aria-label="Budgets" aria-current="false"></button><button type="button" aria-label="Calendar" aria-current="false"></button><button type="button" aria-label="Analytics" aria-current="false"></button><button type="button" aria-label="Add expense" aria-current="false"></button></div>
         <p class="swipe-hint">Swipe the screen sideways</p>
@@ -93,7 +96,7 @@
             <button type="button" aria-pressed="false" data-lang="ru" data-text="ОБЩИЙ БАЛАНС">RU</button>
             <button type="button" aria-pressed="false" data-lang="tr" data-text="TOPLAM BAKİYE">TR</button>
           </div>
-          <div class="balance"><small id="lang-label" lang="en">TOTAL BALANCE</small><b>₼4,184.60</b></div>
+          <div class="balance"><small id="lang-label" lang="en" aria-live="polite">TOTAL BALANCE</small><b>₼4,184.60</b></div>
         </article>
         <article class="mini reveal">
           <h3>Each wallet in its own currency</h3><p>Amounts are calculated in whole minor units, so rounding errors cannot build up.</p>
@@ -128,7 +131,7 @@
       </div>
       <div class="phone dark demo-phone reveal"><span class="cam" aria-hidden="true"></span><div class="screen"><div class="sb" aria-hidden="true"><span>9:41</span><span class="icons"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="15" width="3.5" height="6" rx="1"/><rect x="7.5" y="11" width="3.5" height="10" rx="1"/><rect x="13" y="7" width="3.5" height="14" rx="1"/><rect x="18.5" y="3" width="3.5" height="18" rx="1"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.5 1.6 8.9a15 15 0 0 1 20.8 0z"/></svg><svg viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1.5" y="6" width="22" height="12" rx="3.5"/><rect x="4" y="8.5" width="15" height="7" rx="1.5" fill="currentColor" stroke="none"/><path d="M26 10v4" stroke-linecap="round"/></svg></span></div>
         <div class="view">
-          <div class="poster"><img src="../assets/shots/dark-1-dashboard.webp" alt="" width="1100" height="2200" loading="lazy" decoding="async"><button class="btn btn-primary" id="demo-start" type="button"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg>Start the demo</button></div>
+          <div class="poster"><img src="../assets/shots/dark-1-dashboard.webp" alt="" width="1100" height="2200" loading="lazy" decoding="async"><button class="btn btn-primary" id="demo-start" type="button"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg>Start the demo</button><span class="demo-size">About 5.2 MB to download</span></div>
           <iframe id="demo-frame" title="Cashelock demo" data-src="../app/" hidden></iframe>
         </div>
       </div></div>

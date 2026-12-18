@@ -32,11 +32,12 @@ const reel = document.querySelector(".reel");
 if (reel) {
   const dots = [...document.querySelectorAll(".hero .dots button")];
   const mark = () => {
-    const i = Math.round(reel.scrollLeft / reel.clientWidth);
+    const step = reel.children[1] ? reel.children[1].offsetLeft - reel.children[0].offsetLeft : reel.clientWidth;
+    const i = Math.round(reel.scrollLeft / step);
     dots.forEach((d, n) => d.setAttribute("aria-current", n === i ? "true" : "false"));
   };
   reel.addEventListener("scroll", mark, { passive: true });
-  dots.forEach((d, n) => d.addEventListener("click", () => reel.scrollTo({ left: n * reel.clientWidth, behavior: reduced ? "auto" : "smooth" })));
+  dots.forEach((d, n) => d.addEventListener("click", () => reel.children[n].scrollIntoView({ inline: "center", block: "nearest", behavior: reduced ? "auto" : "smooth" })));
   mark();
 }
 
@@ -66,4 +67,5 @@ if (start && frame) start.addEventListener("click", () => {
   frame.src = frame.dataset.src;
   frame.hidden = false;
   start.closest(".poster").hidden = true;
+  frame.focus();
 });
