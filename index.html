@@ -13,8 +13,8 @@
 <script>document.documentElement.classList.add("js")</script>
 <link rel="preload" href="assets/fonts/Inter_400Regular.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="assets/fonts/SpaceGrotesk_700Bold.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="assets/site.css">
-<script type="module" src="assets/site.js"></script>
+<link rel="stylesheet" href="assets/site.css?v=10">
+<script type="module" src="assets/site.js?v=10"></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -25,6 +25,11 @@
   <symbol id="i-userx" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m17 8 5 5"/><path d="m22 8-5 5"/></symbol>
   <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
   <symbol id="i-max" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-server" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/></symbol>
+  <symbol id="i-ad" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 15V9.5a2.5 2.5 0 0 1 5 0V15M7 12.5h5M15 9v6h1.5a2.5 2.5 0 0 0 0-6z"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></symbol>
+  <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 22h18M6 18v-7M10 18v-7M14 18v-7M18 18v-7M12 2 20 7H4z"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="currentColor" stroke="none"/></symbol>
 </svg>
 <header class="top">
@@ -69,50 +74,91 @@
     </div>
   </section>
 
-  <section id="privacy">
-    <div class="privacy center reveal">
-      <div class="wrap">
-        <span class="kicker">Məxfilik</span><h2 class="title">Məlumatınız sizdə qalır</h2><p class="lead">Serverimiz yoxdur. Qeydlərinizi görə bilmirik, çünki onlar bizə heç vaxt çatmır.</p>
-        <div class="net">
-          <div class="cap"><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg>Tətbiqin internetə göndərdiyi hər şey</div>
-          <div class="row"><div><span class="host">www.cbar.az/currencies</span><span class="why">Mərkəzi Bankın rəsmi məzənnə bülleteni</span></div><span class="zero">heç nə</span></div>
-          <div class="row"><div><span class="host">open.er-api.com/v6/latest/USD</span><span class="why">Bülleten dərc olunmayan günlər üçün ehtiyat mənbə</span></div><span class="zero">heç nə</span></div>
-          <div class="end">Siyahı burada bitir. Analitika, çökmə izləyicisi və reklam identifikatoru yoxdur.</div>
-        </div>
-        <div class="pgrid"><div class="pcard"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg><h3>Şifrələnmiş saxlanılır</h3><p>Açar telefonda yaradılır və Android Keystore-da qorunur.</p></div><div class="pcard"><svg class="ico" aria-hidden="true"><use href="#i-cloudoff"/></svg><h3>Bulud nüsxəsinə düşmür</h3><p>Ehtiyat nüsxəni özünüz, şifrəli fayl ilə çıxarırsınız.</p></div><div class="pcard"><svg class="ico" aria-hidden="true"><use href="#i-userx"/></svg><h3>Hesab yoxdur</h3><p>E-poçt, telefon nömrəsi və ya qeydiyyat istəmir.</p></div></div>
+  <section class="section vault" id="privacy">
+    <div class="wrap vault-grid">
+      <div class="vhead reveal"><span class="kicker">Məxfilik</span><h2 class="title">Məlumatınız telefondan çıxmır</h2><p class="lead">Tətbiq internetdən yalnız məzənnə cədvəli alır. Sizin haqqınızda heç nə göndərmir, çünki göndəriləcək yer yoxdur.</p></div>
+      <ul class="dest reveal"><li class="yes" data-k="cbar" tabindex="0"><span class="st"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Mərkəzi Bank</b><small>cbar.az · rəsmi məzənnə gəlir</small></span><span class="tag">Yalnız alır</span></li><li class="yes" data-k="erapi" tabindex="0"><span class="st"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Ehtiyat mənbə</b><small>er-api.com · bülleten olmayan günlər</small></span><span class="tag">Yalnız alır</span></li><li class="no" data-k="server" tabindex="0"><span class="st"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></span><span><b>Cashelock serveri</b><small>Belə server yoxdur</small></span><span class="tag">Yoxdur</span></li><li class="no" data-k="ads" tabindex="0"><span class="st"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></span><span><b>Reklam və analitika</b><small>Heç bir izləyici qoşulmayıb</small></span><span class="tag">Yoxdur</span></li><li class="no" data-k="cloud" tabindex="0"><span class="st"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></span><span><b>Google bulud nüsxəsi</b><small>Maliyyə qeydləri üçün bağlıdır</small></span><span class="tag">Bağlıdır</span></li></ul>
+      <div class="map reveal" aria-hidden="true">
+        <svg class="lines" viewBox="0 0 400 470">
+          <path id="p-cbar" class="ln in" data-k="cbar" d="M95 52 C95 92 150 80 170 108"/>
+          <path id="p-erapi" class="ln in" data-k="erapi" d="M305 52 C305 92 250 80 230 108"/>
+          <path class="ln out" data-k="server" d="M168 352 C150 400 80 392 70 420"/>
+          <path class="ln out" data-k="ads" d="M200 392 L200 420"/>
+          <path class="ln out" data-k="cloud" d="M232 352 C250 400 320 392 330 420"/>
+          <circle class="pk" r="4.5"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#p-cbar"/></animateMotion></circle>
+          <circle class="pk" r="4.5"><animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite"><mpath href="#p-erapi"/></animateMotion></circle>
+          <g><circle class="x" cx="113" cy="396" r="10"/><path class="xm" d="M109 392l8 8M117 392l-8 8"/></g>
+          <g><circle class="x" cx="200" cy="408" r="10"/><path class="xm" d="M196 404l8 8M204 404l-8 8"/></g>
+          <g><circle class="x" cx="287" cy="396" r="10"/><path class="xm" d="M283 392l8 8M291 392l-8 8"/></g>
+        </svg>
+        <div class="node yes" data-k="cbar" style="left:23.75%;top:6.4%"><span class="nd"><svg class="ico" aria-hidden="true"><use href="#i-bank"/></svg></span><span>cbar.az</span></div>
+        <div class="node yes" data-k="erapi" style="left:76.25%;top:6.4%"><span class="nd"><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg></span><span>er-api.com</span></div>
+        <div class="phone" style="top:49%;width:30%"><span class="cam" aria-hidden="true"></span><div class="screen"><div class="sb" aria-hidden="true"><span>9:41</span><span class="icons"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="15" width="3.5" height="6" rx="1"/><rect x="7.5" y="11" width="3.5" height="10" rx="1"/><rect x="13" y="7" width="3.5" height="14" rx="1"/><rect x="18.5" y="3" width="3.5" height="18" rx="1"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.5 1.6 8.9a15 15 0 0 1 20.8 0z"/></svg><svg viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1.5" y="6" width="22" height="12" rx="3.5"/><rect x="4" y="8.5" width="15" height="7" rx="1.5" fill="currentColor" stroke="none"/><path d="M26 10v4" stroke-linecap="round"/></svg></span></div><div class="view"><img src="assets/shots/light-6-settings.webp" alt="" width="1100" height="2200" loading="lazy" decoding="async"></div></div><span class="lock"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg>Şifrələnib</span></div>
+        <div class="node no" data-k="server" style="left:17.5%;top:93.5%"><span class="nd"><svg class="ico" aria-hidden="true"><use href="#i-server"/></svg></span><span>Server</span></div>
+        <div class="node no" data-k="ads" style="left:50%;top:93.5%"><span class="nd"><svg class="ico" aria-hidden="true"><use href="#i-ad"/></svg></span><span>Reklam</span></div>
+        <div class="node no" data-k="cloud" style="left:82.5%;top:93.5%"><span class="nd"><svg class="ico" aria-hidden="true"><use href="#i-cloud"/></svg></span><span>Bulud</span></div>
       </div>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section" id="details">
     <div class="wrap">
-      <div class="center reveal"><span class="kicker">Detallar</span><h2 class="title">Kiçik şeylər, düzgün edilib</h2></div>
-      <div class="minis">
-        <article class="mini reveal">
-          <h3>Dörd dil</h3><p>Düyməyə toxunun, tətbiqdəki yazı dəyişsin.</p>
-          <div class="seg" data-kind="lang" role="group" aria-label="Dörd dil">
-            <button type="button" aria-pressed="true" data-lang="az" data-text="ÜMUMİ BALANS">AZ</button>
-            <button type="button" aria-pressed="false" data-lang="en" data-text="TOTAL BALANCE">EN</button>
-            <button type="button" aria-pressed="false" data-lang="ru" data-text="ОБЩИЙ БАЛАНС">RU</button>
-            <button type="button" aria-pressed="false" data-lang="tr" data-text="TOPLAM BAKİYE">TR</button>
+      <div class="center reveal"><span class="kicker">Detallar</span><h2 class="title">Hər gün istifadə üçün düşünülüb</h2><p class="lead">Toxunun, sürüşdürün, yoxlayın. Bunlar tətbiqdə olduğu kimidir.</p></div>
+      <div class="bento">
+        <article class="tile w7 t-lav reveal">
+          <h3>İşıqlı və qaranlıq</h3><p>Pərdəni sürüşdürün. Tətbiq sistemi izləyir və ya rejimi özünüz seçirsiniz.</p>
+          <div class="stage cmp">
+            <div class="phone"><span class="cam" aria-hidden="true"></span><div class="screen"><div class="sb" aria-hidden="true"><span>9:41</span><span class="icons"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="15" width="3.5" height="6" rx="1"/><rect x="7.5" y="11" width="3.5" height="10" rx="1"/><rect x="13" y="7" width="3.5" height="14" rx="1"/><rect x="18.5" y="3" width="3.5" height="18" rx="1"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.5 1.6 8.9a15 15 0 0 1 20.8 0z"/></svg><svg viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1.5" y="6" width="22" height="12" rx="3.5"/><rect x="4" y="8.5" width="15" height="7" rx="1.5" fill="currentColor" stroke="none"/><path d="M26 10v4" stroke-linecap="round"/></svg></span></div><div class="view">
+              <img src="assets/shots/light-1-dashboard.webp" alt="" width="1100" height="2200" loading="lazy" decoding="async">
+              <img class="dk" src="assets/shots/dark-1-dashboard.webp" alt="" width="1100" height="2200" loading="lazy" decoding="async">
+              <span class="lbl l">İşıqlı</span><span class="lbl d">Qaranlıq</span>
+              <span class="handle"></span>
+              <input type="range" min="0" max="100" value="50" aria-label="İşıqlı və qaranlıq rejimi müqayisə et">
+            </div></div></div>
           </div>
-          <div class="balance"><small id="lang-label" lang="az" aria-live="polite">ÜMUMİ BALANS</small><b>₼4,184.60</b></div>
         </article>
-        <article class="mini reveal">
+        <article class="tile w5 t-sky reveal">
+          <h3>Dörd dil</h3><p>Azərbaycanca, ingiliscə, rusca və türkcə. Tarix və rəqəm formatları da dəyişir.</p>
+          <div class="stage">
+            <div style="display:grid;justify-items:center;width:100%">
+              <div class="seg lang-seg" data-kind="lang" role="group" aria-label="Dörd dil">
+                <button type="button" aria-pressed="true" data-lang="az">AZ</button>
+                <button type="button" aria-pressed="false" data-lang="en">EN</button>
+                <button type="button" aria-pressed="false" data-lang="ru">RU</button>
+                <button type="button" aria-pressed="false" data-lang="tr">TR</button>
+              </div>
+              <div class="app-card" id="lang-card" lang="az" aria-live="polite">
+                <div class="k" data-t="total">ÜMUMİ BALANS</div>
+                <div class="big">₼4,184.60</div>
+                <div class="chips"><span class="up" data-t="up">↑ +₼1,850.00 bu ay</span><span class="down" data-t="down">↓ -₼295.40 bu ay</span></div>
+                <div class="row"><b data-t="wallets">Cüzdanlarım</b><span data-t="all">Hamısını gör</span></div>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="tile w5 t-mint reveal">
           <h3>Hər cüzdan öz valyutasında</h3><p>Məbləğlər tam qəpiklə hesablanır, yuvarlaqlaşma xətası yığılmır.</p>
-          <div class="cur" aria-hidden="true">
-            <div><span class="flag" style="background:#ede7fd;color:#6d28d9">₼</span><span>Bank kartı</span><b>3,331.90</b></div>
-            <div><span class="flag" style="background:#e3f5ec;color:#16a06a">$</span><span>Yığım</span><b>420.00</b></div>
-            <div><span class="flag" style="background:#e6effc;color:#2563eb">€</span><span>Nağd</span><b>150.00</b></div>
+          <div class="stage">
+            <div style="display:grid;justify-items:center;width:100%">
+              <button class="fan" type="button" aria-expanded="false" aria-label="Cüzdanları aç">
+                <span class="wcard"><span class="t"><i style="background:#2563eb"></i>BANK</span><span class="b"><span class="n">Kapital Bank</span><span class="a">₼3,331.90</span></span></span>
+                <span class="wcard"><span class="t"><i style="background:#16a06a"></i>YIĞIM</span><span class="b"><span class="n">Səfər fondu</span><span class="a">$420.00</span></span></span>
+                <span class="wcard"><span class="t"><i style="background:#7c3aed"></i>NAĞD</span><span class="b"><span class="n">Cib</span><span class="a">€150.00</span></span></span>
+              </button>
+              <p class="fan-hint">Kartlara toxunun</p>
+            </div>
           </div>
         </article>
-        <article class="mini reveal">
-          <h3>İşıqlı və qaranlıq</h3><p>Sistemi izləyir və ya özünüz seçirsiniz.</p>
-          <div class="seg" data-kind="mode" role="group" aria-label="İşıqlı və qaranlıq">
-            <button type="button" aria-pressed="true" data-src="assets/shots/light-2-budgets.webp">İşıqlı</button>
-            <button type="button" aria-pressed="false" data-src="assets/shots/dark-2-budgets.webp">Qaranlıq</button>
+        <article class="tile w7 t-peach reveal">
+          <h3>PIN, barmaq izi və ya üz</h3><p>Tətbiq açılanda kilid istəyir. Sınayın: 2580 yazın.</p>
+          <div class="stage">
+            <div class="pin" data-code="2580" data-ok="Kilid açıldı" data-bad="Yanlış PIN">
+              <div class="k">PIN daxil edin</div>
+              <div class="dots4" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+              <div class="pad"><button type="button">1</button><button type="button">2</button><button type="button">3</button><button type="button">4</button><button type="button">5</button><button type="button">6</button><button type="button">7</button><button type="button">8</button><button type="button">9</button><button type="button" class="ghost" tabindex="-1" aria-hidden="true"></button><button type="button">0</button><button type="button" data-del aria-label="Sil">⌫</button></div>
+              <p class="msg" role="status" aria-live="polite"></p>
+            </div>
           </div>
-          <div class="peek"><img id="mode-img" src="assets/shots/light-2-budgets.webp" alt="Büdcələr ekranı" width="1100" height="2200" loading="lazy" decoding="async"></div>
         </article>
       </div>
     </div>

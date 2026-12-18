@@ -13,8 +13,8 @@
 <script>document.documentElement.classList.add("js")</script>
 <link rel="preload" href="../assets/fonts/Inter_400Regular.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="../assets/fonts/SpaceGrotesk_700Bold.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="../assets/site.css">
-<script type="module" src="../assets/site.js"></script>
+<link rel="stylesheet" href="../assets/site.css?v=10">
+<script type="module" src="../assets/site.js?v=10"></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -25,6 +25,11 @@
   <symbol id="i-userx" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m17 8 5 5"/><path d="m22 8-5 5"/></symbol>
   <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
   <symbol id="i-max" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-server" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/></symbol>
+  <symbol id="i-ad" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 15V9.5a2.5 2.5 0 0 1 5 0V15M7 12.5h5M15 9v6h1.5a2.5 2.5 0 0 0 0-6z"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></symbol>
+  <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 22h18M6 18v-7M10 18v-7M14 18v-7M18 18v-7M12 2 20 7H4z"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="currentColor" stroke="none"/></symbol>
 </svg>
 <header class="top">
@@ -69,50 +74,91 @@
     </div>
   </section>
 
-  <section id="privacy">
-    <div class="privacy center reveal">
-      <div class="wrap">
-        <span class="kicker">Privacy</span><h2 class="title">Your data stays with you</h2><p class="lead">We run no servers. We cannot see your records, because they never reach us.</p>
-        <div class="net">
-          <div class="cap"><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg>Everything the app sends over the internet</div>
-          <div class="row"><div><span class="host">www.cbar.az/currencies</span><span class="why">The Central Bank of Azerbaijan's official rate bulletin</span></div><span class="zero">nothing</span></div>
-          <div class="row"><div><span class="host">open.er-api.com/v6/latest/USD</span><span class="why">A fallback source for days the bulletin is not published</span></div><span class="zero">nothing</span></div>
-          <div class="end">The list ends here. No analytics, no crash tracking, no advertising ID.</div>
-        </div>
-        <div class="pgrid"><div class="pcard"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg><h3>Stored encrypted</h3><p>The key is generated on the phone and held in the Android Keystore.</p></div><div class="pcard"><svg class="ico" aria-hidden="true"><use href="#i-cloudoff"/></svg><h3>Kept out of cloud backup</h3><p>You make your own backup, as an encrypted file.</p></div><div class="pcard"><svg class="ico" aria-hidden="true"><use href="#i-userx"/></svg><h3>No account</h3><p>No email, phone number or sign-up.</p></div></div>
+  <section class="section vault" id="privacy">
+    <div class="wrap vault-grid">
+      <div class="vhead reveal"><span class="kicker">Privacy</span><h2 class="title">Your data never leaves the phone</h2><p class="lead">The app only receives a rate table from the internet. It sends nothing about you, because there is nowhere to send it.</p></div>
+      <ul class="dest reveal"><li class="yes" data-k="cbar" tabindex="0"><span class="st"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Central Bank</b><small>cbar.az · official rates come in</small></span><span class="tag">Receive only</span></li><li class="yes" data-k="erapi" tabindex="0"><span class="st"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Fallback source</b><small>er-api.com · days without a bulletin</small></span><span class="tag">Receive only</span></li><li class="no" data-k="server" tabindex="0"><span class="st"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></span><span><b>A Cashelock server</b><small>There is no such server</small></span><span class="tag">None</span></li><li class="no" data-k="ads" tabindex="0"><span class="st"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></span><span><b>Ads and analytics</b><small>No tracker is built in</small></span><span class="tag">None</span></li><li class="no" data-k="cloud" tabindex="0"><span class="st"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></span><span><b>Google cloud backup</b><small>Closed for financial records</small></span><span class="tag">Closed</span></li></ul>
+      <div class="map reveal" aria-hidden="true">
+        <svg class="lines" viewBox="0 0 400 470">
+          <path id="p-cbar" class="ln in" data-k="cbar" d="M95 52 C95 92 150 80 170 108"/>
+          <path id="p-erapi" class="ln in" data-k="erapi" d="M305 52 C305 92 250 80 230 108"/>
+          <path class="ln out" data-k="server" d="M168 352 C150 400 80 392 70 420"/>
+          <path class="ln out" data-k="ads" d="M200 392 L200 420"/>
+          <path class="ln out" data-k="cloud" d="M232 352 C250 400 320 392 330 420"/>
+          <circle class="pk" r="4.5"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#p-cbar"/></animateMotion></circle>
+          <circle class="pk" r="4.5"><animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite"><mpath href="#p-erapi"/></animateMotion></circle>
+          <g><circle class="x" cx="113" cy="396" r="10"/><path class="xm" d="M109 392l8 8M117 392l-8 8"/></g>
+          <g><circle class="x" cx="200" cy="408" r="10"/><path class="xm" d="M196 404l8 8M204 404l-8 8"/></g>
+          <g><circle class="x" cx="287" cy="396" r="10"/><path class="xm" d="M283 392l8 8M291 392l-8 8"/></g>
+        </svg>
+        <div class="node yes" data-k="cbar" style="left:23.75%;top:6.4%"><span class="nd"><svg class="ico" aria-hidden="true"><use href="#i-bank"/></svg></span><span>cbar.az</span></div>
+        <div class="node yes" data-k="erapi" style="left:76.25%;top:6.4%"><span class="nd"><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg></span><span>er-api.com</span></div>
+        <div class="phone" style="top:49%;width:30%"><span class="cam" aria-hidden="true"></span><div class="screen"><div class="sb" aria-hidden="true"><span>9:41</span><span class="icons"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="15" width="3.5" height="6" rx="1"/><rect x="7.5" y="11" width="3.5" height="10" rx="1"/><rect x="13" y="7" width="3.5" height="14" rx="1"/><rect x="18.5" y="3" width="3.5" height="18" rx="1"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.5 1.6 8.9a15 15 0 0 1 20.8 0z"/></svg><svg viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1.5" y="6" width="22" height="12" rx="3.5"/><rect x="4" y="8.5" width="15" height="7" rx="1.5" fill="currentColor" stroke="none"/><path d="M26 10v4" stroke-linecap="round"/></svg></span></div><div class="view"><img src="../assets/shots/light-6-settings.webp" alt="" width="1100" height="2200" loading="lazy" decoding="async"></div></div><span class="lock"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg>Encrypted</span></div>
+        <div class="node no" data-k="server" style="left:17.5%;top:93.5%"><span class="nd"><svg class="ico" aria-hidden="true"><use href="#i-server"/></svg></span><span>Server</span></div>
+        <div class="node no" data-k="ads" style="left:50%;top:93.5%"><span class="nd"><svg class="ico" aria-hidden="true"><use href="#i-ad"/></svg></span><span>Ads</span></div>
+        <div class="node no" data-k="cloud" style="left:82.5%;top:93.5%"><span class="nd"><svg class="ico" aria-hidden="true"><use href="#i-cloud"/></svg></span><span>Cloud</span></div>
       </div>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section" id="details">
     <div class="wrap">
-      <div class="center reveal"><span class="kicker">Details</span><h2 class="title">Small things, done right</h2></div>
-      <div class="minis">
-        <article class="mini reveal">
-          <h3>Four languages</h3><p>Tap a button and the app's text changes.</p>
-          <div class="seg" data-kind="lang" role="group" aria-label="Four languages">
-            <button type="button" aria-pressed="false" data-lang="az" data-text="ÜMUMİ BALANS">AZ</button>
-            <button type="button" aria-pressed="true" data-lang="en" data-text="TOTAL BALANCE">EN</button>
-            <button type="button" aria-pressed="false" data-lang="ru" data-text="ОБЩИЙ БАЛАНС">RU</button>
-            <button type="button" aria-pressed="false" data-lang="tr" data-text="TOPLAM BAKİYE">TR</button>
+      <div class="center reveal"><span class="kicker">Details</span><h2 class="title">Made for everyday use</h2><p class="lead">Tap, slide, try. These work the way they do in the app.</p></div>
+      <div class="bento">
+        <article class="tile w7 t-lav reveal">
+          <h3>Light and dark</h3><p>Drag the divider. The app follows your system, or you pick the mode.</p>
+          <div class="stage cmp">
+            <div class="phone"><span class="cam" aria-hidden="true"></span><div class="screen"><div class="sb" aria-hidden="true"><span>9:41</span><span class="icons"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="15" width="3.5" height="6" rx="1"/><rect x="7.5" y="11" width="3.5" height="10" rx="1"/><rect x="13" y="7" width="3.5" height="14" rx="1"/><rect x="18.5" y="3" width="3.5" height="18" rx="1"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.5 1.6 8.9a15 15 0 0 1 20.8 0z"/></svg><svg viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1.5" y="6" width="22" height="12" rx="3.5"/><rect x="4" y="8.5" width="15" height="7" rx="1.5" fill="currentColor" stroke="none"/><path d="M26 10v4" stroke-linecap="round"/></svg></span></div><div class="view">
+              <img src="../assets/shots/light-1-dashboard.webp" alt="" width="1100" height="2200" loading="lazy" decoding="async">
+              <img class="dk" src="../assets/shots/dark-1-dashboard.webp" alt="" width="1100" height="2200" loading="lazy" decoding="async">
+              <span class="lbl l">Light</span><span class="lbl d">Dark</span>
+              <span class="handle"></span>
+              <input type="range" min="0" max="100" value="50" aria-label="Compare light and dark mode">
+            </div></div></div>
           </div>
-          <div class="balance"><small id="lang-label" lang="en" aria-live="polite">TOTAL BALANCE</small><b>₼4,184.60</b></div>
         </article>
-        <article class="mini reveal">
+        <article class="tile w5 t-sky reveal">
+          <h3>Four languages</h3><p>Azerbaijani, English, Russian and Turkish. Date and number formats change too.</p>
+          <div class="stage">
+            <div style="display:grid;justify-items:center;width:100%">
+              <div class="seg lang-seg" data-kind="lang" role="group" aria-label="Four languages">
+                <button type="button" aria-pressed="false" data-lang="az">AZ</button>
+                <button type="button" aria-pressed="true" data-lang="en">EN</button>
+                <button type="button" aria-pressed="false" data-lang="ru">RU</button>
+                <button type="button" aria-pressed="false" data-lang="tr">TR</button>
+              </div>
+              <div class="app-card" id="lang-card" lang="en" aria-live="polite">
+                <div class="k" data-t="total">TOTAL BALANCE</div>
+                <div class="big">₼4,184.60</div>
+                <div class="chips"><span class="up" data-t="up">↑ +₼1,850.00 this month</span><span class="down" data-t="down">↓ -₼295.40 this month</span></div>
+                <div class="row"><b data-t="wallets">My Wallets</b><span data-t="all">See All</span></div>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="tile w5 t-mint reveal">
           <h3>Each wallet in its own currency</h3><p>Amounts are calculated in whole minor units, so rounding errors cannot build up.</p>
-          <div class="cur" aria-hidden="true">
-            <div><span class="flag" style="background:#ede7fd;color:#6d28d9">₼</span><span>Bank card</span><b>3,331.90</b></div>
-            <div><span class="flag" style="background:#e3f5ec;color:#16a06a">$</span><span>Savings</span><b>420.00</b></div>
-            <div><span class="flag" style="background:#e6effc;color:#2563eb">€</span><span>Cash</span><b>150.00</b></div>
+          <div class="stage">
+            <div style="display:grid;justify-items:center;width:100%">
+              <button class="fan" type="button" aria-expanded="false" aria-label="Open the wallets">
+                <span class="wcard"><span class="t"><i style="background:#2563eb"></i>BANK</span><span class="b"><span class="n">Kapital Bank</span><span class="a">₼3,331.90</span></span></span>
+                <span class="wcard"><span class="t"><i style="background:#16a06a"></i>SAVINGS</span><span class="b"><span class="n">Travel fund</span><span class="a">$420.00</span></span></span>
+                <span class="wcard"><span class="t"><i style="background:#7c3aed"></i>CASH</span><span class="b"><span class="n">Pocket</span><span class="a">€150.00</span></span></span>
+              </button>
+              <p class="fan-hint">Tap the cards</p>
+            </div>
           </div>
         </article>
-        <article class="mini reveal">
-          <h3>Light and dark</h3><p>Follows your system, or pick one yourself.</p>
-          <div class="seg" data-kind="mode" role="group" aria-label="Light and dark">
-            <button type="button" aria-pressed="true" data-src="../assets/shots/light-2-budgets.webp">Light</button>
-            <button type="button" aria-pressed="false" data-src="../assets/shots/dark-2-budgets.webp">Dark</button>
+        <article class="tile w7 t-peach reveal">
+          <h3>PIN, fingerprint or face</h3><p>The app asks for the lock when it opens. Try it: type 2580.</p>
+          <div class="stage">
+            <div class="pin" data-code="2580" data-ok="Unlocked" data-bad="Wrong PIN">
+              <div class="k">Enter PIN</div>
+              <div class="dots4" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+              <div class="pad"><button type="button">1</button><button type="button">2</button><button type="button">3</button><button type="button">4</button><button type="button">5</button><button type="button">6</button><button type="button">7</button><button type="button">8</button><button type="button">9</button><button type="button" class="ghost" tabindex="-1" aria-hidden="true"></button><button type="button">0</button><button type="button" data-del aria-label="Delete">⌫</button></div>
+              <p class="msg" role="status" aria-live="polite"></p>
+            </div>
           </div>
-          <div class="peek"><img id="mode-img" src="../assets/shots/light-2-budgets.webp" alt="Budgets screen" width="1100" height="2200" loading="lazy" decoding="async"></div>
         </article>
       </div>
     </div>
