@@ -2,210 +2,229 @@
 <html lang="az">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Cashelock — Şəxsi Maliyyə</title>
-<meta name="description" content="Xərclərinizi izləyin. Hesab yoxdur, reklam yoxdur — məlumat telefonunuzda qalır.">
-<meta name="theme-color" content="#faf8f5">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cashelock — Android üçün məxfi şəxsi maliyyə</title>
+<meta name="description" content="Xərclərinizi, büdcələrinizi və yığımlarınızı Android telefonunuzda izləyin. Hesab yoxdur, reklam yoxdur. Maliyyə qeydləriniz cihazınızda şifrələnmiş qalır.">
+<meta name="theme-color" content="#101d1b">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cashelock">
+<meta property="og:title" content="Cashelock — Android üçün məxfi şəxsi maliyyə">
+<meta property="og:description" content="Xərclərinizi, büdcələrinizi və yığımlarınızı Android telefonunuzda izləyin. Hesab yoxdur, reklam yoxdur. Maliyyə qeydləriniz cihazınızda şifrələnmiş qalır.">
+<meta property="og:locale" content="az_AZ">
+<meta property="og:url" content="https://lvusall.github.io/cashelock.github.io/">
+<meta property="og:image" content="https://lvusall.github.io/cashelock.github.io/assets/og-az.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.png">
-<link rel="alternate" hreflang="az" href="./">
-<link rel="alternate" hreflang="en" href="en/">
-<link rel="preload" href="assets/shots/light-1-dashboard.webp" as="image">
+<link rel="canonical" href="https://lvusall.github.io/cashelock.github.io/">
+<link rel="alternate" hreflang="az" href="https://lvusall.github.io/cashelock.github.io/"><link rel="alternate" hreflang="en" href="https://lvusall.github.io/cashelock.github.io/en/"><link rel="alternate" hreflang="ru" href="https://lvusall.github.io/cashelock.github.io/ru/"><link rel="alternate" hreflang="tr" href="https://lvusall.github.io/cashelock.github.io/tr/"><link rel="alternate" hreflang="x-default" href="https://lvusall.github.io/cashelock.github.io/">
+<link rel="preload" href="assets/fonts/Geist_600SemiBold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="assets/shots/light-1-dashboard.webp" as="image" media="(prefers-color-scheme: light)">
+<link rel="preload" href="assets/shots/dark-1-dashboard.webp" as="image" media="(prefers-color-scheme: dark)">
 <script>document.documentElement.classList.add("js")</script>
-<link rel="preload" href="assets/fonts/Inter_400Regular.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="preload" href="assets/fonts/SpaceGrotesk_700Bold.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=10">
-<script type="module" src="assets/site.js?v=10"></script>
+<link rel="stylesheet" href="assets/site.css?v=25">
+<script type="module" src="assets/site.js?v=25"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Cashelock", "operatingSystem": "Android", "applicationCategory": "FinanceApplication", "description": "Xərclərinizi, büdcələrinizi və yığımlarınızı Android telefonunuzda izləyin. Hesab yoxdur, reklam yoxdur. Maliyyə qeydləriniz cihazınızda şifrələnmiş qalır.", "inLanguage": ["az", "en", "ru", "tr"]}</script>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
-  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
-  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
-  <symbol id="i-cloudoff" viewBox="0 0 24 24"><path d="m2 2 20 20"/><path d="M5.782 5.782A7 7 0 0 0 9 19h8.5a4.5 4.5 0 0 0 1.307-.193"/><path d="M21.532 16.5A4.5 4.5 0 0 0 17.5 10h-1.79A7.008 7.008 0 0 0 10 5.07"/></symbol>
-  <symbol id="i-userx" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m17 8 5 5"/><path d="m22 8-5 5"/></symbol>
-  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
-  <symbol id="i-max" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></symbol>
-  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
-  <symbol id="i-server" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/></symbol>
-  <symbol id="i-ad" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 15V9.5a2.5 2.5 0 0 1 5 0V15M7 12.5h5M15 9v6h1.5a2.5 2.5 0 0 0 0-6z"/></symbol>
-  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></symbol>
-  <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 22h18M6 18v-7M10 18v-7M14 18v-7M18 18v-7M12 2 20 7H4z"/></symbol>
-  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="currentColor" stroke="none"/></symbol>
-</svg>
-<header class="top">
+<a class="skip" href="#main">Məzmuna keç</a>
+
+<header class="nav">
   <div class="wrap">
-    <a class="brand" href="./"><span class="mark" aria-hidden="true"><span class="bars"><i></i><i></i><i></i></span></span>Cashelock</a>
-    <nav aria-label="Əsas">
-      <a class="link" href="#features">İmkanlar</a>
-      <a class="link" href="#privacy">Məxfilik</a>
-      <a class="link" href="#faq">Suallar</a>
-      <a class="link lang" href="en/" lang="en" hreflang="en">EN</a>
-      <a class="btn btn-primary btn-sm" href="#demo">Sına</a>
-    </nav>
+    <a class="brand" href="./"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Cashelock</a>
+    <nav class="nav-links" aria-label="Əsas"><a href="#features">İmkanlar</a><a href="#privacy">Məxfilik</a><a href="#how">Necə işləyir</a><a href="#faq">Suallar</a></nav>
+    <div class="nav-actions">
+      <details class="lang "><summary aria-label="Dil"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><span>AZ</span><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ul><li><a href="./" lang="az" hreflang="az" aria-current="true">Azərbaycanca</a></li><li><a href="en/" lang="en" hreflang="en">English</a></li><li><a href="ru/" lang="ru" hreflang="ru">Русский</a></li><li><a href="tr/" lang="tr" hreflang="tr">Türkçe</a></li></ul></details>
+      <a class="btn btn-jade nav-cta" href="#explore">Cashelock-u sına</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Menyu"><span></span></button>
+    </div>
   </div>
 </header>
+<div class="sheet" id="sheet" hidden>
+  <a href="#features">İmkanlar</a><a href="#privacy">Məxfilik</a><a href="#how">Necə işləyir</a><a href="#faq">Suallar</a>
+  <a class="btn btn-jade" href="#explore">Cashelock-u sına</a>
+  <div class="langs" role="group" aria-label="Dil"><a href="./" lang="az" hreflang="az" aria-current="true">Azərbaycanca</a><a href="en/" lang="en" hreflang="en">English</a><a href="ru/" lang="ru" hreflang="ru">Русский</a><a href="tr/" lang="tr" hreflang="tr">Türkçe</a></div>
+</div>
 
-<main>
-  <section class="hero">
+<main id="main">
+  <section class="hero dark" aria-labelledby="hero-title">
     <div class="wrap hero-grid">
       <div>
-        <p class="pill rise"><b>Tezliklə</b>Android üçün Google Play-də</p>
-        <h1 class="rise d1">Pulunuzun hesabı, yalnız telefonunuzda</h1>
-        <p class="sub rise d2">Xərclər, büdcələr və yığımlar bir tətbiqdə. Qeydiyyat yoxdur, reklam yoxdur, məlumatınız heç yerə getmir.</p>
-        <div class="ctas rise d3"><a class="btn btn-primary" href="#demo"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg>Brauzerdə sına</a><a class="btn btn-ghost" href="#features">Necə işləyir</a></div>
-        <ul class="trust rise d4"><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Hesab tələb etmir</li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Reklamsız</li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>İnternetsiz işləyir</li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>4 dil</li></ul>
+        <h1 class="display in" id="hero-title" lang="en"><span>Your Money.</span><span>Your Device.</span><span>Your Control.</span></h1>
+        <p class="lead in d1">Maliyyə qeydlərinizi cihazınızda saxlayan şəxsi maliyyə tətbiqi. Hesab yaratmadan xərcləri izləyin, büdcələri idarə edin və pulunuzun hara getdiyini anlayın.</p>
+        <p class="actions in d2"><a class="btn btn-jade" href="#explore">Tətbiqə bax<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a><a class="btn btn-line" href="#how">Necə işlədiyini gör</a></p>
+        <ul class="facts in d3"><li><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Hesab tələb etmir</li><li><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Reklamsız</li><li><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>İnternetsiz işləyir</li></ul>
+        <p class="release in d4"><i aria-hidden="true"></i>Android üçün. Tezliklə Google Play-də.</p>
       </div>
-      <div class="rise d3">
-        <div class="showcase">
-          <div class="chip chip-a"><span class="badge"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg></span><span><strong>Şifrələnib</strong>Məlumat yalnız cihazda</span></div>
-          <div class="chip chip-b"><div class="row"><span>Yemək büdcəsi</span><strong>₼182.10</strong></div><div class="bar"><i></i></div><div class="row" style="margin-top:6px"><span>Aylıq limit</span><span>₼400.00</span></div></div>
-          <div class="phone"><span class="cam" aria-hidden="true"></span><div class="screen"><div class="sb" aria-hidden="true"><span>9:41</span><span class="icons"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="15" width="3.5" height="6" rx="1"/><rect x="7.5" y="11" width="3.5" height="10" rx="1"/><rect x="13" y="7" width="3.5" height="14" rx="1"/><rect x="18.5" y="3" width="3.5" height="18" rx="1"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.5 1.6 8.9a15 15 0 0 1 20.8 0z"/></svg><svg viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1.5" y="6" width="22" height="12" rx="3.5"/><rect x="4" y="8.5" width="15" height="7" rx="1.5" fill="currentColor" stroke="none"/><path d="M26 10v4" stroke-linecap="round"/></svg></span></div><div class="view"><div class="reel" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Tətbiq ekranları, yana sürüşdürün"><img src="assets/shots/light-1-dashboard.webp" alt="Əsas ekran" width="1100" height="2200"><img src="assets/shots/light-2-budgets.webp" alt="Büdcələr" width="1100" height="2200" loading="lazy" decoding="async"><img src="assets/shots/light-3-calendar.webp" alt="Təqvim" width="1100" height="2200" loading="lazy" decoding="async"><img src="assets/shots/light-4-analytics.webp" alt="Analitika" width="1100" height="2200" loading="lazy" decoding="async"><img src="assets/shots/light-5-add-expense.webp" alt="Xərc əlavə et" width="1100" height="2200" loading="lazy" decoding="async"></div></div></div></div>
+      <div class="boundary">
+        <span class="boundary-label"><i aria-hidden="true"></i>Bu cihazda</span>
+        <div class="device follow"><div class="glass"><div class="bar" aria-hidden="true"><span>9:41</span><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="15" width="3.5" height="6" rx="1"/><rect x="7.5" y="11" width="3.5" height="10" rx="1"/><rect x="13" y="7" width="3.5" height="14" rx="1"/><rect x="18.5" y="3" width="3.5" height="18" rx="1"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.5 1.6 8.9a15 15 0 0 1 20.8 0z"/></svg><svg viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1.5" y="6" width="22" height="12" rx="3.5"/><rect x="4" y="8.5" width="15" height="7" rx="1.5" fill="currentColor" stroke="none"/></svg></span></div><span class="cam" aria-hidden="true"></span><div class="screen"><picture><source srcset="assets/shots/dark-1-dashboard.webp" media="(prefers-color-scheme: dark)"><img src="assets/shots/light-1-dashboard.webp" alt="Cashelock-un əsas ekranı: ümumi balans, cüzdanlar və kateqoriyalar üzrə xərclər" width="1100" height="2200" fetchpriority="high"></picture></div></div></div>
+        <span class="boundary-foot">Şifrələnmiş</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="privacy" aria-labelledby="privacy-title">
+    <div class="wrap">
+      <div class="head reveal">
+        <h2 class="h2" id="privacy-title">Maliyyə həyatınız yalnız sizə aiddir.</h2>
+        <p class="lead">Cashelock-da yazdığınız hər şey telefonunuzda qalır. Tətbiq internetdən yalnız ictimai məzənnə məlumatını alır. Bu sorğularda maliyyə qeydi yoxdur; istənilən internet sorğusu kimi, məzənnə serveri IP ünvanınızı görür.</p>
+      </div>
+      <div class="arch reveal" data-path="records">
+        <div class="arch-switch" role="group" aria-label="Hansı məlumatın yolunu izləmək istədiyinizi seçin">
+          <button type="button" class="r" aria-pressed="true" data-path="records" data-caption="Siz əməliyyat yazırsınız. Tətbiq onu şifrələyir və bu telefondakı yaddaşa yazır. Tətbiq qeydlərinizi heç bir serverə göndərmir."><i aria-hidden="true"></i>Qeydlərinizin yolu</button>
+          <button type="button" class="x" aria-pressed="false" data-path="rates" data-caption="Tətbiq rəsmi məzənnələri Azərbaycan Mərkəzi Bankından, bülleten olmayan günlərdə isə ictimai ehtiyat mənbədən alır. İçəri ictimai məlumat gəlir, qeydləriniz yerində qalır."><i aria-hidden="true"></i>Məzənnələrin yolu</button>
         </div>
-        <div class="dots"><button type="button" aria-label="Əsas ekran" aria-current="true"></button><button type="button" aria-label="Büdcələr" aria-current="false"></button><button type="button" aria-label="Təqvim" aria-current="false"></button><button type="button" aria-label="Analitika" aria-current="false"></button><button type="button" aria-label="Xərc əlavə et" aria-current="false"></button></div>
-        <p class="swipe-hint">Ekranı barmaqla yana sürüşdürün</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="features">
-    <div class="wrap">
-      <div class="center reveal"><span class="kicker">İmkanlar</span><h2 class="title">Pulunuzu idarə etmək üçün lazım olan hər şey</h2><p class="lead">Cüzdanlar, büdcələr, analitika və qəbz skaneri. Hamısı telefonda işləyir.</p></div>
-      <div class="features"><article class="feature lav reveal"><div class="text"><h3>Bütün pulunuz bir baxışda</h3><p>Ümumi balans, cüzdanlar və bu ayın gəlir-xərci tətbiqi açan kimi görünür.</p><ul class="ticks"><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Nağd, bank kartı, yığım və kredit kartı</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Hər cüzdan öz valyutasında</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Rəsmi Mərkəzi Bank məzənnəsi</span></li></ul></div><div class="art"><div class="phone "><span class="cam" aria-hidden="true"></span><div class="screen"><div class="sb" aria-hidden="true"><span>9:41</span><span class="icons"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="15" width="3.5" height="6" rx="1"/><rect x="7.5" y="11" width="3.5" height="10" rx="1"/><rect x="13" y="7" width="3.5" height="14" rx="1"/><rect x="18.5" y="3" width="3.5" height="18" rx="1"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.5 1.6 8.9a15 15 0 0 1 20.8 0z"/></svg><svg viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1.5" y="6" width="22" height="12" rx="3.5"/><rect x="4" y="8.5" width="15" height="7" rx="1.5" fill="currentColor" stroke="none"/><path d="M26 10v4" stroke-linecap="round"/></svg></span></div><div class="view"><img src="assets/shots/light-1-dashboard.webp" alt="Bütün pulunuz bir baxışda" width="1100" height="2200" loading="lazy" decoding="async"></div></div></div></div></article><article class="feature mint reveal"><div class="text"><h3>Büdcə limitə çatmamış xəbər verir</h3><p>Kateqoriya üzrə büdcə qurun, nə qədər xərclədiyinizi və nə qədər qaldığını görün.</p><ul class="ticks"><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Həftəlik, aylıq və ya illik</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Yığım hədəfləri və borc izləyicisi</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Abunəliklər vaxtında avtomatik yazılır</span></li></ul></div><div class="art"><div class="phone "><span class="cam" aria-hidden="true"></span><div class="screen"><div class="sb" aria-hidden="true"><span>9:41</span><span class="icons"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="15" width="3.5" height="6" rx="1"/><rect x="7.5" y="11" width="3.5" height="10" rx="1"/><rect x="13" y="7" width="3.5" height="14" rx="1"/><rect x="18.5" y="3" width="3.5" height="18" rx="1"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.5 1.6 8.9a15 15 0 0 1 20.8 0z"/></svg><svg viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1.5" y="6" width="22" height="12" rx="3.5"/><rect x="4" y="8.5" width="15" height="7" rx="1.5" fill="currentColor" stroke="none"/><path d="M26 10v4" stroke-linecap="round"/></svg></span></div><div class="view"><img src="assets/shots/light-2-budgets.webp" alt="Büdcə limitə çatmamış xəbər verir" width="1100" height="2200" loading="lazy" decoding="async"></div></div></div></div></article><article class="feature peach reveal"><div class="text"><h3>Xərci saniyələrlə yazın</h3><p>Məbləğ, cüzdan, kateqoriya. Qəbzin şəklini çəkin, qalanını tətbiq doldursun.</p><ul class="ticks"><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Qəbz skaneri telefonun özündə oxuyur, şəkil heç yerə getmir</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Məbləği vergüllə də yazın: 7,25</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>15 kateqoriya</span></li></ul></div><div class="art"><div class="phone "><span class="cam" aria-hidden="true"></span><div class="screen"><div class="sb" aria-hidden="true"><span>9:41</span><span class="icons"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="15" width="3.5" height="6" rx="1"/><rect x="7.5" y="11" width="3.5" height="10" rx="1"/><rect x="13" y="7" width="3.5" height="14" rx="1"/><rect x="18.5" y="3" width="3.5" height="18" rx="1"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.5 1.6 8.9a15 15 0 0 1 20.8 0z"/></svg><svg viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1.5" y="6" width="22" height="12" rx="3.5"/><rect x="4" y="8.5" width="15" height="7" rx="1.5" fill="currentColor" stroke="none"/><path d="M26 10v4" stroke-linecap="round"/></svg></span></div><div class="view"><img src="assets/shots/light-5-add-expense.webp" alt="Xərci saniyələrlə yazın" width="1100" height="2200" loading="lazy" decoding="async"></div></div></div></div></article><article class="feature sky reveal"><div class="text"><h3>Pulun hara getdiyini görün</h3><p>Kateqoriya bölgüsü, xərc tendensiyası və təqvim. Həftə, ay, rüb və ya il üzrə.</p><ul class="ticks"><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Kateqoriyalar üzrə faiz bölgüsü</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Gəlir və xərc müqayisəsi</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Gün-gün xərc təqvimi</span></li></ul></div><div class="art"><div class="phone "><span class="cam" aria-hidden="true"></span><div class="screen"><div class="sb" aria-hidden="true"><span>9:41</span><span class="icons"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="15" width="3.5" height="6" rx="1"/><rect x="7.5" y="11" width="3.5" height="10" rx="1"/><rect x="13" y="7" width="3.5" height="14" rx="1"/><rect x="18.5" y="3" width="3.5" height="18" rx="1"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.5 1.6 8.9a15 15 0 0 1 20.8 0z"/></svg><svg viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1.5" y="6" width="22" height="12" rx="3.5"/><rect x="4" y="8.5" width="15" height="7" rx="1.5" fill="currentColor" stroke="none"/><path d="M26 10v4" stroke-linecap="round"/></svg></span></div><div class="view"><img src="assets/shots/light-4-analytics.webp" alt="Pulun hara getdiyini görün" width="1100" height="2200" loading="lazy" decoding="async"></div></div></div></div></article></div>
-    </div>
-  </section>
-
-  <section class="section vault" id="privacy">
-    <div class="wrap vault-grid">
-      <div class="vhead reveal"><span class="kicker">Məxfilik</span><h2 class="title">Məlumatınız telefondan çıxmır</h2><p class="lead">Tətbiq internetdən yalnız məzənnə cədvəli alır. Sizin haqqınızda heç nə göndərmir, çünki göndəriləcək yer yoxdur.</p></div>
-      <ul class="dest reveal"><li class="yes" data-k="cbar" tabindex="0"><span class="st"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Mərkəzi Bank</b><small>cbar.az · rəsmi məzənnə gəlir</small></span><span class="tag">Yalnız alır</span></li><li class="yes" data-k="erapi" tabindex="0"><span class="st"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Ehtiyat mənbə</b><small>er-api.com · bülleten olmayan günlər</small></span><span class="tag">Yalnız alır</span></li><li class="no" data-k="server" tabindex="0"><span class="st"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></span><span><b>Cashelock serveri</b><small>Belə server yoxdur</small></span><span class="tag">Yoxdur</span></li><li class="no" data-k="ads" tabindex="0"><span class="st"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></span><span><b>Reklam və analitika</b><small>Heç bir izləyici qoşulmayıb</small></span><span class="tag">Yoxdur</span></li><li class="no" data-k="cloud" tabindex="0"><span class="st"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></span><span><b>Google bulud nüsxəsi</b><small>Maliyyə qeydləri üçün bağlıdır</small></span><span class="tag">Bağlıdır</span></li></ul>
-      <div class="map reveal" aria-hidden="true">
-        <svg class="lines" viewBox="0 0 400 470">
-          <path id="p-cbar" class="ln in" data-k="cbar" d="M95 52 C95 92 150 80 170 108"/>
-          <path id="p-erapi" class="ln in" data-k="erapi" d="M305 52 C305 92 250 80 230 108"/>
-          <path class="ln out" data-k="server" d="M168 352 C150 400 80 392 70 420"/>
-          <path class="ln out" data-k="ads" d="M200 392 L200 420"/>
-          <path class="ln out" data-k="cloud" d="M232 352 C250 400 320 392 330 420"/>
-          <circle class="pk" r="4.5"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#p-cbar"/></animateMotion></circle>
-          <circle class="pk" r="4.5"><animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite"><mpath href="#p-erapi"/></animateMotion></circle>
-          <g><circle class="x" cx="113" cy="396" r="10"/><path class="xm" d="M109 392l8 8M117 392l-8 8"/></g>
-          <g><circle class="x" cx="200" cy="408" r="10"/><path class="xm" d="M196 404l8 8M204 404l-8 8"/></g>
-          <g><circle class="x" cx="287" cy="396" r="10"/><path class="xm" d="M283 392l8 8M291 392l-8 8"/></g>
-        </svg>
-        <div class="node yes" data-k="cbar" style="left:23.75%;top:6.4%"><span class="nd"><svg class="ico" aria-hidden="true"><use href="#i-bank"/></svg></span><span>cbar.az</span></div>
-        <div class="node yes" data-k="erapi" style="left:76.25%;top:6.4%"><span class="nd"><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg></span><span>er-api.com</span></div>
-        <div class="phone" style="top:49%;width:30%"><span class="cam" aria-hidden="true"></span><div class="screen"><div class="sb" aria-hidden="true"><span>9:41</span><span class="icons"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="15" width="3.5" height="6" rx="1"/><rect x="7.5" y="11" width="3.5" height="10" rx="1"/><rect x="13" y="7" width="3.5" height="14" rx="1"/><rect x="18.5" y="3" width="3.5" height="18" rx="1"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.5 1.6 8.9a15 15 0 0 1 20.8 0z"/></svg><svg viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1.5" y="6" width="22" height="12" rx="3.5"/><rect x="4" y="8.5" width="15" height="7" rx="1.5" fill="currentColor" stroke="none"/><path d="M26 10v4" stroke-linecap="round"/></svg></span></div><div class="view"><img src="assets/shots/light-6-settings.webp" alt="" width="1100" height="2200" loading="lazy" decoding="async"></div></div><span class="lock"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg>Şifrələnib</span></div>
-        <div class="node no" data-k="server" style="left:17.5%;top:93.5%"><span class="nd"><svg class="ico" aria-hidden="true"><use href="#i-server"/></svg></span><span>Server</span></div>
-        <div class="node no" data-k="ads" style="left:50%;top:93.5%"><span class="nd"><svg class="ico" aria-hidden="true"><use href="#i-ad"/></svg></span><span>Reklam</span></div>
-        <div class="node no" data-k="cloud" style="left:82.5%;top:93.5%"><span class="nd"><svg class="ico" aria-hidden="true"><use href="#i-cloud"/></svg></span><span>Bulud</span></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="details">
-    <div class="wrap">
-      <div class="center reveal"><span class="kicker">Detallar</span><h2 class="title">Hər gün istifadə üçün düşünülüb</h2><p class="lead">Toxunun, sürüşdürün, yoxlayın. Bunlar tətbiqdə olduğu kimidir.</p></div>
-      <div class="bento">
-        <article class="tile w7 t-lav reveal">
-          <h3>İşıqlı və qaranlıq</h3><p>Pərdəni sürüşdürün. Tətbiq sistemi izləyir və ya rejimi özünüz seçirsiniz.</p>
-          <div class="stage cmp">
-            <div class="phone"><span class="cam" aria-hidden="true"></span><div class="screen"><div class="sb" aria-hidden="true"><span>9:41</span><span class="icons"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="15" width="3.5" height="6" rx="1"/><rect x="7.5" y="11" width="3.5" height="10" rx="1"/><rect x="13" y="7" width="3.5" height="14" rx="1"/><rect x="18.5" y="3" width="3.5" height="18" rx="1"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.5 1.6 8.9a15 15 0 0 1 20.8 0z"/></svg><svg viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1.5" y="6" width="22" height="12" rx="3.5"/><rect x="4" y="8.5" width="15" height="7" rx="1.5" fill="currentColor" stroke="none"/><path d="M26 10v4" stroke-linecap="round"/></svg></span></div><div class="view">
-              <img src="assets/shots/light-1-dashboard.webp" alt="" width="1100" height="2200" loading="lazy" decoding="async">
-              <img class="dk" src="assets/shots/dark-1-dashboard.webp" alt="" width="1100" height="2200" loading="lazy" decoding="async">
-              <span class="lbl l">İşıqlı</span><span class="lbl d">Qaranlıq</span>
-              <span class="handle"></span>
-              <input type="range" min="0" max="100" value="50" aria-label="İşıqlı və qaranlıq rejimi müqayisə et">
-            </div></div></div>
-          </div>
-        </article>
-        <article class="tile w5 t-sky reveal">
-          <h3>Dörd dil</h3><p>Azərbaycanca, ingiliscə, rusca və türkcə. Tarix və rəqəm formatları da dəyişir.</p>
-          <div class="stage">
-            <div style="display:grid;justify-items:center;width:100%">
-              <div class="seg lang-seg" data-kind="lang" role="group" aria-label="Dörd dil">
-                <button type="button" aria-pressed="true" data-lang="az">AZ</button>
-                <button type="button" aria-pressed="false" data-lang="en">EN</button>
-                <button type="button" aria-pressed="false" data-lang="ru">RU</button>
-                <button type="button" aria-pressed="false" data-lang="tr">TR</button>
-              </div>
-              <div class="app-card" id="lang-card" lang="az" aria-live="polite">
-                <div class="k" data-t="total">ÜMUMİ BALANS</div>
-                <div class="big">₼4,184.60</div>
-                <div class="chips"><span class="up" data-t="up">↑ +₼1,850.00 bu ay</span><span class="down" data-t="down">↓ -₼295.40 bu ay</span></div>
-                <div class="row"><b data-t="wallets">Cüzdanlarım</b><span data-t="all">Hamısını gör</span></div>
-              </div>
+        <div class="flow">
+          <div class="zone-device">
+            <span class="boundary-label"><i aria-hidden="true"></i>Bu cihazda</span>
+            <div class="chain">
+              <div class="node" data-k="you"><span class="ni"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span><b>Siz</b><small>Gəlir, xərc və büdcə yazırsınız</small></span></div>
+              <div class="link-v" aria-hidden="true"></div>
+              <div class="node" data-k="app"><span class="ni"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></span><span><b>Cashelock tətbiqi</b><small>Tamamilə telefonda işləyir</small></span></div>
+              <div class="link-v" aria-hidden="true"></div>
+              <div class="node" data-k="store"><span class="ni"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><span><b>Şifrəli yaddaş</b><small>Açar Android Keystore-da qorunur</small></span></div>
             </div>
           </div>
-        </article>
-        <article class="tile w5 t-mint reveal">
-          <h3>Hər cüzdan öz valyutasında</h3><p>Məbləğlər tam qəpiklə hesablanır, yuvarlaqlaşma xətası yığılmır.</p>
-          <div class="stage">
-            <div style="display:grid;justify-items:center;width:100%">
-              <button class="fan" type="button" aria-expanded="false" aria-label="Cüzdanları aç">
-                <span class="wcard"><span class="t"><i style="background:#2563eb"></i>BANK</span><span class="b"><span class="n">Kapital Bank</span><span class="a">₼3,331.90</span></span></span>
-                <span class="wcard"><span class="t"><i style="background:#16a06a"></i>YIĞIM</span><span class="b"><span class="n">Səfər fondu</span><span class="a">$420.00</span></span></span>
-                <span class="wcard"><span class="t"><i style="background:#7c3aed"></i>NAĞD</span><span class="b"><span class="n">Cib</span><span class="a">€150.00</span></span></span>
-              </button>
-              <p class="fan-hint">Kartlara toxunun</p>
-            </div>
+          <div class="zone-out">
+            <div class="node"><span class="ni"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 18v-7M9.5 18v-7M14.5 18v-7M19 18v-7"/><path d="M12 3 21 8H3z"/></svg></span><span><b>Valyuta məzənnələri</b><small>Cihazdan kənarda, ictimai məlumat</small><span class="hosts">cbar.az, open.er-api.com</span></span></div>
+            <div class="link-in"><span class="pipe" aria-hidden="true"></span>Yalnız qəbul edilir. Qeydləriniz heç vaxt göndərilmir.</div>
           </div>
-        </article>
-        <article class="tile w7 t-peach reveal">
-          <h3>PIN, barmaq izi və ya üz</h3><p>Tətbiq açılanda kilid istəyir. Sınayın: 2580 yazın.</p>
-          <div class="stage">
-            <div class="pin" data-code="2580" data-ok="Kilid açıldı" data-bad="Yanlış PIN">
-              <div class="k">PIN daxil edin</div>
-              <div class="dots4" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-              <div class="pad"><button type="button">1</button><button type="button">2</button><button type="button">3</button><button type="button">4</button><button type="button">5</button><button type="button">6</button><button type="button">7</button><button type="button">8</button><button type="button">9</button><button type="button" class="ghost" tabindex="-1" aria-hidden="true"></button><button type="button">0</button><button type="button" data-del aria-label="Sil">⌫</button></div>
-              <p class="msg" role="status" aria-live="polite"></p>
-            </div>
-          </div>
-        </article>
+        </div>
+        <p class="arch-caption" aria-live="polite">Siz əməliyyat yazırsınız. Tətbiq onu şifrələyir və bu telefondakı yaddaşa yazır. Tətbiq qeydlərinizi heç bir serverə göndərmir.</p>
+        <div class="legend"><span><i aria-hidden="true"></i>Maliyyə qeydləriniz: cihazda qalır</span><span><i class="g" aria-hidden="true"></i>Valyuta məzənnələri: ictimai məlumat, yüklənir</span></div>
       </div>
+      <ul class="points"><li><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="m17 8 5 5M22 8l-5 5"/></svg><div><b>Hesab yoxdur</b><p>Qeydiyyat, e-poçt və ya telefon nömrəsi istənmir. Tətbiqi açın və başlayın.</p></div></li><li><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.7 5.1A10 10 0 0 1 12 5c5 0 9 4.5 10 7a13 13 0 0 1-2.2 3.3"/><path d="M6.6 6.6C4.4 8 2.8 10.2 2 12c1 2.5 5 7 10 7 1.9 0 3.6-.6 5.1-1.5"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="m2 2 20 20"/></svg><div><b>Reklam və izləyici yoxdur</b><p>Reklam şəbəkəsi, analitika və ya çökmə hesabatı qoşulmayıb.</p></div></li><li><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2h13a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-5"/><path d="M10 10H4a2 2 0 0 1-2-2V4a2 2 0 0 1 1.3-1.9"/><path d="M22 17v-1a2 2 0 0 0-2-2h-1"/><path d="M4 14a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h16a2 2 0 0 0 1.3-.5"/><path d="M6 6h.01M6 18h.01"/><path d="m2 2 20 20"/></svg><div><b>Cashelock serveri yoxdur</b><p>Qeydləriniz bizə sinxronlaşdırılmır. Sinxronlaşdırılacaq yer yoxdur.</p></div></li><li><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg><div><b>Cihazda şifrələnir</b><p>Yaddaş telefonunuzda yaradılan və Android Keystore ilə qorunan açarla şifrələnir.</p></div></li><li><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h.01"/><path d="M8.5 16.4a5 5 0 0 1 7 0"/><path d="M2 8.8a15 15 0 0 1 4.2-2.6"/><path d="M10.7 5A15 15 0 0 1 22 8.8"/><path d="M5 12.9a10 10 0 0 1 5.2-2.7"/><path d="M16.9 13.5A10 10 0 0 1 19 12.9"/><path d="m2 2 20 20"/></svg><div><b>İnternetsiz işləyir</b><p>Hər şey bağlantısız işləyir. Çevirmələr tətbiqin son yüklədiyi məzənnə ilə, ilk yükləmədən əvvəl isə tətbiqə daxil edilmiş məzənnə ilə aparılır.</p></div></li><li><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 2 20 20"/><path d="M5.8 5.8A7 7 0 0 0 9 19h8.5a4.5 4.5 0 0 0 1.3-.2"/><path d="M21.5 16.5A4.5 4.5 0 0 0 17.5 10h-1.8A7 7 0 0 0 10 5.1"/></svg><div><b>Bulud nüsxəsinə düşmür</b><p>Tətbiqin məlumatları üçün Android-in avtomatik bulud nüsxəsi söndürülüb.</p></div></li></ul>
     </div>
   </section>
 
-  <section class="section demo" id="demo">
-    <div class="wrap demo-grid">
-      <div class="demo-copy reveal">
-        <span class="kicker">Canlı demo</span><h2 class="title">Tətbiqi elə burada sınayın</h2><p class="lead">Bu, tətbiqin özüdür və brauzerdə işləyir. Cüzdan yaradın, xərc yazın, büdcə qurun.</p>
-        <div class="seg" data-kind="frame" role="group" aria-label="Telefon çərçivəsi">
-          <button type="button" aria-pressed="true" data-frame="android">Android</button>
-          <button type="button" aria-pressed="false" data-frame="ios">iPhone</button>
-        </div>
-        <div class="row"><a class="btn btn-ghost" href="app/"><svg class="ico" aria-hidden="true"><use href="#i-max"/></svg>Tam ekranda aç</a></div>
-        <p class="note">Demo qeydləri yalnız bu brauzerdə qalır. Şifrələmə, biometrik kilid və qəbz skaneri yalnız Android tətbiqində işləyir. iPhone çərçivəsi yalnız görünüşdür.</p>
-      </div>
-      <div class="phone dark demo-phone reveal"><span class="cam" aria-hidden="true"></span><div class="screen"><div class="sb" aria-hidden="true"><span>9:41</span><span class="icons"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="15" width="3.5" height="6" rx="1"/><rect x="7.5" y="11" width="3.5" height="10" rx="1"/><rect x="13" y="7" width="3.5" height="14" rx="1"/><rect x="18.5" y="3" width="3.5" height="18" rx="1"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.5 1.6 8.9a15 15 0 0 1 20.8 0z"/></svg><svg viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1.5" y="6" width="22" height="12" rx="3.5"/><rect x="4" y="8.5" width="15" height="7" rx="1.5" fill="currentColor" stroke="none"/><path d="M26 10v4" stroke-linecap="round"/></svg></span></div>
-        <div class="view">
-          <div class="poster"><img src="assets/shots/dark-1-dashboard.webp" alt="" width="1100" height="2200" loading="lazy" decoding="async"><button class="btn btn-primary" id="demo-start" type="button"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg>Demonu başlat</button><span class="demo-size">Təxminən 5,2 MB yüklənir</span></div>
-          <iframe id="demo-frame" title="Cashelock demo" data-src="app/" hidden></iframe>
-        </div>
-      </div></div>
-    </div>
-  </section>
-
-  <section class="section" id="faq">
+  <section class="section" id="features" aria-labelledby="features-title">
     <div class="wrap">
-      <div class="center reveal"><span class="kicker">Suallar</span><h2 class="title">Tez-tez soruşulanlar</h2></div>
-      <div class="faq"><details><summary>Qeydiyyat lazımdır?<span class="pm" aria-hidden="true"></span></summary><p>Yox. Tətbiq hesab, e-poçt və ya telefon nömrəsi istəmir.</p></details><details><summary>Qeydlərim harada saxlanılır?<span class="pm" aria-hidden="true"></span></summary><p>Yalnız telefonunuzda, şifrələnmiş halda. Açar cihazda yaradılır və Android Keystore-da qorunur. Serverimiz yoxdur.</p></details><details><summary>Tətbiq internetə nə üçün çıxır?<span class="pm" aria-hidden="true"></span></summary><p>Yalnız məzənnə cədvəlini yükləmək üçün: Mərkəzi Bankın bülleteni və bir ehtiyat mənbə. Maliyyə qeydləriniz cihazı tərk etmir.</p></details><details><summary>Telefonu dəyişsəm nə olacaq?<span class="pm" aria-hidden="true"></span></summary><p>Şifrəli ehtiyat nüsxə faylı ixrac edin və yeni telefonda bərpa edin.</p></details><details><summary>Bank hesabıma qoşulur?<span class="pm" aria-hidden="true"></span></summary><p>Yox. Əməliyyatları özünüz yazırsınız və ya qəbzi skan edirsiniz.</p></details><details><summary>iPhone üçün var?<span class="pm" aria-hidden="true"></span></summary><p>Hələ yox. Tətbiq hazırda yalnız Android üçündür.</p></details></div>
+      <div class="head reveal">
+        <h2 class="h2" id="features-title">Pulunuza lazım olan hər şey, artığı yox.</h2>
+        <p class="lead">Cüzdanlar, büdcələr, hədəflər, borclar və analitika, xərclədiyiniz kimi qurulmuş sakit bir tətbiqdə.</p>
+      </div>
+
+      <article class="story">
+        <div class="copy reveal"><p class="tag">Cüzdanlar və valyutalar</p><h3 class="h3">Hər cüzdan. Hər valyuta.</h3><p class="body">Nağd pul, kartlar, yığım və kredit kartları yan-yana, hər biri öz valyutasında. Tətbiqi açan kimi ümumi balansı və bu ayın gəlir-xərcini görürsünüz.</p><ul class="ticks"><li><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Bir neçə cüzdan<small>Nağd, bank kartı, yığım və kredit kartı</small></span></li><li><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Hər cüzdana bir valyuta<small>Manat, dollar, avro, funt, lirə və ya rubl</small></span></li><li><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Bu ay bir baxışda<small>Gəlir və xərc balansın altında</small></span></li></ul></div>
+        <div class="figure reveal"><span class="boundary-label light"><i aria-hidden="true"></i>Bu cihazda</span><div class="device follow"><div class="glass"><div class="bar" aria-hidden="true"><span>9:41</span><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="15" width="3.5" height="6" rx="1"/><rect x="7.5" y="11" width="3.5" height="10" rx="1"/><rect x="13" y="7" width="3.5" height="14" rx="1"/><rect x="18.5" y="3" width="3.5" height="18" rx="1"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.5 1.6 8.9a15 15 0 0 1 20.8 0z"/></svg><svg viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1.5" y="6" width="22" height="12" rx="3.5"/><rect x="4" y="8.5" width="15" height="7" rx="1.5" fill="currentColor" stroke="none"/></svg></span></div><span class="cam" aria-hidden="true"></span><div class="screen"><picture><source srcset="assets/shots/dark-1-dashboard.webp" media="(prefers-color-scheme: dark)"><img src="assets/shots/light-1-dashboard.webp" alt="Ümumi balans, iki cüzdan və xərc bölgüsü olan əsas ekran" width="1100" height="2200" loading="lazy" decoding="async"></picture></div></div></div></div>
+      </article>
+
+      <article class="story flip capture dark">
+        <div class="copy reveal"><p class="tag">Gəlir və xərclər</p><h3 class="h3">Saniyələr içində yazın.</h3><p class="body">Məbləğ, cüzdan, kateqoriya, hazırdır. Ya da kameranı qəbzə tutun: məbləğ, mağaza və tarix telefonun özündə oxunur, şəkil heç yerə yüklənmir.</p><ul class="ticks"><li><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Xərc, gəlir və köçürmə<small>On xərc və beş gəlir kateqoriyası</small></span></li><li><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Qəbz skaneri<small>Mətn tanıma cihazda işləyir</small></span></li><li><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Vergüllə məbləğ<small>Klaviaturanız necə yazırsa, 7,25 yazın</small></span></li></ul></div>
+        <div class="figure reveal"><div class="device follow"><div class="glass"><div class="bar" aria-hidden="true"><span>9:41</span><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="15" width="3.5" height="6" rx="1"/><rect x="7.5" y="11" width="3.5" height="10" rx="1"/><rect x="13" y="7" width="3.5" height="14" rx="1"/><rect x="18.5" y="3" width="3.5" height="18" rx="1"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.5 1.6 8.9a15 15 0 0 1 20.8 0z"/></svg><svg viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1.5" y="6" width="22" height="12" rx="3.5"/><rect x="4" y="8.5" width="15" height="7" rx="1.5" fill="currentColor" stroke="none"/></svg></span></div><span class="cam" aria-hidden="true"></span><div class="screen"><picture><source srcset="assets/shots/dark-5-add-expense.webp" media="(prefers-color-scheme: dark)"><img src="assets/shots/light-5-add-expense.webp" alt="Məbləğ, cüzdan və kateqoriya ilə əməliyyat əlavə etmə ekranı" width="1100" height="2200" loading="lazy" decoding="async"></picture></div></div></div><div class="callout callout-scan"><b>Cihazda skan</b><small>Qəbzin şəkli telefonunuzda qalır.</small></div></div>
+      </article>
+
+      <article class="story">
+        <div class="copy reveal"><p class="tag">Planlama</p><h3 class="h3">Xərcləmədən əvvəl planlayın.</h3><p class="body">Limit qoyun, pul yığın və borclarınızı izləyin, hamısı bir yerdən.</p><ul class="plan-list"><li><b>Büdcələr</b><p>Həftəlik, aylıq və ya illik; limitə yaxınlaşanda xəbərdarlıq gəlir.</p></li><li><b>Yığım hədəfləri</b><p>Hədəf qoyun və irəliləyişi izləyin.</p></li><li><b>Borclar</b><p>Kimə borclusunuz, kim sizə borcludur və nə qədər qalıb.</p></li><li><b>Abunəliklər</b><p>Təkrarlanan ödənişlər vaxtı çatdıqdan sonra tətbiqi ilk açdığınızda yazılır.</p></li></ul></div>
+        <div class="figure reveal"><div class="device follow"><div class="glass"><div class="bar" aria-hidden="true"><span>9:41</span><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="15" width="3.5" height="6" rx="1"/><rect x="7.5" y="11" width="3.5" height="10" rx="1"/><rect x="13" y="7" width="3.5" height="14" rx="1"/><rect x="18.5" y="3" width="3.5" height="18" rx="1"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.5 1.6 8.9a15 15 0 0 1 20.8 0z"/></svg><svg viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1.5" y="6" width="22" height="12" rx="3.5"/><rect x="4" y="8.5" width="15" height="7" rx="1.5" fill="currentColor" stroke="none"/></svg></span></div><span class="cam" aria-hidden="true"></span><div class="screen"><picture><source srcset="assets/shots/dark-2-budgets.webp" media="(prefers-color-scheme: dark)"><img src="assets/shots/light-2-budgets.webp" alt="Üç kateqoriya büdcəsi və hər birində qalan məbləğ olan büdcələr ekranı" width="1100" height="2200" loading="lazy" decoding="async"></picture></div></div></div></div>
+      </article>
+
+      <div class="pair">
+        <div class="intro reveal"><p class="tag">Analitika və təqvim</p><h3 class="h3">Pulun hara getdiyini görün.</h3></div>
+        <figure class="reveal"><div class="device follow"><div class="glass"><div class="bar" aria-hidden="true"><span>9:41</span><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="15" width="3.5" height="6" rx="1"/><rect x="7.5" y="11" width="3.5" height="10" rx="1"/><rect x="13" y="7" width="3.5" height="14" rx="1"/><rect x="18.5" y="3" width="3.5" height="18" rx="1"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.5 1.6 8.9a15 15 0 0 1 20.8 0z"/></svg><svg viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1.5" y="6" width="22" height="12" rx="3.5"/><rect x="4" y="8.5" width="15" height="7" rx="1.5" fill="currentColor" stroke="none"/></svg></span></div><span class="cam" aria-hidden="true"></span><div class="screen"><picture><source srcset="assets/shots/dark-4-analytics.webp" media="(prefers-color-scheme: dark)"><img src="assets/shots/light-4-analytics.webp" alt="Analitika" width="1100" height="2200" loading="lazy" decoding="async"></picture></div></div></div><figcaption><b>Analitika</b><span>Həftə, ay, rüb və ya il üzrə kateqoriya bölgüsü və xərc tendensiyası.</span></figcaption></figure>
+        <figure class="reveal"><div class="device follow"><div class="glass"><div class="bar" aria-hidden="true"><span>9:41</span><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="15" width="3.5" height="6" rx="1"/><rect x="7.5" y="11" width="3.5" height="10" rx="1"/><rect x="13" y="7" width="3.5" height="14" rx="1"/><rect x="18.5" y="3" width="3.5" height="18" rx="1"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.5 1.6 8.9a15 15 0 0 1 20.8 0z"/></svg><svg viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1.5" y="6" width="22" height="12" rx="3.5"/><rect x="4" y="8.5" width="15" height="7" rx="1.5" fill="currentColor" stroke="none"/></svg></span></div><span class="cam" aria-hidden="true"></span><div class="screen"><picture><source srcset="assets/shots/dark-3-calendar.webp" media="(prefers-color-scheme: dark)"><img src="assets/shots/light-3-calendar.webp" alt="Təqvim" width="1100" height="2200" loading="lazy" decoding="async"></picture></div></div></div><figcaption><b>Təqvim</b><span>Hər günün xərci təqvimdə, bütün tarixçə bir toxunuş uzaqlıqda.</span></figcaption></figure>
+      </div>
+
+      <article class="story flip">
+        <div class="copy reveal"><p class="tag">Qoruma və rahatlıq</p><h3 class="h3">Kilidli və gözə rahat.</h3><p class="body">Tətbiqi 6 rəqəmli PIN kodla kilidləyin, istəsəniz, barmaq izi və ya üzünüzlə açın. İşıqlı və ya qaranlıq rejimi seçin, ya da telefonunuzu izləsin.</p><ul class="ticks"><li><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>PIN və biometrik kilid<small>Tətbiq açılanda istənir</small></span></li><li><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>İşıqlı və qaranlıq rejim<small>Sistemi izləyir və ya siz seçirsiniz</small></span></li></ul></div>
+        <div class="figure compare reveal">
+          <div class="device"><div class="glass"><div class="bar" aria-hidden="true"><span>9:41</span><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="15" width="3.5" height="6" rx="1"/><rect x="7.5" y="11" width="3.5" height="10" rx="1"/><rect x="13" y="7" width="3.5" height="14" rx="1"/><rect x="18.5" y="3" width="3.5" height="18" rx="1"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.5 1.6 8.9a15 15 0 0 1 20.8 0z"/></svg><svg viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1.5" y="6" width="22" height="12" rx="3.5"/><rect x="4" y="8.5" width="15" height="7" rx="1.5" fill="currentColor" stroke="none"/></svg></span></div><span class="cam" aria-hidden="true"></span><div class="screen"><img src="assets/shots/light-1-dashboard.webp" alt="İşıqlı rejimdə əsas ekran" width="1100" height="2200" loading="lazy" decoding="async"><img class="night" src="assets/shots/dark-1-dashboard.webp" alt="Qaranlıq rejimdə əsas ekran" width="1100" height="2200" loading="lazy" decoding="async"><span class="split" aria-hidden="true"></span><input type="range" min="0" max="100" value="50" aria-label="İşıqlı və qaranlıq rejimi müqayisə et"></div></div></div>
+          <p class="compare-hint">İşıqlı və qaranlığı müqayisə etmək üçün xətti sürüşdürün.</p>
+        </div>
+      </article>
     </div>
   </section>
 
-  <section class="cta-band reveal">
-    <h2>Pulunuzu bu gün izləməyə başlayın</h2>
-    <p>Android tətbiqi tezliklə Google Play-də. O vaxta qədər brauzerdə sınayın.</p>
-    <div class="row"><a class="btn btn-white" href="#demo"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg>Brauzerdə sına</a><a class="soon" href="privacy/#az">Məxfilik siyasəti</a></div>
+  <section class="section dark showcase" id="explore" aria-labelledby="explore-title">
+    <div class="wrap showcase-grid">
+      <div class="col reveal">
+        <h2 class="h2" id="explore-title">Tətbiqə baxın.</h2>
+        <p class="lead">Əsas ekranları gəzin və ya əsl Cashelock-u elə burada, brauzerdə işə salın.</p>
+        <div class="screens" role="tablist" aria-label="Tətbiq ekranları"><button type="button" role="tab" id="tab-0" aria-controls="stage" aria-selected="true" tabindex="0" data-src="assets/shots/light-1-dashboard.webp" data-alt="Əsas" data-note="Ümumi balans, cüzdanlar və bu ayın xərcləri.">Əsas<small>Ümumi balans, cüzdanlar və bu ayın xərcləri.</small></button><button type="button" role="tab" id="tab-1" aria-controls="stage" aria-selected="false" tabindex="-1" data-src="assets/shots/light-2-budgets.webp" data-alt="Büdcələr" data-note="Büdcələr, yığım hədəfləri, borclar və abunəliklər bir bölmədə.">Büdcələr<small>Büdcələr, yığım hədəfləri, borclar və abunəliklər bir bölmədə.</small></button><button type="button" role="tab" id="tab-2" aria-controls="stage" aria-selected="false" tabindex="-1" data-src="assets/shots/light-3-calendar.webp" data-alt="Təqvim" data-note="Gün-gün xərclər və hər əməliyyatın siyahısı.">Təqvim<small>Gün-gün xərclər və hər əməliyyatın siyahısı.</small></button><button type="button" role="tab" id="tab-3" aria-controls="stage" aria-selected="false" tabindex="-1" data-src="assets/shots/light-4-analytics.webp" data-alt="Analitika" data-note="Pulun kateqoriyalar üzrə və zamanla hara getdiyi.">Analitika<small>Pulun kateqoriyalar üzrə və zamanla hara getdiyi.</small></button><button type="button" role="tab" id="tab-4" aria-controls="stage" aria-selected="false" tabindex="-1" data-src="assets/shots/light-5-add-expense.webp" data-alt="Əməliyyat əlavə et" data-note="Məbləğ, cüzdan və kateqoriya, ya da qəbzi skan edin.">Əməliyyat əlavə et<small>Məbləğ, cüzdan və kateqoriya, ya da qəbzi skan edin.</small></button><button type="button" role="tab" id="tab-5" aria-controls="stage" aria-selected="false" tabindex="-1" data-src="assets/shots/light-6-settings.webp" data-alt="Parametrlər" data-note="Dil, valyuta, rejim, kilid, ehtiyat nüsxə və bərpa.">Parametrlər<small>Dil, valyuta, rejim, kilid, ehtiyat nüsxə və bərpa.</small></button></div>
+        <p class="screen-note" aria-live="polite">Ümumi balans, cüzdanlar və bu ayın xərcləri.</p>
+        <div class="live">
+          <button class="btn btn-jade" type="button" data-run>Canlı tətbiqi işə sal</button>
+          <button class="btn btn-line" type="button" data-back hidden>Ekran şəkillərinə qayıt</button>
+          <a class="btn btn-line" href="app/">Tam ekranda aç</a>
+        </div>
+        <p class="live-note">Brauzer versiyası demodur: qeydləri yalnız bu brauzerdə qalır və şifrələnmir, təxminən 2,2 MB yükləyir. Şifrələmə, biometrik kilid və qəbz skaneri Android tətbiqində işləyir.</p>
+      </div>
+      <div class="stage reveal" id="stage" role="tabpanel" aria-labelledby="tab-0">
+        <div class="device"><div class="glass"><div class="bar" aria-hidden="true"><span>9:41</span><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="15" width="3.5" height="6" rx="1"/><rect x="7.5" y="11" width="3.5" height="10" rx="1"/><rect x="13" y="7" width="3.5" height="14" rx="1"/><rect x="18.5" y="3" width="3.5" height="18" rx="1"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.5 1.6 8.9a15 15 0 0 1 20.8 0z"/></svg><svg viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1.5" y="6" width="22" height="12" rx="3.5"/><rect x="4" y="8.5" width="15" height="7" rx="1.5" fill="currentColor" stroke="none"/></svg></span></div><span class="cam" aria-hidden="true"></span><div class="screen"><img src="assets/shots/light-1-dashboard.webp" alt="Əsas" width="1100" height="2200" loading="lazy" decoding="async"><iframe title="Brauzerdə işləyən Cashelock" data-src="app/" hidden></iframe></div></div></div>
+        <p class="stage-status"><i aria-hidden="true"></i><span data-shots="Android tətbiqindən ekran şəkilləri" data-live="Canlı tətbiq, brauzerinizdə işləyir">Android tətbiqindən ekran şəkilləri</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="head reveal"><h2 class="h2" id="how-title">Aydın mənzərəyə üç addım.</h2><p class="lead">Bank bağlantısı yoxdur, hesab yoxdur. Yalnız siz və rəqəmləriniz.</p></div>
+      <ol class="steps"><li class="step reveal"><span class="no" aria-hidden="true">1</span><div><h3>Cüzdanlarınızı yaradın</h3><p>Nağd pul, kart və yığımları əlavə edin, hər birinin öz valyutası və başlanğıc balansı ilə.</p><div class="mini" aria-hidden="true"><div class="mini-row"><span><i style="background:#2563eb"></i>Bank kartı</span><span class="money">₼3,331.90</span></div><div class="mini-row"><span><i style="background:#7c3aed"></i>Nağd</span><span class="money">₼152.70</span></div></div></div></li><li class="step reveal"><span class="no" aria-hidden="true">2</span><div><h3>Gəlir və xərcləri yazın</h3><p>Hər əməliyyatı bir neçə toxunuşla yazın və ya qəbzi skan edin.</p><div class="mini" aria-hidden="true"><div class="mini-row"><span><i style="background:#16a06a"></i>Maaş</span><span class="money pos">+₼1,850.00</span></div><div class="mini-row"><span><i style="background:#f97316"></i>Ərzaq</span><span class="money neg">−₼24.60</span></div></div></div></li><li class="step reveal"><span class="no" aria-hidden="true">3</span><div><h3>Pulunuzu anlayın və idarə edin</h3><p>Büdcələr, analitika və təqvim pulun hara getdiyini göstərir, siz də hara getməli olduğuna qərar verirsiniz.</p><div class="mini" aria-hidden="true"><div class="mini-row"><span><i style="background:#f97316"></i>Yemək büdcəsi</span><span class="money">₼182.10 / ₼400.00</span></div><div class="mini-bar"><i style="width:45.5%"></i></div><small><span>Bu ay qalıb</span><span class="money">₼217.90</span></small></div></div></li></ol>
+    </div>
+  </section>
+
+  <section class="section dark" id="currencies" aria-labelledby="cur-title">
+    <div class="wrap cur-grid">
+      <div class="reveal">
+        <h2 class="h2" id="cur-title">Çox valyuta. Yuvarlaqlaşma xətası yox.</h2>
+        <p class="lead" style="margin-top:var(--s-5)">Hər cüzdanı əslində saxladığı valyutada aparın.</p>
+        <p class="body" style="margin-top:var(--s-4)">Başqa valyutada alış yazanda Cashelock onu bir dəfə, yazılan anda, Azərbaycan Mərkəzi Bankının rəsmi məzənnəsi ilə, bülleten olmayan günlərdə isə ehtiyat mənbənin məzənnəsi ilə çevirir. Məbləğlər tam qəpiklə saxlanılır, ona görə yuvarlaqlaşma xətası yığılmır, sonradan dəyişən məzənnə isə keçmiş balansı dəyişmir.</p>
+        <div class="rate-src"><span><i aria-hidden="true"></i>Rəsmi məzənnə: Azərbaycan Mərkəzi Bankı</span><span><i aria-hidden="true"></i>Ehtiyat mənbə: open.er-api.com</span></div>
+      </div>
+      <div class="reveal">
+        <ul class="wallets" aria-label="Üç valyutada nümunə cüzdanlar"><li class="wallet"><span class="code">AZN</span><span><b>Bank kartı</b><small>Bank kartı, manat</small></span><span class="money">₼3,331.90</span></li><li class="wallet"><span class="code">USD</span><span><b>Yığım</b><small>ABŞ dolları</small></span><span class="money">$420.00</span></li><li class="wallet"><span class="code">EUR</span><span><b>Nağd</b><small>Avro</small></span><span class="money">€150.00</span></li></ul>
+        <div class="transfer">
+          <div class="legs">
+            <div class="leg"><small>Haradan</small><b>Yığım</b><span class="money">$100.00</span></div>
+            <svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            <div class="leg"><small>Haraya</small><b>Bank kartı</b><span>günün məzənnəsi ilə çevrilir</span></div>
+          </div>
+          <p>Valyutalar arası köçürmə hər iki tərəfi yazır: bir cüzdandan çıxanı və digərinə gələni.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="security" aria-labelledby="sec-title">
+    <div class="wrap">
+      <div class="head reveal"><h2 class="h2" id="sec-title">Məlumatınız necə qorunur.</h2><p class="lead">Tətbiqin nəyi, harada saxladığı və nəyi göndərdiyi barədə sadə cavablar.</p></div>
+      <dl class="spec reveal"><div><dt>Qeydlər harada saxlanılır</dt><dd>Telefonunuzda, tətbiqin şəxsi yaddaşında, şifrələnmiş halda.</dd></div><div><dt>Şifrələmə açarı</dt><dd>İlk açılışda təsadüfi açar yaradılır və Android Keystore-da, bu cihaza bağlı saxlanılır.</dd></div><div><dt>Ehtiyat nüsxə və bərpa</dt><dd>Özünüz seçdiyiniz parol ilə möhürlənmiş ehtiyat faylı ixrac edin (<code>AES-256-GCM</code>, açar <code>PBKDF2-SHA256</code> ilə törədilir). Eyni parolla istənilən telefonda bərpa edin.</dd></div><div><dt>Şəbəkə girişi</dt><dd><span class="g">Bu versiyada yalnız valyuta məzənnələri</span>: cbar.az, ehtiyat olaraq open.er-api.com. Sorğularda maliyyə qeydi yoxdur.</dd></div><div><dt>Bulud nüsxəsi</dt><dd>Tətbiqin məlumatları üçün söndürülüb, qeydləriniz Google serverlərinə köçürülmür.</dd></div><div><dt>Tətbiq kilidi</dt><dd>Tətbiq açılanda 6 rəqəmli PIN kod. İstəyə görə barmaq izi və ya üz ilə açılır.</dd></div></dl>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-title">
+    <div class="wrap faq-grid">
+      <div class="head"><h2 class="h2" id="faq-title">Suallar və cavablar.</h2><p class="lead">Cashelock-un necə işlədiyi barədə qısa və dürüst cavablar.</p></div>
+      <div class="faq"><details><summary>Qeydiyyat lazımdır?<span class="pm" aria-hidden="true"></span></summary><p>Yox. Hesab yoxdur və tətbiq heç vaxt e-poçt və ya telefon nömrəsi istəmir.</p></details><details><summary>Maliyyə məlumatlarım harada saxlanılır?<span class="pm" aria-hidden="true"></span></summary><p>Yalnız telefonunuzda, şifrəli yaddaşda. Açar Android Keystore ilə qorunur. Tətbiq qeydlərinizi heç bir serverə göndərmir.</p></details><details><summary>Tətbiq internetsiz işləyir?<span class="pm" aria-hidden="true"></span></summary><p>Bəli. Hər şey bağlantısız işləyir. Tətbiq internetə yalnız məzənnələri yeniləmək üçün çıxır. Bağlantı olmayanda son yüklədiyi məzənnəni, ilk yükləmədən əvvəl isə köhnə ola biləcək daxili məzənnəni istifadə edir.</p></details><details><summary>Bank hesablarıma qoşulur?<span class="pm" aria-hidden="true"></span></summary><p>Yox. Əməliyyatları özünüz yazırsınız və ya qəbzi skan edirsiniz. Cashelock heç vaxt bank girişi istəmir.</p></details><details><summary>Ehtiyat nüsxə və bərpa necə işləyir?<span class="pm" aria-hidden="true"></span></summary><p>Parametrlərdə özünüz seçdiyiniz parolla qorunan ehtiyat faylı ixrac edin. Faylı istədiyiniz yerdə saxlayın, sonra həmin parolla eyni və ya yeni telefonda bərpa edin. Parol olmadan fayl açılmır.</p></details><details><summary>Məlumatlarım şifrələnir?<span class="pm" aria-hidden="true"></span></summary><p>Bəli. Telefondakı yaddaş Android Keystore-da saxlanılan açarla, ehtiyat faylları isə sizin parolunuzla şifrələnir.</p></details><details><summary>Bir neçə valyutanı dəstəkləyir?<span class="pm" aria-hidden="true"></span></summary><p>Bəli: manat, ABŞ dolları, avro, funt sterlinq, türk lirəsi və rus rublu. Hər cüzdanın öz valyutası var, çevirmələr Azərbaycan Mərkəzi Bankının məzənnəsi ilə, bülleten olmayan günlərdə isə ehtiyat mənbə ilə aparılır, valyutalar arası köçürmələr hər iki məbləği yazır.</p></details><details><summary>iOS versiyası varmı?<span class="pm" aria-hidden="true"></span></summary><p>Hələ yox. İlk buraxılış Android üçündür.</p></details><details><summary>Google Play-də nə vaxt olacaq?<span class="pm" aria-hidden="true"></span></summary><p>Tezliklə. Hələ buraxılış tarixi yoxdur. Tətbiq mağazada çıxan kimi bu səhifə ona keçid verəcək; o vaxta qədər tətbiqi brauzerdə sınaya bilərsiniz.</p></details></div>
+    </div>
+  </section>
+
+  <section class="final dark" aria-labelledby="final-title">
+    <span class="ring" aria-hidden="true"></span>
+    <div class="wrap">
+      <h2 class="h2" id="final-title">Pulunuzu öz əlinizə alın.</h2>
+      <p class="lead">Məxfilik təməldən qurulub, istifadəsi sadədir və tamamilə sizə məxsusdur. Android buraxılışı yoldadır, o vaxta qədər tam tətbiqi brauzerdə sınayın.</p>
+      <p class="actions"><a class="btn btn-jade" href="#explore">Brauzerdə sına<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a><span class="release" style="margin:0"><i aria-hidden="true"></i>Google Play: tezliklə</span></p>
+    </div>
   </section>
 </main>
 
-<footer>
+<footer class="footer dark">
   <div class="wrap">
-    <a class="brand" href="./"><span class="mark" aria-hidden="true"><span class="bars"><i></i><i></i><i></i></span></span>Cashelock</a>
-    <ul>
-      <li><a href="privacy/#az">Məxfilik siyasəti</a></li>
-      <li><a href="en/" lang="en" hreflang="en">English</a></li>
-    </ul>
-    <span>Android üçün şəxsi maliyyə tətbiqi</span>
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="./"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Cashelock</a>
+        <p class="tagline" lang="en">Your Money. Your Device. Your Control.</p>
+      </div>
+      <nav aria-label="Məhsul"><h2>Məhsul</h2><ul><li><a href="#features">İmkanlar</a></li><li><a href="#privacy">Məxfilik</a></li><li><a href="#how">Necə işləyir</a></li><li><a href="#explore">Cashelock-u sına</a></li></ul></nav>
+      <nav aria-label="Etibar"><h2>Etibar</h2><ul><li><a href="privacy/#az">Məxfilik siyasəti</a></li><li><a href="#security">Təhlükəsizlik</a></li><li><a href="#faq">Suallar</a></li></ul></nav>
+    </div>
+    <div class="base">
+      <span>© 2026 Cashelock</span>
+      <details class="lang up"><summary aria-label="Dil"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><span>AZ</span><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ul><li><a href="./" lang="az" hreflang="az" aria-current="true">Azərbaycanca</a></li><li><a href="en/" lang="en" hreflang="en">English</a></li><li><a href="ru/" lang="ru" hreflang="ru">Русский</a></li><li><a href="tr/" lang="tr" hreflang="tr">Türkçe</a></li></ul></details>
+    </div>
   </div>
 </footer>
 </body>

@@ -1,0 +1,354 @@
+{
+  "lang": "az",
+  "name": "Azərbaycanca",
+  "short": "AZ",
+  "meta": {
+    "title": "Cashelock — Android üçün məxfi şəxsi maliyyə",
+    "desc": "Xərclərinizi, büdcələrinizi və yığımlarınızı Android telefonunuzda izləyin. Hesab yoxdur, reklam yoxdur. Maliyyə qeydləriniz cihazınızda şifrələnmiş qalır.",
+    "og_locale": "az_AZ"
+  },
+  "skip": "Məzmuna keç",
+  "nav": {
+    "main": "Əsas",
+    "features": "İmkanlar",
+    "privacy": "Məxfilik",
+    "how": "Necə işləyir",
+    "faq": "Suallar",
+    "cta": "Cashelock-u sına",
+    "menu": "Menyu",
+    "lang": "Dil"
+  },
+  "hero": {
+    "sub": "Maliyyə qeydlərinizi cihazınızda saxlayan şəxsi maliyyə tətbiqi. Hesab yaratmadan xərcləri izləyin, büdcələri idarə edin və pulunuzun hara getdiyini anlayın.",
+    "cta1": "Tətbiqə bax",
+    "cta2": "Necə işlədiyini gör",
+    "facts": [
+      "Hesab tələb etmir",
+      "Reklamsız",
+      "İnternetsiz işləyir"
+    ],
+    "release": "Android üçün. Tezliklə Google Play-də.",
+    "boundary": "Bu cihazda",
+    "boundary_foot": "Şifrələnmiş",
+    "alt": "Cashelock-un əsas ekranı: ümumi balans, cüzdanlar və kateqoriyalar üzrə xərclər"
+  },
+  "privacy": {
+    "h": "Maliyyə həyatınız yalnız sizə aiddir.",
+    "lead": "Cashelock-da yazdığınız hər şey telefonunuzda qalır. Tətbiq internetdən yalnız ictimai məzənnə məlumatını alır. Bu sorğularda maliyyə qeydi yoxdur; istənilən internet sorğusu kimi, məzənnə serveri IP ünvanınızı görür.",
+    "switch_label": "Hansı məlumatın yolunu izləmək istədiyinizi seçin",
+    "switch_records": "Qeydlərinizin yolu",
+    "switch_rates": "Məzənnələrin yolu",
+    "cap_records": "Siz əməliyyat yazırsınız. Tətbiq onu şifrələyir və bu telefondakı yaddaşa yazır. Tətbiq qeydlərinizi heç bir serverə göndərmir.",
+    "cap_rates": "Tətbiq rəsmi məzənnələri Azərbaycan Mərkəzi Bankından, bülleten olmayan günlərdə isə ictimai ehtiyat mənbədən alır. İçəri ictimai məlumat gəlir, qeydləriniz yerində qalır.",
+    "you": "Siz",
+    "you_sub": "Gəlir, xərc və büdcə yazırsınız",
+    "app": "Cashelock tətbiqi",
+    "app_sub": "Tamamilə telefonda işləyir",
+    "store": "Şifrəli yaddaş",
+    "store_sub": "Açar Android Keystore-da qorunur",
+    "rates": "Valyuta məzənnələri",
+    "rates_sub": "Cihazdan kənarda, ictimai məlumat",
+    "rates_in": "Yalnız qəbul edilir. Qeydləriniz heç vaxt göndərilmir.",
+    "legend_records": "Maliyyə qeydləriniz: cihazda qalır",
+    "legend_rates": "Valyuta məzənnələri: ictimai məlumat, yüklənir",
+    "points": [
+      [
+        "Hesab yoxdur",
+        "Qeydiyyat, e-poçt və ya telefon nömrəsi istənmir. Tətbiqi açın və başlayın."
+      ],
+      [
+        "Reklam və izləyici yoxdur",
+        "Reklam şəbəkəsi, analitika və ya çökmə hesabatı qoşulmayıb."
+      ],
+      [
+        "Cashelock serveri yoxdur",
+        "Qeydləriniz bizə sinxronlaşdırılmır. Sinxronlaşdırılacaq yer yoxdur."
+      ],
+      [
+        "Cihazda şifrələnir",
+        "Yaddaş telefonunuzda yaradılan və Android Keystore ilə qorunan açarla şifrələnir."
+      ],
+      [
+        "İnternetsiz işləyir",
+        "Hər şey bağlantısız işləyir. Çevirmələr tətbiqin son yüklədiyi məzənnə ilə, ilk yükləmədən əvvəl isə tətbiqə daxil edilmiş məzənnə ilə aparılır."
+      ],
+      [
+        "Bulud nüsxəsinə düşmür",
+        "Tətbiqin məlumatları üçün Android-in avtomatik bulud nüsxəsi söndürülüb."
+      ]
+    ]
+  },
+  "features": {
+    "h": "Pulunuza lazım olan hər şey, artığı yox.",
+    "lead": "Cüzdanlar, büdcələr, hədəflər, borclar və analitika, xərclədiyiniz kimi qurulmuş sakit bir tətbiqdə.",
+    "s1": {
+      "tag": "Cüzdanlar və valyutalar",
+      "h": "Hər cüzdan. Hər valyuta.",
+      "body": "Nağd pul, kartlar, yığım və kredit kartları yan-yana, hər biri öz valyutasında. Tətbiqi açan kimi ümumi balansı və bu ayın gəlir-xərcini görürsünüz.",
+      "ticks": [
+        [
+          "Bir neçə cüzdan",
+          "Nağd, bank kartı, yığım və kredit kartı"
+        ],
+        [
+          "Hər cüzdana bir valyuta",
+          "Manat, dollar, avro, funt, lirə və ya rubl"
+        ],
+        [
+          "Bu ay bir baxışda",
+          "Gəlir və xərc balansın altında"
+        ]
+      ],
+      "alt": "Ümumi balans, iki cüzdan və xərc bölgüsü olan əsas ekran"
+    },
+    "s2": {
+      "tag": "Gəlir və xərclər",
+      "h": "Saniyələr içində yazın.",
+      "body": "Məbləğ, cüzdan, kateqoriya, hazırdır. Ya da kameranı qəbzə tutun: məbləğ, mağaza və tarix telefonun özündə oxunur, şəkil heç yerə yüklənmir.",
+      "ticks": [
+        [
+          "Xərc, gəlir və köçürmə",
+          "On xərc və beş gəlir kateqoriyası"
+        ],
+        [
+          "Qəbz skaneri",
+          "Mətn tanıma cihazda işləyir"
+        ],
+        [
+          "Vergüllə məbləğ",
+          "Klaviaturanız necə yazırsa, 7,25 yazın"
+        ]
+      ],
+      "callout_t": "Cihazda skan",
+      "callout_s": "Qəbzin şəkli telefonunuzda qalır.",
+      "alt": "Məbləğ, cüzdan və kateqoriya ilə əməliyyat əlavə etmə ekranı"
+    },
+    "s3": {
+      "tag": "Planlama",
+      "h": "Xərcləmədən əvvəl planlayın.",
+      "body": "Limit qoyun, pul yığın və borclarınızı izləyin, hamısı bir yerdən.",
+      "list": [
+        [
+          "Büdcələr",
+          "Həftəlik, aylıq və ya illik; limitə yaxınlaşanda xəbərdarlıq gəlir."
+        ],
+        [
+          "Yığım hədəfləri",
+          "Hədəf qoyun və irəliləyişi izləyin."
+        ],
+        [
+          "Borclar",
+          "Kimə borclusunuz, kim sizə borcludur və nə qədər qalıb."
+        ],
+        [
+          "Abunəliklər",
+          "Təkrarlanan ödənişlər vaxtı çatdıqdan sonra tətbiqi ilk açdığınızda yazılır."
+        ]
+      ],
+      "alt": "Üç kateqoriya büdcəsi və hər birində qalan məbləğ olan büdcələr ekranı"
+    },
+    "pair": {
+      "tag": "Analitika və təqvim",
+      "h": "Pulun hara getdiyini görün.",
+      "a": [
+        "Analitika",
+        "Həftə, ay, rüb və ya il üzrə kateqoriya bölgüsü və xərc tendensiyası."
+      ],
+      "b": [
+        "Təqvim",
+        "Hər günün xərci təqvimdə, bütün tarixçə bir toxunuş uzaqlıqda."
+      ]
+    },
+    "s5": {
+      "tag": "Qoruma və rahatlıq",
+      "h": "Kilidli və gözə rahat.",
+      "body": "Tətbiqi 6 rəqəmli PIN kodla kilidləyin, istəsəniz, barmaq izi və ya üzünüzlə açın. İşıqlı və ya qaranlıq rejimi seçin, ya da telefonunuzu izləsin.",
+      "ticks": [
+        [
+          "PIN və biometrik kilid",
+          "Tətbiq açılanda istənir"
+        ],
+        [
+          "İşıqlı və qaranlıq rejim",
+          "Sistemi izləyir və ya siz seçirsiniz"
+        ]
+      ],
+      "hint": "İşıqlı və qaranlığı müqayisə etmək üçün xətti sürüşdürün.",
+      "light": "İşıqlı rejimdə əsas ekran",
+      "dark": "Qaranlıq rejimdə əsas ekran",
+      "slider": "İşıqlı və qaranlıq rejimi müqayisə et"
+    }
+  },
+  "show": {
+    "h": "Tətbiqə baxın.",
+    "lead": "Əsas ekranları gəzin və ya əsl Cashelock-u elə burada, brauzerdə işə salın.",
+    "tabs_label": "Tətbiq ekranları",
+    "tabs": [
+      [
+        "Əsas",
+        "Ümumi balans, cüzdanlar və bu ayın xərcləri."
+      ],
+      [
+        "Büdcələr",
+        "Büdcələr, yığım hədəfləri, borclar və abunəliklər bir bölmədə."
+      ],
+      [
+        "Təqvim",
+        "Gün-gün xərclər və hər əməliyyatın siyahısı."
+      ],
+      [
+        "Analitika",
+        "Pulun kateqoriyalar üzrə və zamanla hara getdiyi."
+      ],
+      [
+        "Əməliyyat əlavə et",
+        "Məbləğ, cüzdan və kateqoriya, ya da qəbzi skan edin."
+      ],
+      [
+        "Parametrlər",
+        "Dil, valyuta, rejim, kilid, ehtiyat nüsxə və bərpa."
+      ]
+    ],
+    "run": "Canlı tətbiqi işə sal",
+    "back": "Ekran şəkillərinə qayıt",
+    "full": "Tam ekranda aç",
+    "frame_title": "Brauzerdə işləyən Cashelock",
+    "status_shots": "Android tətbiqindən ekran şəkilləri",
+    "status_live": "Canlı tətbiq, brauzerinizdə işləyir",
+    "note": "Brauzer versiyası demodur: qeydləri yalnız bu brauzerdə qalır və şifrələnmir, təxminən 2,2 MB yükləyir. Şifrələmə, biometrik kilid və qəbz skaneri Android tətbiqində işləyir."
+  },
+  "how": {
+    "h": "Aydın mənzərəyə üç addım.",
+    "lead": "Bank bağlantısı yoxdur, hesab yoxdur. Yalnız siz və rəqəmləriniz.",
+    "steps": [
+      [
+        "Cüzdanlarınızı yaradın",
+        "Nağd pul, kart və yığımları əlavə edin, hər birinin öz valyutası və başlanğıc balansı ilə."
+      ],
+      [
+        "Gəlir və xərcləri yazın",
+        "Hər əməliyyatı bir neçə toxunuşla yazın və ya qəbzi skan edin."
+      ],
+      [
+        "Pulunuzu anlayın və idarə edin",
+        "Büdcələr, analitika və təqvim pulun hara getdiyini göstərir, siz də hara getməli olduğuna qərar verirsiniz."
+      ]
+    ],
+    "w_cash": "Nağd",
+    "tx_income": "Maaş",
+    "tx_food": "Ərzaq",
+    "budget": "Yemək büdcəsi",
+    "left": "Bu ay qalıb",
+    "bank": "Bank kartı"
+  },
+  "cur": {
+    "h": "Çox valyuta. Yuvarlaqlaşma xətası yox.",
+    "lead": "Hər cüzdanı əslində saxladığı valyutada aparın.",
+    "body": "Başqa valyutada alış yazanda Cashelock onu bir dəfə, yazılan anda, Azərbaycan Mərkəzi Bankının rəsmi məzənnəsi ilə, bülleten olmayan günlərdə isə ehtiyat mənbənin məzənnəsi ilə çevirir. Məbləğlər tam qəpiklə saxlanılır, ona görə yuvarlaqlaşma xətası yığılmır, sonradan dəyişən məzənnə isə keçmiş balansı dəyişmir.",
+    "src1": "Rəsmi məzənnə: Azərbaycan Mərkəzi Bankı",
+    "src2": "Ehtiyat mənbə: open.er-api.com",
+    "wallets_label": "Üç valyutada nümunə cüzdanlar",
+    "w": [
+      [
+        "Bank kartı",
+        "Bank kartı, manat"
+      ],
+      [
+        "Yığım",
+        "ABŞ dolları"
+      ],
+      [
+        "Nağd",
+        "Avro"
+      ]
+    ],
+    "from": "Haradan",
+    "to": "Haraya",
+    "at_rate": "günün məzənnəsi ilə çevrilir",
+    "transfer_note": "Valyutalar arası köçürmə hər iki tərəfi yazır: bir cüzdandan çıxanı və digərinə gələni."
+  },
+  "sec": {
+    "h": "Məlumatınız necə qorunur.",
+    "lead": "Tətbiqin nəyi, harada saxladığı və nəyi göndərdiyi barədə sadə cavablar.",
+    "rows": [
+      [
+        "Qeydlər harada saxlanılır",
+        "Telefonunuzda, tətbiqin şəxsi yaddaşında, şifrələnmiş halda."
+      ],
+      [
+        "Şifrələmə açarı",
+        "İlk açılışda təsadüfi açar yaradılır və Android Keystore-da, bu cihaza bağlı saxlanılır."
+      ],
+      [
+        "Ehtiyat nüsxə və bərpa",
+        "Özünüz seçdiyiniz parol ilə möhürlənmiş ehtiyat faylı ixrac edin (<code>AES-256-GCM</code>, açar <code>PBKDF2-SHA256</code> ilə törədilir). Eyni parolla istənilən telefonda bərpa edin."
+      ],
+      [
+        "Şəbəkə girişi",
+        "<span class=\"g\">Bu versiyada yalnız valyuta məzənnələri</span>: cbar.az, ehtiyat olaraq open.er-api.com. Sorğularda maliyyə qeydi yoxdur."
+      ],
+      [
+        "Bulud nüsxəsi",
+        "Tətbiqin məlumatları üçün söndürülüb, qeydləriniz Google serverlərinə köçürülmür."
+      ],
+      [
+        "Tətbiq kilidi",
+        "Tətbiq açılanda 6 rəqəmli PIN kod. İstəyə görə barmaq izi və ya üz ilə açılır."
+      ]
+    ]
+  },
+  "faq": {
+    "h": "Suallar və cavablar.",
+    "lead": "Cashelock-un necə işlədiyi barədə qısa və dürüst cavablar.",
+    "items": [
+      [
+        "Qeydiyyat lazımdır?",
+        "Yox. Hesab yoxdur və tətbiq heç vaxt e-poçt və ya telefon nömrəsi istəmir."
+      ],
+      [
+        "Maliyyə məlumatlarım harada saxlanılır?",
+        "Yalnız telefonunuzda, şifrəli yaddaşda. Açar Android Keystore ilə qorunur. Tətbiq qeydlərinizi heç bir serverə göndərmir."
+      ],
+      [
+        "Tətbiq internetsiz işləyir?",
+        "Bəli. Hər şey bağlantısız işləyir. Tətbiq internetə yalnız məzənnələri yeniləmək üçün çıxır. Bağlantı olmayanda son yüklədiyi məzənnəni, ilk yükləmədən əvvəl isə köhnə ola biləcək daxili məzənnəni istifadə edir."
+      ],
+      [
+        "Bank hesablarıma qoşulur?",
+        "Yox. Əməliyyatları özünüz yazırsınız və ya qəbzi skan edirsiniz. Cashelock heç vaxt bank girişi istəmir."
+      ],
+      [
+        "Ehtiyat nüsxə və bərpa necə işləyir?",
+        "Parametrlərdə özünüz seçdiyiniz parolla qorunan ehtiyat faylı ixrac edin. Faylı istədiyiniz yerdə saxlayın, sonra həmin parolla eyni və ya yeni telefonda bərpa edin. Parol olmadan fayl açılmır."
+      ],
+      [
+        "Məlumatlarım şifrələnir?",
+        "Bəli. Telefondakı yaddaş Android Keystore-da saxlanılan açarla, ehtiyat faylları isə sizin parolunuzla şifrələnir."
+      ],
+      [
+        "Bir neçə valyutanı dəstəkləyir?",
+        "Bəli: manat, ABŞ dolları, avro, funt sterlinq, türk lirəsi və rus rublu. Hər cüzdanın öz valyutası var, çevirmələr Azərbaycan Mərkəzi Bankının məzənnəsi ilə, bülleten olmayan günlərdə isə ehtiyat mənbə ilə aparılır, valyutalar arası köçürmələr hər iki məbləği yazır."
+      ],
+      [
+        "iOS versiyası varmı?",
+        "Hələ yox. İlk buraxılış Android üçündür."
+      ],
+      [
+        "Google Play-də nə vaxt olacaq?",
+        "Tezliklə. Hələ buraxılış tarixi yoxdur. Tətbiq mağazada çıxan kimi bu səhifə ona keçid verəcək; o vaxta qədər tətbiqi brauzerdə sınaya bilərsiniz."
+      ]
+    ]
+  },
+  "final": {
+    "h": "Pulunuzu öz əlinizə alın.",
+    "lead": "Məxfilik təməldən qurulub, istifadəsi sadədir və tamamilə sizə məxsusdur. Android buraxılışı yoldadır, o vaxta qədər tam tətbiqi brauzerdə sınayın.",
+    "cta": "Brauzerdə sına",
+    "status": "Google Play: tezliklə"
+  },
+  "footer": {
+    "product": "Məhsul",
+    "legal": "Etibar",
+    "privacy_policy": "Məxfilik siyasəti",
+    "security": "Təhlükəsizlik"
+  }
+}

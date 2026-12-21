@@ -1,133 +1,144 @@
-// Cashelock site interactions. No dependencies.
+// Cashelock site interactions. No dependencies, no network requests.
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const root = document.documentElement;
 
-// Header gets a surface once the page scrolls.
-const top = document.querySelector(".top");
-const onScroll = () => top.classList.toggle("scrolled", scrollY > 8);
+/* One quiet entrance per block. First, so nothing below can leave the page hidden. */
+const reveals = document.querySelectorAll(".reveal");
+if ("IntersectionObserver" in window && !reduced) {
+  const io = new IntersectionObserver((entries) => entries.forEach((en) => {
+    if (en.isIntersecting) { en.target.classList.add("on"); io.unobserve(en.target); }
+  }), { rootMargin: "0px 0px -8% 0px" });
+  reveals.forEach((el) => io.observe(el));
+} else {
+  reveals.forEach((el) => el.classList.add("on"));
+}
+
+/* Safari before 14 has no addEventListener on media queries. */
+const onMedia = (query, fn) => (query.addEventListener ? query.addEventListener("change", fn) : query.addListener(fn));
+
+/* Navigation: solid once the page scrolls. */
+const nav = document.querySelector(".nav");
+const onScroll = () => nav.classList.toggle("solid", scrollY > 12);
 addEventListener("scroll", onScroll, { passive: true });
 onScroll();
 
-// Sections fade in once as they enter the viewport.
-const reveals = document.querySelectorAll(".reveal");
-if ("IntersectionObserver" in window && !reduced) {
-  const io = new IntersectionObserver((entries) => entries.forEach((e) => {
-    if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-  }), { rootMargin: "0px 0px -10% 0px" });
-  reveals.forEach((el) => io.observe(el));
-} else {
-  reveals.forEach((el) => el.classList.add("in"));
+/* Mobile menu. */
+const menuBtn = document.querySelector(".menu-btn");
+const sheet = document.getElementById("sheet");
+function setMenu(open) {
+  menuBtn.setAttribute("aria-expanded", String(open));
+  sheet.hidden = !open;
+  root.classList.toggle("menu-open", open);
+}
+if (menuBtn && sheet) {
+  menuBtn.addEventListener("click", () => setMenu(sheet.hidden));
+  sheet.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && !sheet.hidden) { setMenu(false); menuBtn.focus(); } });
+  onMedia(matchMedia("(min-width: 900px)"), (e) => { if (e.matches) setMenu(false); });
 }
 
-// Hero: swipeable screens with dots.
-const reel = document.querySelector(".reel");
-if (reel) {
-  const dots = [...document.querySelectorAll(".hero .dots button")];
-  const mark = () => {
-    const step = reel.children[1] ? reel.children[1].offsetLeft - reel.children[0].offsetLeft : reel.clientWidth;
-    const i = Math.round(reel.scrollLeft / step);
-    dots.forEach((d, n) => d.setAttribute("aria-current", n === i ? "true" : "false"));
+/* Language menus close on outside click and Escape. */
+const langs = [...document.querySelectorAll("details.lang")];
+document.addEventListener("click", (e) => langs.forEach((d) => { if (d.open && !d.contains(e.target)) d.open = false; }));
+addEventListener("keydown", (e) => {
+  if (e.key !== "Escape") return;
+  langs.forEach((d) => { if (d.open) { d.open = false; d.querySelector("summary").focus(); } });
+});
+
+/* Privacy architecture: follow a path. */
+const arch = document.querySelector(".arch");
+if (arch) {
+  const buttons = [...arch.querySelectorAll(".arch-switch button")];
+  const caption = arch.querySelector(".arch-caption");
+  const set = (b) => {
+    buttons.forEach((o) => o.setAttribute("aria-pressed", String(o === b)));
+    arch.dataset.path = b.dataset.path;
+    caption.textContent = b.dataset.caption;
   };
-  reel.addEventListener("scroll", mark, { passive: true });
-  dots.forEach((d, n) => d.addEventListener("click", () => reel.children[n].scrollIntoView({ inline: "center", block: "nearest", behavior: reduced ? "auto" : "smooth" })));
-  mark();
+  buttons.forEach((b) => b.addEventListener("click", () => set(b)));
 }
 
-// Segmented controls: demo frame and the translated balance card.
-const demoPhone = document.querySelector(".demo-phone");
-const L10N = {
-  az: { total: "ÜMUMİ BALANS", up: "↑ +₼1,850.00 bu ay", down: "↓ -₼295.40 bu ay", wallets: "Cüzdanlarım", all: "Hamısını gör" },
-  en: { total: "TOTAL BALANCE", up: "↑ +₼1,850.00 this month", down: "↓ -₼295.40 this month", wallets: "My Wallets", all: "See All" },
-  ru: { total: "ОБЩИЙ БАЛАНС", up: "↑ +₼1,850.00 в этом месяце", down: "↓ -₼295.40 в этом месяце", wallets: "Мои Кошельки", all: "Все" },
-  tr: { total: "TOPLAM BAKİYE", up: "↑ +₼1,850.00 bu ay", down: "↓ -₼295.40 bu ay", wallets: "Cüzdanlarım", all: "Tümünü Gör" },
-};
-document.querySelectorAll(".seg").forEach((seg) => {
-  const buttons = [...seg.querySelectorAll("button")];
-  buttons.forEach((b) => b.addEventListener("click", () => {
-    buttons.forEach((o) => o.setAttribute("aria-pressed", o === b));
-    if (seg.dataset.kind === "lang") {
-      const card = document.getElementById("lang-card");
-      const t = L10N[b.dataset.lang];
-      card.classList.add("swapping");
-      setTimeout(() => {
-        card.querySelectorAll("[data-t]").forEach((el) => { el.textContent = t[el.dataset.t]; });
-        card.lang = b.dataset.lang;
-        card.classList.remove("swapping");
-      }, reduced ? 0 : 160);
-    } else if (seg.dataset.kind === "frame" && demoPhone) {
-      demoPhone.classList.toggle("ios", b.dataset.frame === "ios");
-    }
-  }));
-});
+/* Swap a screenshot with a short crossfade. The latest request wins. */
+let swapId = 0;
+function swapImage(img, src, alt) {
+  const id = ++swapId;
+  if (img.getAttribute("src") === src) { img.alt = alt; img.classList.remove("fade"); return; }
+  const next = new Image();
+  next.src = src;
+  const apply = () => { img.src = src; img.alt = alt; requestAnimationFrame(() => img.classList.remove("fade")); };
+  if (reduced) { apply(); return; }
+  img.classList.add("fade");
+  Promise.all([next.decode().catch(() => {}), new Promise((r) => setTimeout(r, 180))]).then(() => { if (id === swapId) apply(); });
+}
 
-// Privacy: a destination row lights up its line on the map.
-const map = document.querySelector(".map");
-document.querySelectorAll(".dest li").forEach((li) => {
-  const on = () => {
-    map.dataset.on = li.dataset.k;
-    map.querySelectorAll(".node").forEach((n) => n.classList.toggle("on", n.dataset.k === li.dataset.k));
-    document.querySelectorAll(".dest li").forEach((o) => o.classList.toggle("on", o === li));
-  };
-  const off = () => {
-    delete map.dataset.on;
-    map.querySelectorAll(".node.on").forEach((n) => n.classList.remove("on"));
-    li.classList.remove("on");
-  };
-  li.addEventListener("pointerenter", on);
-  li.addEventListener("pointerleave", off);
-  li.addEventListener("focus", on);
-  li.addEventListener("blur", off);
-  li.addEventListener("click", on);
-});
+/* Product showcase: screens and the live app. Screens follow the system theme. */
+const darkScheme = matchMedia("(prefers-color-scheme: dark)");
+const themed = (src) => (darkScheme.matches ? src.replace("/light-", "/dark-") : src);
+const showcase = document.querySelector(".showcase");
+if (showcase) {
+  const tabs = [...showcase.querySelectorAll('[role="tab"]')];
+  const stage = document.getElementById("stage");
+  const device = showcase.querySelector(".stage .device");
+  const img = device.querySelector(".screen > img");
+  const frame = device.querySelector("iframe");
+  const note = showcase.querySelector(".screen-note");
+  const run = showcase.querySelector("[data-run]");
+  const back = showcase.querySelector("[data-back]");
+  const status = showcase.querySelector(".stage-status span");
 
-// Light and dark: drag the divider inside the phone.
-document.querySelectorAll(".cmp").forEach((cmp) => {
-  const view = cmp.querySelector(".view");
-  const range = cmp.querySelector("input[type=range]");
-  const set = () => view.style.setProperty("--pos", `${range.value}%`);
+  const stopLive = () => {
+    if (frame.hidden) return;
+    frame.hidden = true;
+    img.hidden = false;
+    applyScheme();
+    device.classList.remove("running", "night");
+    run.hidden = false;
+    back.hidden = true;
+    status.textContent = status.dataset.shots;
+  };
+  const select = (tab, focus) => {
+    tabs.forEach((t) => { const on = t === tab; t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1; });
+    stage.setAttribute("aria-labelledby", tab.id);
+    stopLive();
+    swapImage(img, themed(tab.dataset.src), tab.dataset.alt);
+    note.textContent = tab.dataset.note;
+    if (focus) tab.focus();
+    if (matchMedia("(max-width: 899px)").matches) tab.scrollIntoView({ inline: "center", block: "nearest", behavior: reduced ? "auto" : "smooth" });
+  };
+  tabs.forEach((tab, i) => {
+    tab.addEventListener("click", () => select(tab));
+    tab.addEventListener("keydown", (e) => {
+      const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+      if (!d) return;
+      e.preventDefault();
+      select(tabs[(i + d + tabs.length) % tabs.length], true);
+    });
+  });
+  run.addEventListener("click", () => {
+    if (!frame.getAttribute("src")) frame.src = frame.dataset.src;
+    frame.hidden = false;
+    img.hidden = true;
+    device.classList.add("running", "night");
+    run.hidden = true;
+    back.hidden = false;
+    status.textContent = status.dataset.live;
+    frame.focus();
+  });
+  back.addEventListener("click", () => { stopLive(); run.focus(); });
+  const applyScheme = () => {
+    device.classList.toggle("dark-shot", darkScheme.matches);
+    const cur = tabs.find((t) => t.getAttribute("aria-selected") === "true");
+    if (cur && frame.hidden) { img.src = themed(cur.dataset.src); }
+  };
+  onMedia(darkScheme, applyScheme);
+  applyScheme();
+}
+
+/* Light and dark: drag the divider. */
+document.querySelectorAll(".compare").forEach((cmp) => {
+  const screen = cmp.querySelector(".screen");
+  const range = cmp.querySelector('input[type="range"]');
+  const set = () => screen.style.setProperty("--pos", `${range.value}%`);
   range.addEventListener("input", set);
   set();
-});
-
-// Wallet cards fan out on tap.
-document.querySelectorAll(".fan").forEach((fan) => fan.addEventListener("click", () => {
-  const open = fan.classList.toggle("open");
-  fan.setAttribute("aria-expanded", open);
-}));
-
-// A PIN pad that works. The code is shown in the copy above it.
-document.querySelectorAll(".pin").forEach((pin) => {
-  const dots = [...pin.querySelectorAll(".dots4 i")];
-  const msg = pin.querySelector(".msg");
-  let code = "";
-  const paint = () => dots.forEach((d, i) => d.classList.toggle("f", i < code.length));
-  const reset = () => { code = ""; pin.classList.remove("ok", "shake"); paint(); };
-  pin.querySelectorAll(".pad button:not(.ghost)").forEach((b) => b.addEventListener("click", () => {
-    if (pin.classList.contains("ok")) reset();
-    if (b.hasAttribute("data-del")) { code = code.slice(0, -1); paint(); msg.textContent = ""; return; }
-    if (code.length >= 4) return;
-    code += b.textContent;
-    paint();
-    if (code.length < 4) { msg.textContent = ""; return; }
-    if (code === pin.dataset.code) {
-      pin.classList.add("ok");
-      msg.style.color = "";
-      msg.textContent = pin.dataset.ok;
-      setTimeout(reset, 1800);
-    } else {
-      pin.classList.add("shake");
-      msg.style.color = "#c2410c";
-      msg.textContent = pin.dataset.bad;
-      setTimeout(() => { reset(); }, 700);
-    }
-  }));
-});
-
-// Live demo loads only on request: the app bundle is large.
-const start = document.getElementById("demo-start");
-const frame = document.getElementById("demo-frame");
-if (start && frame) start.addEventListener("click", () => {
-  frame.src = frame.dataset.src;
-  frame.hidden = false;
-  start.closest(".poster").hidden = true;
-  frame.focus();
 });

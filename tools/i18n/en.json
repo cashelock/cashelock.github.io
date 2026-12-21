@@ -1,0 +1,354 @@
+{
+  "lang": "en",
+  "name": "English",
+  "short": "EN",
+  "meta": {
+    "title": "Cashelock — Private personal finance for Android",
+    "desc": "Track spending, budgets and savings on your Android phone. No account, no ads. Your financial records stay on your device, encrypted.",
+    "og_locale": "en_US"
+  },
+  "skip": "Skip to content",
+  "nav": {
+    "main": "Main",
+    "features": "Features",
+    "privacy": "Privacy",
+    "how": "How it works",
+    "faq": "FAQ",
+    "cta": "Try Cashelock",
+    "menu": "Menu",
+    "lang": "Language"
+  },
+  "hero": {
+    "sub": "A personal finance app that keeps your financial records on your device. Track spending, manage budgets and understand your money without creating an account.",
+    "cta1": "Explore the App",
+    "cta2": "See how it works",
+    "facts": [
+      "No account",
+      "No ads",
+      "Works offline"
+    ],
+    "release": "For Android. Coming soon to Google Play.",
+    "boundary": "On this device",
+    "boundary_foot": "Encrypted",
+    "alt": "The Cashelock home screen: total balance, wallets and spending by category"
+  },
+  "privacy": {
+    "h": "Your financial life is yours alone.",
+    "lead": "Everything you record in Cashelock stays on your phone. The only thing the app fetches from the internet is public exchange-rate data. Those requests carry no financial records; like any internet request, they show your IP address to the rate server.",
+    "switch_label": "Choose which data to follow",
+    "switch_records": "Follow your records",
+    "switch_rates": "Follow exchange rates",
+    "cap_records": "You enter a transaction. The app encrypts it and writes it to storage on this phone. The app sends your records to no server.",
+    "cap_rates": "The app asks the Central Bank of Azerbaijan for its official rates, or a public fallback source on days without a bulletin. Public data comes in; your records stay where they are.",
+    "you": "You",
+    "you_sub": "Enter income, expenses, budgets",
+    "app": "Cashelock app",
+    "app_sub": "Runs entirely on the phone",
+    "store": "Encrypted storage",
+    "store_sub": "Key protected by Android Keystore",
+    "rates": "Exchange rates",
+    "rates_sub": "Public data, outside the device",
+    "rates_in": "Received only. Your records are never sent.",
+    "legend_records": "Your financial records: stay on the device",
+    "legend_rates": "Exchange rates: public data, downloaded",
+    "points": [
+      [
+        "No account",
+        "No sign-up, email or phone number. Open the app and start."
+      ],
+      [
+        "No ads or trackers",
+        "No ad networks, analytics or crash reporting are built in."
+      ],
+      [
+        "No Cashelock server",
+        "Your records are never synced to us. There is nowhere to sync them to."
+      ],
+      [
+        "Encrypted on the device",
+        "Storage is encrypted with a key created on your phone and protected by the Android Keystore."
+      ],
+      [
+        "Works offline",
+        "Everything works without a connection. Conversions use the last rates the app downloaded, or the rates built into the app before the first download."
+      ],
+      [
+        "Kept out of cloud backup",
+        "Android's automatic cloud backup is switched off for the app's data."
+      ]
+    ]
+  },
+  "features": {
+    "h": "Everything your money needs, nothing it doesn't.",
+    "lead": "Wallets, budgets, goals, debts and analytics in one calm app, built around the way you actually spend.",
+    "s1": {
+      "tag": "Wallets and currencies",
+      "h": "Every wallet. Every currency.",
+      "body": "Cash, cards, savings and credit cards sit side by side, each in its own currency. Your total balance and this month's income and spending are the first thing you see.",
+      "ticks": [
+        [
+          "Multiple wallets",
+          "Cash, bank cards, savings and credit cards"
+        ],
+        [
+          "A currency per wallet",
+          "Manat, dollar, euro, pound, lira or ruble"
+        ],
+        [
+          "This month at a glance",
+          "Income and spending, right under your balance"
+        ]
+      ],
+      "alt": "Home screen with total balance, two wallets and the spending breakdown"
+    },
+    "s2": {
+      "tag": "Income and expenses",
+      "h": "Record it in seconds.",
+      "body": "Amount, wallet, category, done. Or point the camera at a receipt: the amount, merchant and date are read on the phone itself, and the photo is never uploaded.",
+      "ticks": [
+        [
+          "Expenses, income and transfers",
+          "Ten expense and five income categories"
+        ],
+        [
+          "Receipt scanning",
+          "Text recognition runs on the device"
+        ],
+        [
+          "Amounts with a comma",
+          "Type 7,25 the way your keyboard does"
+        ]
+      ],
+      "callout_t": "On-device scanning",
+      "callout_s": "The receipt photo stays on your phone.",
+      "alt": "The add-transaction screen with amount, wallet and category"
+    },
+    "s3": {
+      "tag": "Planning",
+      "h": "Plan before you spend.",
+      "body": "Set limits, put money aside and keep track of what you owe, all from one place.",
+      "list": [
+        [
+          "Budgets",
+          "Weekly, monthly or yearly, with an alert as you near the limit."
+        ],
+        [
+          "Savings goals",
+          "Set a target and watch the progress add up."
+        ],
+        [
+          "Debts",
+          "What you owe and what you're owed, and how much is left."
+        ],
+        [
+          "Subscriptions",
+          "Recurring payments are recorded the next time you open the app after they fall due."
+        ]
+      ],
+      "alt": "Budgets screen with three category budgets and the amount left in each"
+    },
+    "pair": {
+      "tag": "Analytics and calendar",
+      "h": "See where it goes.",
+      "a": [
+        "Analytics",
+        "Category breakdown and spending trend by week, month, quarter or year."
+      ],
+      "b": [
+        "Calendar",
+        "Every day's spending on a calendar, with the full history a tap away."
+      ]
+    },
+    "s5": {
+      "tag": "Protection and comfort",
+      "h": "Locked, and easy on the eyes.",
+      "body": "Lock the app with a 6-digit PIN, and open it with your fingerprint or face if you like. Choose light or dark, or let it follow your phone.",
+      "ticks": [
+        [
+          "PIN and biometric lock",
+          "Asked for when the app opens"
+        ],
+        [
+          "Light and dark themes",
+          "Follows the system, or your choice"
+        ]
+      ],
+      "hint": "Drag the divider to compare light and dark.",
+      "light": "Home screen in the light theme",
+      "dark": "Home screen in the dark theme",
+      "slider": "Compare the light and dark themes"
+    }
+  },
+  "show": {
+    "h": "Explore the app.",
+    "lead": "Browse the main screens, or run the real Cashelock right here in your browser.",
+    "tabs_label": "App screens",
+    "tabs": [
+      [
+        "Home",
+        "Your total balance, wallets and this month's spending."
+      ],
+      [
+        "Budgets",
+        "Budgets, savings goals, debts and subscriptions under one tab."
+      ],
+      [
+        "Calendar",
+        "Spending day by day, with every transaction listed."
+      ],
+      [
+        "Analytics",
+        "Where your money went, by category and over time."
+      ],
+      [
+        "Add a transaction",
+        "Amount, wallet and category, or scan a receipt."
+      ],
+      [
+        "Settings",
+        "Language, currency, theme, lock, backup and restore."
+      ]
+    ],
+    "run": "Run the live app",
+    "back": "Back to screenshots",
+    "full": "Open full screen",
+    "frame_title": "Cashelock running in the browser",
+    "status_shots": "Screenshots from the Android app",
+    "status_live": "Live app, running in your browser",
+    "note": "The browser version is a demo: its records stay in this browser only and are not encrypted, and it downloads about 2.2 MB. Encryption, the biometric lock and receipt scanning work in the Android app."
+  },
+  "how": {
+    "h": "Three steps to a clear picture.",
+    "lead": "No bank connection and no account. Just you and your numbers.",
+    "steps": [
+      [
+        "Create your wallets",
+        "Add cash, cards and savings, each with its own currency and opening balance."
+      ],
+      [
+        "Record income and expenses",
+        "Log each transaction in a few taps, or scan the receipt."
+      ],
+      [
+        "Understand and control your money",
+        "Budgets, analytics and the calendar show where it goes, so you can decide where it should."
+      ]
+    ],
+    "w_cash": "Cash",
+    "tx_income": "Salary",
+    "tx_food": "Groceries",
+    "budget": "Food budget",
+    "left": "Left this month",
+    "bank": "Bank card"
+  },
+  "cur": {
+    "h": "Many currencies. No rounding drift.",
+    "lead": "Keep each wallet in the currency it really holds.",
+    "body": "When you record a purchase in another currency, Cashelock converts it once, at entry, using the official Central Bank of Azerbaijan rate, or the fallback source on days without a bulletin. Amounts are stored in whole minor units, so rounding errors never pile up, and a later rate change never rewrites a past balance.",
+    "src1": "Official rate: Central Bank of Azerbaijan",
+    "src2": "Fallback: open.er-api.com",
+    "wallets_label": "Example wallets in three currencies",
+    "w": [
+      [
+        "Bank card",
+        "Bank card, manat"
+      ],
+      [
+        "Savings",
+        "US dollar"
+      ],
+      [
+        "Cash",
+        "Euro"
+      ]
+    ],
+    "from": "From",
+    "to": "To",
+    "at_rate": "converted at the day's rate",
+    "transfer_note": "A transfer between currencies records both sides: what left one wallet and what arrived in the other."
+  },
+  "sec": {
+    "h": "How your data is protected.",
+    "lead": "Plain answers about what the app stores, where, and what it ever sends.",
+    "rows": [
+      [
+        "Where records live",
+        "In the app's private storage on your phone, encrypted."
+      ],
+      [
+        "The encryption key",
+        "A random key is created on first launch and held by the Android Keystore, bound to this device."
+      ],
+      [
+        "Backup and restore",
+        "Export a backup file sealed with a passphrase you choose (<code>AES-256-GCM</code>, key derived with <code>PBKDF2-SHA256</code>). Restore it on any phone with the same passphrase."
+      ],
+      [
+        "Network access",
+        "<span class=\"g\">In this version, exchange rates only</span>: cbar.az, with open.er-api.com as a fallback. The requests contain no financial records."
+      ],
+      [
+        "Cloud backup",
+        "Switched off for the app's data, so your records are not copied to Google's servers."
+      ],
+      [
+        "App lock",
+        "A 6-digit PIN when the app opens, with fingerprint or face unlock as an option."
+      ]
+    ]
+  },
+  "faq": {
+    "h": "Questions, answered.",
+    "lead": "Short, honest answers about how Cashelock works.",
+    "items": [
+      [
+        "Is registration required?",
+        "No. There is no account, and the app never asks for an email or phone number."
+      ],
+      [
+        "Where is my financial data stored?",
+        "Only on your phone, in encrypted storage. The key is protected by the Android Keystore. The app sends your records to no server."
+      ],
+      [
+        "Does the app work offline?",
+        "Yes. Everything works without a connection. The app goes online only to refresh exchange rates. Without a connection it uses the last rates it downloaded, or built-in rates before the first download, which may be out of date."
+      ],
+      [
+        "Does it connect to my bank accounts?",
+        "No. You record transactions yourself or scan a receipt. Cashelock never asks for bank logins."
+      ],
+      [
+        "How do backup and restore work?",
+        "In Settings, export a backup file protected by a passphrase you choose. Keep it wherever you like, then restore it on the same or a new phone with that passphrase. Without the passphrase the file can't be opened."
+      ],
+      [
+        "Is my data encrypted?",
+        "Yes. Storage on the phone is encrypted with a key held by the Android Keystore, and backup files are encrypted with your passphrase."
+      ],
+      [
+        "Does it support multiple currencies?",
+        "Yes: manat, US dollar, euro, pound sterling, Turkish lira and Russian ruble. Each wallet keeps its own currency, conversions use the Central Bank of Azerbaijan rate or the fallback source on days without a bulletin, and transfers between currencies record both amounts."
+      ],
+      [
+        "Is there an iOS version?",
+        "Not yet. The first release is for Android."
+      ],
+      [
+        "When will it be on Google Play?",
+        "Soon. There is no release date yet. This page will link to the store listing once it's live; until then you can try the app in your browser."
+      ]
+    ]
+  },
+  "final": {
+    "h": "Take control of your money.",
+    "lead": "Private by design, simple to use, and entirely yours. Try the full app in your browser while the Android release is on its way.",
+    "cta": "Try it in your browser",
+    "status": "Google Play: coming soon"
+  },
+  "footer": {
+    "product": "Product",
+    "legal": "Trust",
+    "privacy_policy": "Privacy policy",
+    "security": "Security"
+  }
+}
