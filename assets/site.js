@@ -77,7 +77,8 @@ const systemTheme = () => (systemDark.matches ? "dark" : "light");
 const themeNow = () => root.dataset.theme || systemTheme();
 /** The phone, where there is one, adds its part of the change here. */
 const withTheme = { before: async () => {}, change: () => {} };
-let turns = 0;
+/** asked: a theme chosen but not shown yet, while its picture loads. */
+let turns = 0, asked = "";
 
 function showTheme() {
   $$("[data-theme-set]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.themeSet === themeNow())));
@@ -97,21 +98,24 @@ function bars(at, rising) {
   }).join("")}")`;
 }
 
-async function setTheme(theme) {
-  if (theme === themeNow()) return;
+async function setTheme(theme, quiet = false) {
+  if (theme === (asked || themeNow())) return;
+  asked = theme;
   const mine = ++turns;
   const picture = await withTheme.before(theme);
   if (mine !== turns) return;
+  // Changed and changed back before anything was shown.
+  if (theme === themeNow()) { asked = ""; return; }
   const change = () => {
-    root.classList.toggle("sink", theme === "light");
+    if (mine === turns) asked = "";
     if (theme === systemTheme()) delete root.dataset.theme; else root.dataset.theme = theme;
     try { sessionStorage.setItem("theme", root.dataset.theme || ""); } catch { /* storage is blocked: the choice lasts for this page */ }
     showTheme();
     withTheme.change(picture);
   };
-  if (!document.startViewTransition || document.hidden) { change(); return; }
+  if (quiet || !document.startViewTransition || document.hidden) { change(); return; }
   root.classList.add("turning");
-  const turn = document.startViewTransition(change), rising = theme === "dark";
+  const rising = theme === "dark", turn = document.startViewTransition(() => { root.classList.toggle("sink", !rising); change(); });
   let sweep;
   turn.ready.then(() => {
     // Less motion asked for: the browser's own cross-fade stays.
@@ -124,7 +128,12 @@ async function setTheme(theme) {
   if (mine === turns) root.classList.remove("turning", "sink");
 }
 $$("[data-theme-set]").forEach((b) => b.addEventListener("click", () => setTheme(b.dataset.themeSet)));
-$$("[data-theme-toggle]").forEach((b) => b.addEventListener("click", () => setTheme(themeNow() === "dark" ? "light" : "dark")));
+$$("[data-theme-toggle]").forEach((b) => b.addEventListener("click", () => setTheme((asked || themeNow()) === "dark" ? "light" : "dark")));
+// A page kept by Back is shown as it was left, and the theme may have changed since.
+addEventListener("pageshow", (ev) => {
+  if (!ev.persisted) return;
+  try { setTheme(sessionStorage.getItem("theme") || systemTheme(), true); } catch { /* storage is blocked: nothing was kept */ }
+});
 showTheme();
 
 /* ---------- The three bars ---------- */
@@ -154,7 +163,6 @@ if (phone) {
     const old = $$("img", screen);
     screen.prepend(img);
     if (fade) { old.forEach((o) => o.classList.add("gone")); setTimeout(() => old.forEach((o) => o.remove()), 300); } else old.forEach((o) => o.remove());
-    phone.classList.toggle("locked", state.locked);
     tint();
   }
 
@@ -178,6 +186,7 @@ if (phone) {
     live.textContent = state.app ? live.dataset.off : live.dataset.on;
     under.textContent = state.locked ? under.dataset.locked : { "": under.dataset.shown, opening: note.dataset.opening, ready: under.dataset.running, failed: note.dataset.failed }[state.app];
     note.textContent = { "": "", opening: note.dataset.opening, ready: state.sample ? note.dataset.ready : "", failed: note.dataset.failed }[state.app];
+    phone.classList.toggle("locked", state.locked);
     phone.classList.toggle("ready", state.app === "ready");
     phone.classList.toggle("waiting", state.app === "opening" || state.app === "failed");
     phone.classList.toggle("failed", state.app === "failed");
@@ -191,6 +200,8 @@ if (phone) {
     if (frame.contentDocument) frame.contentDocument.documentElement.dataset.left = "yes";
     // Not frame.src: that would add a step to the visitor's Back.
     frame.contentWindow.location.replace(new URL(frame.dataset.src, location.href));
+    // So that the lock covers the app at once, on a slow line too.
+    new Image().src = `${phone.dataset.src}${themeNow()}-lock.webp`;
     clearInterval(waiting);
     let loadedAt = 0;
     waiting = setInterval(() => {
@@ -218,9 +229,12 @@ if (phone) {
       for (const other of el.parentElement.children) if (other !== el) other.inert = off;
     }
   }
+  let wasLocked = false, leaving = 0;
   function openFull() {
     if (full()) return;
     if (!history.state?.app) history.pushState({ app: true }, "");
+    // The lock button is not on this page size: open now, and locked again once the phone is back.
+    wasLocked = state.locked;
     state.locked = false;
     phone.classList.add("full");
     rest(true);
@@ -234,15 +248,18 @@ if (phone) {
     phone.classList.remove("full");
     rest(false);
     stopApp();
+    state.locked = wasLocked;
     label();
     paint();
     live.focus({ preventScroll: true });
   }
   // The phone's own Back closes the app, not the site; Forward and a reload open it again.
-  addEventListener("popstate", (ev) => { if (ev.state?.app) openFull(); else closeFull(); });
+  addEventListener("popstate", (ev) => { clearTimeout(leaving); leaving = 0; if (ev.state?.app) openFull(); else closeFull(); });
   if (history.state?.app) openFull();
-  leave.addEventListener("click", () => history.back());
-  addEventListener("keydown", (ev) => { if (ev.key === "Escape" && full()) history.back(); });
+  /** One step only: a second tap while the first is on its way would leave the site. */
+  const goBack = () => { if (leaving || !full()) return; leaving = setTimeout(() => { leaving = 0; }, 3000); history.back(); };
+  leave.addEventListener("click", goBack);
+  addEventListener("keydown", (ev) => { if (ev.key === "Escape") goBack(); });
   small.addEventListener("change", () => {
     if (small.matches && state.app && !full()) { stopApp(); label(); }
     paint();
@@ -295,10 +312,10 @@ if (phone) {
     return img;
   };
   withTheme.change = (img) => {
-    latest++;
-    if (img) put(img, false);
     if (state.app) startApp();
     label();
+    // What the phone should show may have changed while this picture was loading.
+    if (img && img.src === picture().src) { latest++; put(img, false); } else paint();
   };
   systemDark.addEventListener("change", () => { if (root.dataset.theme) return; showTheme(); if (state.app) startApp(); label(); paint(); });
 

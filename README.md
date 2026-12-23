@@ -68,9 +68,19 @@ Device holds the phone, Control changes the theme, the language and the lock.
   Change one and the other has to follow (`DAYS` in `tools/build.py`,
   `sampleMonth` in `assets/site.js`).
 - From 700 to 1099 px the phrases stand beside the phone and the two sets of
-  controls share a row under them. Below 700 px everything stacks.
-- The pages follow the system theme. The theme buttons change the page and the
-  phone together, and last until the tab is closed.
+  controls share a row under them.
+- Below 700 px, and on a phone turned on its side, there is no picture of a
+  phone: the visitor's own is the frame. The three bars lie on their side with
+  one promise each, and the app opens over the page. The browser's Back closes
+  it.
+- The pages follow the system theme. The theme buttons (in the header of every
+  page) change the page and the phone together, and last until the tab is
+  closed. The change goes over the page as the three bars: dark rises, light
+  lets it sink.
+- The lock is opened by the lock button only. A view picked while it is locked
+  is shown after unlocking.
+- The demo follows the language of the page it is opened from, and its sample
+  entries stay inside the current month.
 
 ## The live demo (`app/`)
 
@@ -94,7 +104,7 @@ module.exports = ({ config }) => ({
 
 Run `npx expo export -p web --output-dir <this repo>/app`, then delete
 `app.config.js` and run `python tools/build.py`, which adds the Cyrillic
-fallback font to `app/index.html`. `/app` is right for a site at a domain
+fallback font to `app/index.html` and keeps that page out of search results. `/app` is right for a site at a domain
 root; under a project path it needs that path in front.
 
 ## Publishing
