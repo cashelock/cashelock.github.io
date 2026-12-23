@@ -97,6 +97,16 @@ Run `npx expo export -p web --output-dir <this repo>/app`, then delete
 fallback font to `app/index.html`. `/app` is right for a site at a domain
 root; under a project path it needs that path in front.
 
+## Publishing
+
+GitHub Pages serves the root of `main` ("Deploy from a branch"). A push to
+`main` is live in a minute or two, so work on a branch and merge when the
+change may be public.
+
+The app opens `privacy/` and `support/` from its Settings, and the Play listing
+names the same addresses. Never move or remove those pages: installed copies of
+the app keep the old links.
+
 ## Preview
 
 Serve this folder itself, because the demo expects to be at `/app`:
