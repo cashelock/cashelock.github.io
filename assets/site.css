@@ -253,7 +253,7 @@ h3 { font: 600 21px/1.3 var(--text); letter-spacing: -0.01em; text-wrap: balance
 
 /* The smallest phones: the longest button (Russian, Turkish) still has to fit beside the name. */
 @media (max-width: 399px) { .nav .wrap { gap: 14px; } .nav .btn { padding-inline: 14px; } }
-@media (max-width: 359px) { .nav .wrap { gap: 10px; } .nav .brand { font-size: 18px; } .nav .btn { padding-inline: 11px; font-size: 15px; } }
+@media (max-width: 359px) { .nav .wrap { gap: 10px; } .nav .brand { font-size: 18px; } .nav .btn { padding-inline: 11px; font-size: 15px; } .go .btn { padding-inline: 18px; font-size: 16px; } }
 
 /* Tablets: the phrases and the phone side by side, the two sets of controls under them. */
 @media (min-width: 700px) and (max-width: 1099px) and (min-height: 481px) {
