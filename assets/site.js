@@ -9,7 +9,7 @@ const calm = matchMedia("(prefers-reduced-motion: reduce)");
    It keeps its data in this browser, under these keys. A first visit gets a
    month of sample entries in the page's language, so there is something to
    look at. Entries the visitor already made are never touched. */
-const SETTINGS = "finmaster\\finmaster-settings", DATA = "finmaster\\finmaster-data", PREFS = "finmaster-prefs\\";
+const SETTINGS = "finmaster\\finmaster-settings", DATA = "finmaster\\finmaster-data", PREFS = "finmaster-prefs\\", SAMPLE = "sample-names";
 
 function sampleMonth([card, cash, trip, salary, music, laptop, friend, book, power, groceries, taxi, forTrip, dinner, market]) {
   const id = () => crypto.randomUUID();
@@ -33,24 +33,38 @@ function sampleMonth([card, cash, trip, salary, music, laptop, friend, book, pow
     ],
     budgets: [budget("food", 25000), budget("utilities", 9000), budget("transport", 6000), budget("entertainment", 4000)],
     savingsGoals: [{ id: id(), name: laptop, targetAmount: 180000, openingAmount: 65000, icon: "tech", currency: "AZN", deadline: ago(-150) }],
-    debts: [{ id: id(), personName: friend, type: "owed_to_me", amount: 5000, openingPaidAmount: 0, description: book, currency: "AZN", dueDate: ago(-25) }],
+    debts: [{ id: id(), personName: friend, type: "owed_to_me", amount: 5000, openingPaidAmount: 0, description: book, currency: "AZN", dueDate: new Date(now.getFullYear(), now.getMonth() + 1, 15, 12).toISOString() }],
     subscriptions: [{ id: id(), name: music, amount: 990, billingDay: 14, category: "entertainment", walletId: w1, currency: "AZN", isActive: true, lastProcessedMonth: month }],
     recurringRules: [],
   };
 }
 
+/** The same visitor on a page in another language: the sample entries change language with it. */
+function translateSample(names) {
+  const before = JSON.parse(localStorage.getItem(SAMPLE) || "null"), data = localStorage.getItem(DATA);
+  if (!before || !data || String(before) === String(names)) return;
+  const said = JSON.parse(data, (key, value) => (/^(name|personName|description)$/.test(key) && before.includes(value) ? names[before.indexOf(value)] : value));
+  localStorage.setItem(DATA, JSON.stringify(said));
+  localStorage.setItem(SAMPLE, JSON.stringify(names));
+}
+
+/** False when this browser keeps nothing: the app then says so itself. */
 function prepareApp(theme, names) {
   try {
     const saved = JSON.parse(localStorage.getItem(SETTINGS) || "null");
     const settings = saved || { state: { baseCurrency: "AZN", profile: { firstName: "", lastName: "", username: "", avatarUri: null, email: "", linkedAccount: null }, language: root.lang, accentColor: "#7C3AED" }, version: 3 };
     settings.state.themeMode = theme;
+    settings.state.language = root.lang;
     localStorage.setItem(SETTINGS, JSON.stringify(settings));
     localStorage.setItem(PREFS + "themeHint", theme);
-    if (saved || localStorage.getItem(DATA)) return;
+    localStorage.setItem(PREFS + "languageHint", root.lang);
+    if (saved || localStorage.getItem(DATA)) { translateSample(names); return true; }
     localStorage.setItem(DATA, JSON.stringify({ state: sampleMonth(names), version: 4 }));
-    for (const [key, value] of Object.entries({ hasOnboarded: "true", onboardingStarted: "true", languageHint: root.lang, accentHint: "#7C3AED" })) localStorage.setItem(PREFS + key, value);
+    localStorage.setItem(SAMPLE, JSON.stringify(names));
+    for (const [key, value] of Object.entries({ hasOnboarded: "true", onboardingStarted: "true", accentHint: "#7C3AED" })) localStorage.setItem(PREFS + key, value);
+    return true;
   } catch {
-    // Storage is blocked: the app starts from its own first screen.
+    return false;
   }
 }
 
@@ -121,7 +135,7 @@ if (phone) {
   // A small screen shows no phone: the visitor's own is the frame, and the app opens over the page.
   const small = matchMedia("(max-width: 699px), (max-width: 1099px) and (max-height: 480px)");
   /** app: "" while it is not running, then "opening", "ready" or "failed". own: the theme picked inside it. */
-  const state = { view: "home", locked: false, app: "", own: "" };
+  const state = { view: "home", locked: false, app: "", own: "", sample: true };
   const full = () => phone.classList.contains("full");
   /** The strip above the screen is part of what the screen shows. */
   const tint = () => phone.classList.toggle("dark", ((!state.locked && state.own) || themeNow()) === "dark");
@@ -163,7 +177,7 @@ if (phone) {
     lockText.textContent = state.locked ? lockText.dataset.off : lockText.dataset.on;
     live.textContent = state.app ? live.dataset.off : live.dataset.on;
     under.textContent = state.locked ? under.dataset.locked : { "": under.dataset.shown, opening: note.dataset.opening, ready: under.dataset.running, failed: note.dataset.failed }[state.app];
-    note.textContent = { "": "", opening: note.dataset.opening, ready: note.dataset.ready, failed: note.dataset.failed }[state.app];
+    note.textContent = { "": "", opening: note.dataset.opening, ready: state.sample ? note.dataset.ready : "", failed: note.dataset.failed }[state.app];
     phone.classList.toggle("ready", state.app === "ready");
     phone.classList.toggle("waiting", state.app === "opening" || state.app === "failed");
     phone.classList.toggle("failed", state.app === "failed");
@@ -171,8 +185,7 @@ if (phone) {
 
   /** The app is a few megabytes: until it has drawn itself, its picture stands in. */
   function startApp() {
-    prepareApp(themeNow(), JSON.parse(phone.dataset.names));
-    Object.assign(state, { app: "opening", own: "" });
+    Object.assign(state, { app: "opening", own: "", sample: prepareApp(themeNow(), JSON.parse(phone.dataset.names)) });
     frame.hidden = false;
     // The page being left still shows its text for a moment: do not take it for the new one.
     if (frame.contentDocument) frame.contentDocument.documentElement.dataset.left = "yes";
@@ -182,10 +195,11 @@ if (phone) {
     let loadedAt = 0;
     waiting = setInterval(() => {
       const page = frame.contentDocument, here = page && !page.documentElement.dataset.left && page.URL !== "about:blank";
-      const drawn = here && (page.body?.innerText.length ?? 0) > 60;
+      const app = here && page.getElementById("root"), drawn = app && app.innerText.length > 60;
       if (here && page.readyState === "complete") loadedAt ||= Date.now();
-      // No page at all is the browser's own error page. A page that stays empty lost its script on the way.
-      if (page && !drawn && !(loadedAt && Date.now() - loadedAt > 12000)) return;
+      // No page at all is the browser's own error page, and one without the app's root the
+      // server's. A page that stays empty lost its script on the way.
+      if (page && !drawn && !(loadedAt && (!app || Date.now() - loadedAt > 12000))) return;
       clearInterval(waiting);
       state.app = drawn ? "ready" : "failed";
       label();
@@ -229,7 +243,10 @@ if (phone) {
   if (history.state?.app) openFull();
   leave.addEventListener("click", () => history.back());
   addEventListener("keydown", (ev) => { if (ev.key === "Escape" && full()) history.back(); });
-  small.addEventListener("change", paint);
+  small.addEventListener("change", () => {
+    if (small.matches && state.app && !full()) { stopApp(); label(); }
+    paint();
+  });
 
   const toPhone = () => phone.scrollIntoView({ block: "center", behavior: calm.matches ? "auto" : "smooth" });
   /** On a narrow page the controls sit below the phone: bring it back when most of it is out of view. */

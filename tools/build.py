@@ -192,6 +192,7 @@ def footer(t, all_t, r, page=""):
     langs = "".join(f'<li><a href="{lang_link(t, x, "" if page == "privacy" else page) if page != "privacy" else "../" + ("" if x["lang"] == "az" else x["lang"] + "/")}" lang="{x["lang"]}" hreflang="{x["lang"]}"{" aria-current=true" if x is t and page != "privacy" else ""}>{e(x["name"])}</a></li>' for x in all_t)
     return f'''<footer class="foot"><div class="wrap">
   <a class="brand" href="{home or "./"}">{MARK}Cashelock</a>
+  <ul class="parts">{"".join(f'<li><a href="{home}#{a}">{e(b)}</a></li>' for a, b in t["nav"]["links"])}</ul>
   <ul><li><a href="{home}support/">{e(o["support"])}</a></li><li><a href="{r}privacy/{"#az" if t["lang"] == "az" else "#en"}">{e(o["privacy"])}</a></li></ul>
   <ul class="langs">{langs}</ul>
   <p>{e(o["legal"])}</p>
