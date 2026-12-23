@@ -3,229 +3,105 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cashelock — Private personal finance for Android</title>
-<meta name="description" content="Track spending, budgets and savings on your Android phone. No account, no ads. Your financial records stay on your device, encrypted.">
-<meta name="theme-color" content="#101d1b">
+<title>Cashelock: your money records, on your own phone</title>
+<meta name="description" content="An income and spending ledger for Android. No account, no ads, and what you write stays encrypted on your phone.">
+<meta name="theme-color" content="#f6f5fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0d0f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="canonical" href="https://lvusall.github.io/cashelock.github.io/en/">
+<link rel="alternate" hreflang="az" href="https://lvusall.github.io/cashelock.github.io/"><link rel="alternate" hreflang="en" href="https://lvusall.github.io/cashelock.github.io/en/"><link rel="alternate" hreflang="ru" href="https://lvusall.github.io/cashelock.github.io/ru/"><link rel="alternate" hreflang="tr" href="https://lvusall.github.io/cashelock.github.io/tr/"><link rel="alternate" hreflang="x-default" href="https://lvusall.github.io/cashelock.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Cashelock">
-<meta property="og:title" content="Cashelock — Private personal finance for Android">
-<meta property="og:description" content="Track spending, budgets and savings on your Android phone. No account, no ads. Your financial records stay on your device, encrypted.">
-<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Cashelock: your money records, on your own phone">
+<meta property="og:description" content="An income and spending ledger for Android. No account, no ads, and what you write stays encrypted on your phone.">
 <meta property="og:url" content="https://lvusall.github.io/cashelock.github.io/en/">
 <meta property="og:image" content="https://lvusall.github.io/cashelock.github.io/assets/og-en.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="../assets/favicon.png">
-<link rel="canonical" href="https://lvusall.github.io/cashelock.github.io/en/">
-<link rel="alternate" hreflang="az" href="https://lvusall.github.io/cashelock.github.io/"><link rel="alternate" hreflang="en" href="https://lvusall.github.io/cashelock.github.io/en/"><link rel="alternate" hreflang="ru" href="https://lvusall.github.io/cashelock.github.io/ru/"><link rel="alternate" hreflang="tr" href="https://lvusall.github.io/cashelock.github.io/tr/"><link rel="alternate" hreflang="x-default" href="https://lvusall.github.io/cashelock.github.io/">
-<link rel="preload" href="../assets/fonts/Geist_600SemiBold.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="preload" href="../assets/shots/en/light-1-dashboard.webp" as="image" media="(prefers-color-scheme: light)">
-<link rel="preload" href="../assets/shots/en/dark-1-dashboard.webp" as="image" media="(prefers-color-scheme: dark)">
-<script>document.documentElement.classList.add("js")</script>
-<link rel="stylesheet" href="../assets/site.css?v=25">
-<script type="module" src="../assets/site.js?v=25"></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Cashelock", "operatingSystem": "Android", "applicationCategory": "FinanceApplication", "description": "Track spending, budgets and savings on your Android phone. No account, no ads. Your financial records stay on your device, encrypted.", "inLanguage": ["az", "en", "ru", "tr"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Cashelock", "operatingSystem": "Android", "applicationCategory": "FinanceApplication", "description": "An income and spending ledger for Android. No account, no ads, and what you write stays encrypted on your phone.", "inLanguage": ["az", "en", "ru", "tr"]}</script>
+<link rel="preload" href="../assets/fonts/RobotoFlex-Tall.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="../assets/site.css?v=33">
+<script>document.documentElement.classList.add("js");try{const t=sessionStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch{}</script>
+<script type="module" src="../assets/site.js?v=33"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-
-<header class="nav">
-  <div class="wrap">
-    <a class="brand" href="./"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Cashelock</a>
-    <nav class="nav-links" aria-label="Main"><a href="#features">Features</a><a href="#privacy">Privacy</a><a href="#how">How it works</a><a href="#faq">FAQ</a></nav>
-    <div class="nav-actions">
-      <details class="lang "><summary aria-label="Language"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><span>EN</span><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ul><li><a href="../" lang="az" hreflang="az">Azərbaycanca</a></li><li><a href="../en/" lang="en" hreflang="en" aria-current="true">English</a></li><li><a href="../ru/" lang="ru" hreflang="ru">Русский</a></li><li><a href="../tr/" lang="tr" hreflang="tr">Türkçe</a></li></ul></details>
-      <a class="btn btn-jade nav-cta" href="#explore">Try Cashelock</a>
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Menu"><span></span></button>
-    </div>
-  </div>
-</header>
-<div class="sheet" id="sheet" hidden>
-  <a href="#features">Features</a><a href="#privacy">Privacy</a><a href="#how">How it works</a><a href="#faq">FAQ</a>
-  <a class="btn btn-jade" href="#explore">Try Cashelock</a>
-  <div class="langs" role="group" aria-label="Language"><a href="../" lang="az" hreflang="az">Azərbaycanca</a><a href="../en/" lang="en" hreflang="en" aria-current="true">English</a><a href="../ru/" lang="ru" hreflang="ru">Русский</a><a href="../tr/" lang="tr" hreflang="tr">Türkçe</a></div>
-</div>
-
+<header class="nav"><div class="wrap">
+  <a class="brand" href="./"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Cashelock</a>
+  <nav aria-label="Main"><ul><li><a href="#month">One month</a></li><li><a href="#device">Privacy</a></li><li><a href="#control">Control</a></li><li><a href="#faq">Questions</a></li></ul></nav>
+  <a class="btn btn-main" href="#tagline" data-live-link>Try the app</a>
+</div></header>
 <main id="main">
-  <section class="hero dark" aria-labelledby="hero-title">
-    <div class="wrap hero-grid">
-      <div>
-        <h1 class="display in" id="hero-title" lang="en"><span>Your Money.</span><span>Your Device.</span><span>Your Control.</span></h1>
-        <p class="lead in d1">A personal finance app that keeps your financial records on your device. Track spending, manage budgets and understand your money without creating an account.</p>
-        <p class="actions in d2"><a class="btn btn-jade" href="#explore">Explore the App<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a><a class="btn btn-line" href="#how">See how it works</a></p>
-        <ul class="facts in d3"><li><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>No account</li><li><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>No ads</li><li><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Works offline</li></ul>
-        <p class="release in d4"><i aria-hidden="true"></i>For Android. Coming soon to Google Play.</p>
-      </div>
-      <div class="boundary">
-        <span class="boundary-label"><i aria-hidden="true"></i>On this device</span>
-        <div class="device follow"><div class="glass"><div class="bar" aria-hidden="true"><span>9:41</span><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="15" width="3.5" height="6" rx="1"/><rect x="7.5" y="11" width="3.5" height="10" rx="1"/><rect x="13" y="7" width="3.5" height="14" rx="1"/><rect x="18.5" y="3" width="3.5" height="18" rx="1"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.5 1.6 8.9a15 15 0 0 1 20.8 0z"/></svg><svg viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1.5" y="6" width="22" height="12" rx="3.5"/><rect x="4" y="8.5" width="15" height="7" rx="1.5" fill="currentColor" stroke="none"/></svg></span></div><span class="cam" aria-hidden="true"></span><div class="screen"><picture><source srcset="../assets/shots/en/dark-1-dashboard.webp" media="(prefers-color-scheme: dark)"><img src="../assets/shots/en/light-1-dashboard.webp" alt="The Cashelock home screen: total balance, wallets and spending by category" width="1100" height="2200" fetchpriority="high"></picture></div></div></div>
-        <span class="boundary-foot">Encrypted</span>
+<section class="hero" aria-labelledby="tagline">
+  <h1 class="sr" id="tagline" lang="en">Your Money. Your Device. Your Control.</h1>
+  <div class="wrap chart">
+    <div class="intro">
+      <p class="lead">An Android™ app for writing down what you earn, spend and plan. There is no account to open, and what you write stays encrypted on your phone.</p>
+      <p class="go"><button class="btn btn-main" type="button" data-live data-on="Run the app here" data-off="Stop the app">Run the app here</button></p>
+      <p class="status">Coming soon on Google Play.</p>
+    </div>
+    <div class="col money">
+      <p class="phrase" lang="en" aria-hidden="true">Your Money.</p>
+      <div class="bar">
+        <span class="ask" id="ask-view">What should the phone show?</span>
+        <div class="views" role="group" aria-labelledby="ask-view"><button type="button" data-view="home" data-alt="Total balance, wallets and this month&#x27;s spending" aria-pressed="true">Balance</button><button type="button" data-view="add" data-alt="The entry form: amount, wallet and category" aria-pressed="false">Adding an expense</button><button type="button" data-view="budgets" data-alt="Four category budgets and what is left in each" aria-pressed="false">Budgets</button><button type="button" data-view="analytics" data-alt="This month&#x27;s spending by category" aria-pressed="false">Analytics</button><button type="button" data-view="calendar" data-alt="December, with the days that had spending shaded" aria-pressed="false">Calendar</button></div>
       </div>
     </div>
-  </section>
-
-  <section class="section" id="privacy" aria-labelledby="privacy-title">
-    <div class="wrap">
-      <div class="head reveal">
-        <h2 class="h2" id="privacy-title">Your financial life is yours alone.</h2>
-        <p class="lead">Everything you record in Cashelock stays on your phone. The only thing the app fetches from the internet is public exchange-rate data. Those requests carry no financial records; like any internet request, they show your IP address to the rate server.</p>
-      </div>
-      <div class="arch reveal" data-path="records">
-        <div class="arch-switch" role="group" aria-label="Choose which data to follow">
-          <button type="button" class="r" aria-pressed="true" data-path="records" data-caption="You enter a transaction. The app encrypts it and writes it to storage on this phone. The app sends your records to no server."><i aria-hidden="true"></i>Follow your records</button>
-          <button type="button" class="x" aria-pressed="false" data-path="rates" data-caption="The app asks the Central Bank of Azerbaijan for its official rates, or a public fallback source on days without a bulletin. Public data comes in; your records stay where they are."><i aria-hidden="true"></i>Follow exchange rates</button>
+    <div class="col device">
+      <p class="phrase" lang="en" aria-hidden="true">Your Device.</p>
+      <div class="device-bar"></div>
+      <div class="stage"><i></i><i></i><i></i><div class="phone" data-src="../assets/screens/en/" data-names="[&quot;Bank card&quot;, &quot;Cash&quot;, &quot;Travel&quot;, &quot;Salary&quot;, &quot;Music&quot;, &quot;Laptop&quot;, &quot;Elvin&quot;, &quot;Book&quot;]"><div class="glass"><div class="top" aria-hidden="true">21:40<span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.5 1.6 8.9a15 15 0 0 1 20.8 0z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 3v18H4z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><rect x="7" y="4" width="10" height="17" rx="2.5"/><rect x="10" y="2" width="4" height="3" rx="1"/></svg></span></div><span class="cam" aria-hidden="true"></span><div class="screen"><picture><source srcset="../assets/screens/en/dark-home.webp" media="(prefers-color-scheme: dark)"><img src="../assets/screens/en/light-home.webp" alt="Total balance, wallets and this month&#x27;s spending" width="880" height="1760" fetchpriority="high"></picture><iframe title="Cashelock running in the browser" data-src="../app/" hidden></iframe></div></div></div><p class="under" role="status" data-shown="The app&#x27;s own screen" data-running="The app is running, tap it" data-locked="Locked, asking for the PIN">The app&#x27;s own screen</p></div>
+    </div>
+    <div class="col control">
+      <p class="phrase" lang="en" aria-hidden="true">Your Control.</p>
+      <div class="bar">
+        <div class="controls">
+          <div><span class="ask" id="ask-theme">Theme</span><div class="pick" role="group" aria-labelledby="ask-theme"><button type="button" data-theme-set="light" aria-pressed="false">Light</button><button type="button" data-theme-set="dark" aria-pressed="false">Dark</button></div></div>
+          <div><span class="ask" id="ask-lang">Language</span><nav class="pick" aria-labelledby="ask-lang"><a href="../" lang="az" hreflang="az" aria-label="AZ, Azərbaycanca">AZ</a><a href="../en/" lang="en" hreflang="en" aria-label="EN, English" aria-current=true>EN</a><a href="../ru/" lang="ru" hreflang="ru" aria-label="RU, Русский">RU</a><a href="../tr/" lang="tr" hreflang="tr" aria-label="TR, Türkçe">TR</a></nav></div>
+          <button class="lock" type="button" data-lock aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="11" width="15" height="9.5" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg><span data-on="Lock the phone" data-off="Unlock it">Lock the phone</span></button>
         </div>
-        <div class="flow">
-          <div class="zone-device">
-            <span class="boundary-label"><i aria-hidden="true"></i>On this device</span>
-            <div class="chain">
-              <div class="node" data-k="you"><span class="ni"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span><b>You</b><small>Enter income, expenses, budgets</small></span></div>
-              <div class="link-v" aria-hidden="true"></div>
-              <div class="node" data-k="app"><span class="ni"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></span><span><b>Cashelock app</b><small>Runs entirely on the phone</small></span></div>
-              <div class="link-v" aria-hidden="true"></div>
-              <div class="node" data-k="store"><span class="ni"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><span><b>Encrypted storage</b><small>Key protected by Android Keystore</small></span></div>
-            </div>
-          </div>
-          <div class="zone-out">
-            <div class="node"><span class="ni"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 18v-7M9.5 18v-7M14.5 18v-7M19 18v-7"/><path d="M12 3 21 8H3z"/></svg></span><span><b>Exchange rates</b><small>Public data, outside the device</small><span class="hosts">cbar.az, open.er-api.com</span></span></div>
-            <div class="link-in"><span class="pipe" aria-hidden="true"></span>Received only. Your records are never sent.</div>
-          </div>
-        </div>
-        <p class="arch-caption" aria-live="polite">You enter a transaction. The app encrypts it and writes it to storage on this phone. The app sends your records to no server.</p>
-        <div class="legend"><span><i aria-hidden="true"></i>Your financial records: stay on the device</span><span><i class="g" aria-hidden="true"></i>Exchange rates: public data, downloaded</span></div>
+        <p class="free">No account.<br>No ads.<br>Works offline.</p>
       </div>
-      <ul class="points"><li><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="m17 8 5 5M22 8l-5 5"/></svg><div><b>No account</b><p>No sign-up, email or phone number. Open the app and start.</p></div></li><li><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.7 5.1A10 10 0 0 1 12 5c5 0 9 4.5 10 7a13 13 0 0 1-2.2 3.3"/><path d="M6.6 6.6C4.4 8 2.8 10.2 2 12c1 2.5 5 7 10 7 1.9 0 3.6-.6 5.1-1.5"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="m2 2 20 20"/></svg><div><b>No ads or trackers</b><p>No ad networks, analytics or crash reporting are built in.</p></div></li><li><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2h13a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-5"/><path d="M10 10H4a2 2 0 0 1-2-2V4a2 2 0 0 1 1.3-1.9"/><path d="M22 17v-1a2 2 0 0 0-2-2h-1"/><path d="M4 14a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h16a2 2 0 0 0 1.3-.5"/><path d="M6 6h.01M6 18h.01"/><path d="m2 2 20 20"/></svg><div><b>No Cashelock server</b><p>Your records are never synced to us. There is nowhere to sync them to.</p></div></li><li><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg><div><b>Encrypted on the device</b><p>Storage is encrypted with a key created on your phone and protected by the Android Keystore.</p></div></li><li><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h.01"/><path d="M8.5 16.4a5 5 0 0 1 7 0"/><path d="M2 8.8a15 15 0 0 1 4.2-2.6"/><path d="M10.7 5A15 15 0 0 1 22 8.8"/><path d="M5 12.9a10 10 0 0 1 5.2-2.7"/><path d="M16.9 13.5A10 10 0 0 1 19 12.9"/><path d="m2 2 20 20"/></svg><div><b>Works offline</b><p>Everything works without a connection. Conversions use the last rates the app downloaded, or the rates built into the app before the first download.</p></div></li><li><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 2 20 20"/><path d="M5.8 5.8A7 7 0 0 0 9 19h8.5a4.5 4.5 0 0 0 1.3-.2"/><path d="M21.5 16.5A4.5 4.5 0 0 0 17.5 10h-1.8A7 7 0 0 0 10 5.1"/></svg><div><b>Kept out of cloud backup</b><p>Android&#x27;s automatic cloud backup is switched off for the app&#x27;s data.</p></div></li></ul>
-    </div>
-  </section>
-
-  <section class="section" id="features" aria-labelledby="features-title">
-    <div class="wrap">
-      <div class="head reveal">
-        <h2 class="h2" id="features-title">Everything your money needs, nothing it doesn&#x27;t.</h2>
-        <p class="lead">Wallets, budgets, goals, debts and analytics in one calm app, built around the way you actually spend.</p>
-      </div>
-
-      <article class="story">
-        <div class="copy reveal"><p class="tag">Wallets and currencies</p><h3 class="h3">Every wallet. Every currency.</h3><p class="body">Cash, cards, savings and credit cards sit side by side, each in its own currency. Your total balance and this month&#x27;s income and spending are the first thing you see.</p><ul class="ticks"><li><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Multiple wallets<small>Cash, bank cards, savings and credit cards</small></span></li><li><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>A currency per wallet<small>Manat, dollar, euro, pound, lira or ruble</small></span></li><li><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>This month at a glance<small>Income and spending, right under your balance</small></span></li></ul></div>
-        <div class="figure reveal"><span class="boundary-label light"><i aria-hidden="true"></i>On this device</span><div class="device follow"><div class="glass"><div class="bar" aria-hidden="true"><span>9:41</span><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="15" width="3.5" height="6" rx="1"/><rect x="7.5" y="11" width="3.5" height="10" rx="1"/><rect x="13" y="7" width="3.5" height="14" rx="1"/><rect x="18.5" y="3" width="3.5" height="18" rx="1"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.5 1.6 8.9a15 15 0 0 1 20.8 0z"/></svg><svg viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1.5" y="6" width="22" height="12" rx="3.5"/><rect x="4" y="8.5" width="15" height="7" rx="1.5" fill="currentColor" stroke="none"/></svg></span></div><span class="cam" aria-hidden="true"></span><div class="screen"><picture><source srcset="../assets/shots/en/dark-1-dashboard.webp" media="(prefers-color-scheme: dark)"><img src="../assets/shots/en/light-1-dashboard.webp" alt="Home screen with total balance, two wallets and the spending breakdown" width="1100" height="2200" loading="lazy" decoding="async"></picture></div></div></div></div>
-      </article>
-
-      <article class="story flip capture dark">
-        <div class="copy reveal"><p class="tag">Income and expenses</p><h3 class="h3">Record it in seconds.</h3><p class="body">Amount, wallet, category, done. Or point the camera at a receipt: the amount, merchant and date are read on the phone itself, and the photo is never uploaded.</p><ul class="ticks"><li><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Expenses, income and transfers<small>Ten expense and five income categories</small></span></li><li><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Receipt scanning<small>Text recognition runs on the device</small></span></li><li><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Amounts with a comma<small>Type 7,25 the way your keyboard does</small></span></li></ul></div>
-        <div class="figure reveal"><div class="device follow"><div class="glass"><div class="bar" aria-hidden="true"><span>9:41</span><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="15" width="3.5" height="6" rx="1"/><rect x="7.5" y="11" width="3.5" height="10" rx="1"/><rect x="13" y="7" width="3.5" height="14" rx="1"/><rect x="18.5" y="3" width="3.5" height="18" rx="1"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.5 1.6 8.9a15 15 0 0 1 20.8 0z"/></svg><svg viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1.5" y="6" width="22" height="12" rx="3.5"/><rect x="4" y="8.5" width="15" height="7" rx="1.5" fill="currentColor" stroke="none"/></svg></span></div><span class="cam" aria-hidden="true"></span><div class="screen"><picture><source srcset="../assets/shots/en/dark-5-add-expense.webp" media="(prefers-color-scheme: dark)"><img src="../assets/shots/en/light-5-add-expense.webp" alt="The add-transaction screen with amount, wallet and category" width="1100" height="2200" loading="lazy" decoding="async"></picture></div></div></div><div class="callout callout-scan"><b>On-device scanning</b><small>The receipt photo stays on your phone.</small></div></div>
-      </article>
-
-      <article class="story">
-        <div class="copy reveal"><p class="tag">Planning</p><h3 class="h3">Plan before you spend.</h3><p class="body">Set limits, put money aside and keep track of what you owe, all from one place.</p><ul class="plan-list"><li><b>Budgets</b><p>Weekly, monthly or yearly, with an alert as you near the limit.</p></li><li><b>Savings goals</b><p>Set a target and watch the progress add up.</p></li><li><b>Debts</b><p>What you owe and what you&#x27;re owed, and how much is left.</p></li><li><b>Subscriptions</b><p>Recurring payments are recorded the next time you open the app after they fall due.</p></li></ul></div>
-        <div class="figure reveal"><div class="device follow"><div class="glass"><div class="bar" aria-hidden="true"><span>9:41</span><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="15" width="3.5" height="6" rx="1"/><rect x="7.5" y="11" width="3.5" height="10" rx="1"/><rect x="13" y="7" width="3.5" height="14" rx="1"/><rect x="18.5" y="3" width="3.5" height="18" rx="1"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.5 1.6 8.9a15 15 0 0 1 20.8 0z"/></svg><svg viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1.5" y="6" width="22" height="12" rx="3.5"/><rect x="4" y="8.5" width="15" height="7" rx="1.5" fill="currentColor" stroke="none"/></svg></span></div><span class="cam" aria-hidden="true"></span><div class="screen"><picture><source srcset="../assets/shots/en/dark-2-budgets.webp" media="(prefers-color-scheme: dark)"><img src="../assets/shots/en/light-2-budgets.webp" alt="Budgets screen with three category budgets and the amount left in each" width="1100" height="2200" loading="lazy" decoding="async"></picture></div></div></div></div>
-      </article>
-
-      <div class="pair">
-        <div class="intro reveal"><p class="tag">Analytics and calendar</p><h3 class="h3">See where it goes.</h3></div>
-        <figure class="reveal"><div class="device follow"><div class="glass"><div class="bar" aria-hidden="true"><span>9:41</span><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="15" width="3.5" height="6" rx="1"/><rect x="7.5" y="11" width="3.5" height="10" rx="1"/><rect x="13" y="7" width="3.5" height="14" rx="1"/><rect x="18.5" y="3" width="3.5" height="18" rx="1"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.5 1.6 8.9a15 15 0 0 1 20.8 0z"/></svg><svg viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1.5" y="6" width="22" height="12" rx="3.5"/><rect x="4" y="8.5" width="15" height="7" rx="1.5" fill="currentColor" stroke="none"/></svg></span></div><span class="cam" aria-hidden="true"></span><div class="screen"><picture><source srcset="../assets/shots/en/dark-4-analytics.webp" media="(prefers-color-scheme: dark)"><img src="../assets/shots/en/light-4-analytics.webp" alt="Analytics" width="1100" height="2200" loading="lazy" decoding="async"></picture></div></div></div><figcaption><b>Analytics</b><span>Category breakdown and spending trend by week, month, quarter or year.</span></figcaption></figure>
-        <figure class="reveal"><div class="device follow"><div class="glass"><div class="bar" aria-hidden="true"><span>9:41</span><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="15" width="3.5" height="6" rx="1"/><rect x="7.5" y="11" width="3.5" height="10" rx="1"/><rect x="13" y="7" width="3.5" height="14" rx="1"/><rect x="18.5" y="3" width="3.5" height="18" rx="1"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.5 1.6 8.9a15 15 0 0 1 20.8 0z"/></svg><svg viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1.5" y="6" width="22" height="12" rx="3.5"/><rect x="4" y="8.5" width="15" height="7" rx="1.5" fill="currentColor" stroke="none"/></svg></span></div><span class="cam" aria-hidden="true"></span><div class="screen"><picture><source srcset="../assets/shots/en/dark-3-calendar.webp" media="(prefers-color-scheme: dark)"><img src="../assets/shots/en/light-3-calendar.webp" alt="Calendar" width="1100" height="2200" loading="lazy" decoding="async"></picture></div></div></div><figcaption><b>Calendar</b><span>Every day&#x27;s spending on a calendar, with the full history a tap away.</span></figcaption></figure>
-      </div>
-
-      <article class="story flip">
-        <div class="copy reveal"><p class="tag">Protection and comfort</p><h3 class="h3">Locked, and easy on the eyes.</h3><p class="body">Lock the app with a 6-digit PIN, and open it with your fingerprint or face if you like. Choose light or dark, or let it follow your phone.</p><ul class="ticks"><li><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>PIN and biometric lock<small>Asked for when the app opens</small></span></li><li><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Light and dark themes<small>Follows the system, or your choice</small></span></li></ul></div>
-        <div class="figure compare reveal">
-          <div class="device"><div class="glass"><div class="bar" aria-hidden="true"><span>9:41</span><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="15" width="3.5" height="6" rx="1"/><rect x="7.5" y="11" width="3.5" height="10" rx="1"/><rect x="13" y="7" width="3.5" height="14" rx="1"/><rect x="18.5" y="3" width="3.5" height="18" rx="1"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.5 1.6 8.9a15 15 0 0 1 20.8 0z"/></svg><svg viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1.5" y="6" width="22" height="12" rx="3.5"/><rect x="4" y="8.5" width="15" height="7" rx="1.5" fill="currentColor" stroke="none"/></svg></span></div><span class="cam" aria-hidden="true"></span><div class="screen"><img src="../assets/shots/en/light-1-dashboard.webp" alt="Home screen in the light theme" width="1100" height="2200" loading="lazy" decoding="async"><img class="night" src="../assets/shots/en/dark-1-dashboard.webp" alt="Home screen in the dark theme" width="1100" height="2200" loading="lazy" decoding="async"><span class="split" aria-hidden="true"></span><input type="range" min="0" max="100" value="50" aria-label="Compare the light and dark themes"></div></div></div>
-          <p class="compare-hint">Drag the divider to compare light and dark.</p>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <section class="section dark showcase" id="explore" aria-labelledby="explore-title">
-    <div class="wrap showcase-grid">
-      <div class="col reveal">
-        <h2 class="h2" id="explore-title">Explore the app.</h2>
-        <p class="lead">Browse the main screens, or run the real Cashelock right here in your browser.</p>
-        <div class="screens" role="tablist" aria-label="App screens"><button type="button" role="tab" id="tab-0" aria-controls="stage" aria-selected="true" tabindex="0" data-src="../assets/shots/en/light-1-dashboard.webp" data-alt="Home" data-note="Your total balance, wallets and this month&#x27;s spending.">Home<small>Your total balance, wallets and this month&#x27;s spending.</small></button><button type="button" role="tab" id="tab-1" aria-controls="stage" aria-selected="false" tabindex="-1" data-src="../assets/shots/en/light-2-budgets.webp" data-alt="Budgets" data-note="Budgets, savings goals, debts and subscriptions under one tab.">Budgets<small>Budgets, savings goals, debts and subscriptions under one tab.</small></button><button type="button" role="tab" id="tab-2" aria-controls="stage" aria-selected="false" tabindex="-1" data-src="../assets/shots/en/light-3-calendar.webp" data-alt="Calendar" data-note="Spending day by day, with every transaction listed.">Calendar<small>Spending day by day, with every transaction listed.</small></button><button type="button" role="tab" id="tab-3" aria-controls="stage" aria-selected="false" tabindex="-1" data-src="../assets/shots/en/light-4-analytics.webp" data-alt="Analytics" data-note="Where your money went, by category and over time.">Analytics<small>Where your money went, by category and over time.</small></button><button type="button" role="tab" id="tab-4" aria-controls="stage" aria-selected="false" tabindex="-1" data-src="../assets/shots/en/light-5-add-expense.webp" data-alt="Add a transaction" data-note="Amount, wallet and category, or scan a receipt.">Add a transaction<small>Amount, wallet and category, or scan a receipt.</small></button><button type="button" role="tab" id="tab-5" aria-controls="stage" aria-selected="false" tabindex="-1" data-src="../assets/shots/en/light-6-settings.webp" data-alt="Settings" data-note="Language, currency, theme, lock, backup and restore.">Settings<small>Language, currency, theme, lock, backup and restore.</small></button></div>
-        <p class="screen-note" aria-live="polite">Your total balance, wallets and this month&#x27;s spending.</p>
-        <div class="live">
-          <button class="btn btn-jade" type="button" data-run>Run the live app</button>
-          <button class="btn btn-line" type="button" data-back hidden>Back to screenshots</button>
-          <a class="btn btn-line" href="../app/">Open full screen</a>
-        </div>
-        <p class="live-note">The browser version is a demo: its records stay in this browser only and are not encrypted, and it downloads about 2.2 MB. Encryption, the biometric lock and receipt scanning work in the Android app.</p>
-      </div>
-      <div class="stage reveal" id="stage" role="tabpanel" aria-labelledby="tab-0">
-        <div class="device"><div class="glass"><div class="bar" aria-hidden="true"><span>9:41</span><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="15" width="3.5" height="6" rx="1"/><rect x="7.5" y="11" width="3.5" height="10" rx="1"/><rect x="13" y="7" width="3.5" height="14" rx="1"/><rect x="18.5" y="3" width="3.5" height="18" rx="1"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.5 1.6 8.9a15 15 0 0 1 20.8 0z"/></svg><svg viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1.5" y="6" width="22" height="12" rx="3.5"/><rect x="4" y="8.5" width="15" height="7" rx="1.5" fill="currentColor" stroke="none"/></svg></span></div><span class="cam" aria-hidden="true"></span><div class="screen"><img src="../assets/shots/en/light-1-dashboard.webp" alt="Home" width="1100" height="2200" loading="lazy" decoding="async"><iframe title="Cashelock running in the browser" data-src="../app/" hidden></iframe></div></div></div>
-        <p class="stage-status"><i aria-hidden="true"></i><span data-shots="Screenshots from the Android app" data-live="Live app, running in your browser">Screenshots from the Android app</span></p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="how" aria-labelledby="how-title">
-    <div class="wrap">
-      <div class="head reveal"><h2 class="h2" id="how-title">Three steps to a clear picture.</h2><p class="lead">No bank connection and no account. Just you and your numbers.</p></div>
-      <ol class="steps"><li class="step reveal"><span class="no" aria-hidden="true">1</span><div><h3>Create your wallets</h3><p>Add cash, cards and savings, each with its own currency and opening balance.</p><div class="mini" aria-hidden="true"><div class="mini-row"><span><i style="background:#2563eb"></i>Bank card</span><span class="money">₼3,331.90</span></div><div class="mini-row"><span><i style="background:#7c3aed"></i>Cash</span><span class="money">₼152.70</span></div></div></div></li><li class="step reveal"><span class="no" aria-hidden="true">2</span><div><h3>Record income and expenses</h3><p>Log each transaction in a few taps, or scan the receipt.</p><div class="mini" aria-hidden="true"><div class="mini-row"><span><i style="background:#16a06a"></i>Salary</span><span class="money pos">+₼1,850.00</span></div><div class="mini-row"><span><i style="background:#f97316"></i>Groceries</span><span class="money neg">−₼24.60</span></div></div></div></li><li class="step reveal"><span class="no" aria-hidden="true">3</span><div><h3>Understand and control your money</h3><p>Budgets, analytics and the calendar show where it goes, so you can decide where it should.</p><div class="mini" aria-hidden="true"><div class="mini-row"><span><i style="background:#f97316"></i>Food budget</span><span class="money">₼182.10 / ₼400.00</span></div><div class="mini-bar"><i style="width:45.5%"></i></div><small><span>Left this month</span><span class="money">₼217.90</span></small></div></div></li></ol>
-    </div>
-  </section>
-
-  <section class="section dark" id="currencies" aria-labelledby="cur-title">
-    <div class="wrap cur-grid">
-      <div class="reveal">
-        <h2 class="h2" id="cur-title">Many currencies. No rounding drift.</h2>
-        <p class="lead" style="margin-top:var(--s-5)">Keep each wallet in the currency it really holds.</p>
-        <p class="body" style="margin-top:var(--s-4)">When you record a purchase in another currency, Cashelock converts it once, at entry, using the official Central Bank of Azerbaijan rate, or the fallback source on days without a bulletin. Amounts are stored in whole minor units, so rounding errors never pile up, and a later rate change never rewrites a past balance.</p>
-        <div class="rate-src"><span><i aria-hidden="true"></i>Official rate: Central Bank of Azerbaijan</span><span><i aria-hidden="true"></i>Fallback: open.er-api.com</span></div>
-      </div>
-      <div class="reveal">
-        <ul class="wallets" aria-label="Example wallets in three currencies"><li class="wallet"><span class="code">AZN</span><span><b>Bank card</b><small>Bank card, manat</small></span><span class="money">₼3,331.90</span></li><li class="wallet"><span class="code">USD</span><span><b>Savings</b><small>US dollar</small></span><span class="money">$420.00</span></li><li class="wallet"><span class="code">EUR</span><span><b>Cash</b><small>Euro</small></span><span class="money">€150.00</span></li></ul>
-        <div class="transfer">
-          <div class="legs">
-            <div class="leg"><small>From</small><b>Savings</b><span class="money">$100.00</span></div>
-            <svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-            <div class="leg"><small>To</small><b>Bank card</b><span>converted at the day&#x27;s rate</span></div>
-          </div>
-          <p>A transfer between currencies records both sides: what left one wallet and what arrived in the other.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="security" aria-labelledby="sec-title">
-    <div class="wrap">
-      <div class="head reveal"><h2 class="h2" id="sec-title">How your data is protected.</h2><p class="lead">Plain answers about what the app stores, where, and what it ever sends.</p></div>
-      <dl class="spec reveal"><div><dt>Where records live</dt><dd>In the app's private storage on your phone, encrypted.</dd></div><div><dt>The encryption key</dt><dd>A random key is created on first launch and held by the Android Keystore, bound to this device.</dd></div><div><dt>Backup and restore</dt><dd>Export a backup file sealed with a passphrase you choose (<code>AES-256-GCM</code>, key derived with <code>PBKDF2-SHA256</code>). Restore it on any phone with the same passphrase.</dd></div><div><dt>Network access</dt><dd><span class="g">In this version, exchange rates only</span>: cbar.az, with open.er-api.com as a fallback. The requests contain no financial records.</dd></div><div><dt>Cloud backup</dt><dd>Switched off for the app's data, so your records are not copied to Google's servers.</dd></div><div><dt>App lock</dt><dd>A 6-digit PIN when the app opens, with fingerprint or face unlock as an option.</dd></div></dl>
-    </div>
-  </section>
-
-  <section class="section" id="faq" aria-labelledby="faq-title">
-    <div class="wrap faq-grid">
-      <div class="head"><h2 class="h2" id="faq-title">Questions, answered.</h2><p class="lead">Short, honest answers about how Cashelock works.</p></div>
-      <div class="faq"><details><summary>Is registration required?<span class="pm" aria-hidden="true"></span></summary><p>No. There is no account, and the app never asks for an email or phone number.</p></details><details><summary>Where is my financial data stored?<span class="pm" aria-hidden="true"></span></summary><p>Only on your phone, in encrypted storage. The key is protected by the Android Keystore. The app sends your records to no server.</p></details><details><summary>Does the app work offline?<span class="pm" aria-hidden="true"></span></summary><p>Yes. Everything works without a connection. The app goes online only to refresh exchange rates. Without a connection it uses the last rates it downloaded, or built-in rates before the first download, which may be out of date.</p></details><details><summary>Does it connect to my bank accounts?<span class="pm" aria-hidden="true"></span></summary><p>No. You record transactions yourself or scan a receipt. Cashelock never asks for bank logins.</p></details><details><summary>How do backup and restore work?<span class="pm" aria-hidden="true"></span></summary><p>In Settings, export a backup file protected by a passphrase you choose. Keep it wherever you like, then restore it on the same or a new phone with that passphrase. Without the passphrase the file can&#x27;t be opened.</p></details><details><summary>Is my data encrypted?<span class="pm" aria-hidden="true"></span></summary><p>Yes. Storage on the phone is encrypted with a key held by the Android Keystore, and backup files are encrypted with your passphrase.</p></details><details><summary>Does it support multiple currencies?<span class="pm" aria-hidden="true"></span></summary><p>Yes: manat, US dollar, euro, pound sterling, Turkish lira and Russian ruble. Each wallet keeps its own currency, conversions use the Central Bank of Azerbaijan rate or the fallback source on days without a bulletin, and transfers between currencies record both amounts.</p></details><details><summary>Is there an iOS version?<span class="pm" aria-hidden="true"></span></summary><p>Not yet. The first release is for Android.</p></details><details><summary>When will it be on Google Play?<span class="pm" aria-hidden="true"></span></summary><p>Soon. There is no release date yet. This page will link to the store listing once it&#x27;s live; until then you can try the app in your browser.</p></details></div>
-    </div>
-  </section>
-
-  <section class="final dark" aria-labelledby="final-title">
-    <span class="ring" aria-hidden="true"></span>
-    <div class="wrap">
-      <h2 class="h2" id="final-title">Take control of your money.</h2>
-      <p class="lead">Private by design, simple to use, and entirely yours. Try the full app in your browser while the Android release is on its way.</p>
-      <p class="actions"><a class="btn btn-jade" href="#explore">Try it in your browser<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a><span class="release" style="margin:0"><i aria-hidden="true"></i>Google Play: coming soon</span></p>
-    </div>
-  </section>
-</main>
-
-<footer class="footer dark">
-  <div class="wrap">
-    <div class="footer-grid">
-      <div>
-        <a class="brand" href="./"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Cashelock</a>
-        <p class="tagline" lang="en">Your Money. Your Device. Your Control.</p>
-      </div>
-      <nav aria-label="Product"><h2>Product</h2><ul><li><a href="#features">Features</a></li><li><a href="#privacy">Privacy</a></li><li><a href="#how">How it works</a></li><li><a href="#explore">Try Cashelock</a></li></ul></nav>
-      <nav aria-label="Trust"><h2>Trust</h2><ul><li><a href="../privacy/#en">Privacy policy</a></li><li><a href="#security">Security</a></li><li><a href="#faq">FAQ</a></li></ul></nav>
-    </div>
-    <div class="base">
-      <span>© 2026 Cashelock</span>
-      <details class="lang up"><summary aria-label="Language"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><span>EN</span><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ul><li><a href="../" lang="az" hreflang="az">Azərbaycanca</a></li><li><a href="../en/" lang="en" hreflang="en" aria-current="true">English</a></li><li><a href="../ru/" lang="ru" hreflang="ru">Русский</a></li><li><a href="../tr/" lang="tr" hreflang="tr">Türkçe</a></li></ul></details>
     </div>
   </div>
-</footer>
+</section>
+<section class="month" id="month" aria-labelledby="month-title">
+  <div class="wrap">
+    <h2 id="month-title">One month with Cashelock.</h2>
+    <p class="lead soft">Go through December day by day. The balance moves with every entry, and it is the same figure the phone shows.</p>
+    <div class="run">
+      <div class="now" aria-hidden="true"><p class="when">December 23</p><p class="sum" data-lang="en">₼2,947.10</p><p class="soft total">Total balance</p><div class="cal"><i></i><i></i><span data-d="1">1</span><span data-d="2">2</span><span data-d="3" data-heat=3>3</span><span data-d="4">4</span><span data-d="5" data-heat=2>5</span><span data-d="6">6</span><span data-d="7">7</span><span data-d="8" data-heat=1>8</span><span data-d="9">9</span><span data-d="10">10</span><span data-d="11" data-heat=2>11</span><span data-d="12">12</span><span data-d="13">13</span><span data-d="14" data-heat=1>14</span><span data-d="15">15</span><span data-d="16">16</span><span data-d="17">17</span><span data-d="18" data-heat=3>18</span><span data-d="19">19</span><span data-d="20">20</span><span data-d="21">21</span><span data-d="22" data-heat=3>22</span><span data-d="23">23</span><span data-d="24">24</span><span data-d="25">25</span><span data-d="26">26</span><span data-d="27">27</span><span data-d="28">28</span><span data-d="29">29</span><span data-d="30">30</span><span data-d="31">31</span></div></div>
+      <ol class="days"><li data-day="1" data-label="December 1" data-sum="326000"><p class="date" aria-hidden="true">1</p><div><h3><span class="sr">December 1. </span>Payday</h3><p class="soft">Pick a wallet, type the amount. Cash, cards and savings are separate wallets, each in its own currency.</p><div class="frag" role="img" aria-label="Three wallets: Bank card 2,490 manat, Cash 120 manat, Travel 0 dollars"><div aria-hidden="true"><div class="wallets"><div><small>Bank</small>Bank card<b>₼2,490.00</b></div><div><small>Cash</small>Cash<b>₼120.00</b></div><div><small>Savings</small>Travel<b>$0.00</b></div></div></div></div></div></li><li data-day="5" data-label="December 5" data-sum="314970"><p class="date" aria-hidden="true">5</p><div><h3><span class="sr">December 5. </span>You photograph a receipt on the way out</h3><p class="soft">The phone reads the amount, the shop and the date by itself. You check and confirm. The photo is not kept and goes nowhere.</p><div class="frag" role="img" aria-label="Fields read from a receipt: 48.30 manat, Market, 5 December"><div aria-hidden="true"><dl class="form"><div><dt>Amount</dt><dd><b>₼48.30</b></dd></div><div><dt>Shop</dt><dd>Market</dd></div><div><dt>Date</dt><dd>5 December 2026</dd></div></dl></div></div></div></li><li data-day="9" data-label="December 9" data-sum="312370"><p class="date" aria-hidden="true">9</p><div><h3><span class="sr">December 9. </span>Dollars for a trip</h3><p class="soft">A transfer writes both amounts: what left and what arrived. If the rate moves tomorrow, old entries stay as they are.</p><div class="frag" role="img" aria-label="170.11 manat left the bank card, 100 dollars reached the Travel wallet"><div aria-hidden="true"><div class="legs"><div><small>Bank card</small><b class="minus">−₼170.11</b></div><div><small>Travel</small><b class="plus">+$100.00</b></div></div></div></div></div></li><li data-day="14" data-label="December 14" data-sum="307420"><p class="date" aria-hidden="true">14</p><div><h3><span class="sr">December 14. </span>A subscription writes itself</h3><p class="soft">You set the payment day once. The next time you open the app after that day, the expense is in the ledger.</p><div class="frag" role="img" aria-label="Music subscription, 9.90 manat expense"><div aria-hidden="true"><div class="row"><i style="background:#a78bfa"></i><span>Music<small>Every month on the 14th</small></span><b class="minus">−₼9.90</b></div></div></div></div></li><li data-day="17" data-label="December 17" data-sum="307420"><p class="date" aria-hidden="true">17</p><div><h3><span class="sr">December 17. </span>You lend Elvin money for a book</h3><p class="soft">Who owes you, whom you owe, how much is left and by when, in one list.</p><div class="frag" role="img" aria-label="Elvin owes you 50 manat"><div aria-hidden="true"><div class="row"><i style="background:#60a5fa"></i><span>Elvin<small>Owes you, due 15 January</small></span><b class="plus">₼50.00</b></div></div></div></div></li><li data-day="20" data-label="December 20" data-sum="301000"><p class="date" aria-hidden="true">20</p><div><h3><span class="sr">December 20. </span>Saving for a laptop</h3><p class="soft">Give a goal an amount and a date. Money you set aside is shown separately within the total.</p><div class="frag" role="img" aria-label="Laptop goal: 650 of 1,800 manat saved"><div aria-hidden="true"><div class="plan"><p>Laptop<small>36%</small></p><div class="track"><i style="width:36.1%;background:#a78bfa"></i></div><p><b>₼650.00</b><small>₼1,800.00</small></p></div></div></div></div></li><li data-day="22" data-label="December 22" data-sum="294710"><p class="date" aria-hidden="true">22</p><div><h3><span class="sr">December 22. </span>The food budget is nearly gone</h3><p class="soft">The phone tells you when a budget reaches 85 percent. Limits can be weekly, monthly or yearly.</p><div class="frag" role="img" aria-label="Food budget: 215 of 250 manat spent, 35 left"><div aria-hidden="true"><div class="plan"><p>Food &amp; Dining<small>Left ₼35.00</small></p><div class="track"><i style="width:86%;background:#fb923c"></i></div><p><b>₼215.00</b><small>₼250.00</small></p></div></div></div></div></li><li data-day="23" data-label="December 23" data-sum="294710"><p class="date" aria-hidden="true">23</p><div><h3><span class="sr">December 23. </span>Where the money went</h3><p class="soft">Categories add up by week, month, quarter and year. In the calendar, the days you spent more are darker.</p><div class="frag" role="img" aria-label="December spending: Food 215, Utilities 62, Transport 26, Entertainment 9.90 manat"><div aria-hidden="true"><div class="plan cats"><p>Food &amp; Dining<b>₼215.00</b></p><div class="track"><i style="width:100.0%;background:#fb923c"></i></div><p>Utilities<b>₼62.00</b></p><div class="track"><i style="width:28.8%;background:#fbbf24"></i></div><p>Transport<b>₼26.00</b></p><div class="track"><i style="width:12.1%;background:#60a5fa"></i></div><p>Entertainment<b>₼9.90</b></p><div class="track"><i style="width:4.6%;background:#a78bfa"></i></div></div></div></div></div></li></ol>
+    </div>
+  </div>
+</section>
+<section class="only" id="device" aria-labelledby="only-title">
+  <div class="wrap">
+    <h2 id="only-title">The app asks the internet for one thing: the rate.</h2>
+    <p class="lead">What you write stays on the phone. If you export or back up a file, you choose where to send it.</p>
+    <div class="split">
+      <div class="inside"><p>On the phone, encrypted</p><p class="words">Amounts. Wallets. Categories. Budgets. Goals. Debts. Subscriptions. Notes.</p></div>
+      <div class="outside"><h3>The request, as it is sent</h3><code>GET https://www.cbar.az/<wbr>currencies/<wbr>23.12.2026.xml</code><p>The Central Bank of Azerbaijan&#x27;s rate table. The only detail in it is today&#x27;s date. After a successful download the app does not ask again for 24 hours.</p><p>Like any site you open, the bank sees your IP address. On days with no bulletin the table comes from <span class="host">open.er-api.com</span>.</p></div>
+    </div>
+    <div class="facts"><div><h3>The key stays on the phone</h3><p>The phone creates the encryption key itself and protects it with the Android Keystore.</p></div><div><h3>Google backup is off</h3><p>Android does not copy this app&#x27;s data to the cloud.</p></div><div><h3>We run no server</h3><p>We cannot see your records, because they never reach us.</p></div></div>
+  </div>
+</section>
+<section class="control-section" id="control" aria-labelledby="control-title">
+  <div class="wrap"><h2 id="control-title">Lock it, copy it, delete it. Your call.</h2><dl class="terms"><div><dt>Lock</dt><dd>A six-digit PIN, and your fingerprint if you like. After five wrong PINs the app makes you wait.</dd></div><div><dt>Backup</dt><dd>The whole ledger in one file, encrypted with a passphrase you choose. The same passphrase opens it on a new phone. If you lose it, we cannot open the file either.</dd></div><div><dt>Export</dt><dd>Transactions come out as a CSV table. That file is not encrypted, and you choose where it goes.</dd></div><div><dt>Look</dt><dd>Light, dark, or whatever the phone uses. The app speaks four languages.</dd></div><div><dt>Delete</dt><dd>Undo brings back an entry you deleted by mistake. To delete everything, uninstall the app. We hold no copy.</dd></div></dl></div>
+</section>
+<section class="faq" id="faq" aria-labelledby="faq-title">
+  <div class="wrap"><h2 id="faq-title">Questions</h2><div class="qs"><details><summary>Do I need to register?</summary><p>No. There is no account, and the app never asks for an email or a phone number.</p></details><details><summary>Does it connect to my bank?</summary><p>No. You write expenses yourself or photograph the receipt. The app never asks for your bank login.</p></details><details><summary>Does it work offline?</summary><p>Yes. The internet is only used to refresh currency rates. Without a connection the app uses the last rates it fetched.</p></details><details><summary>Which currencies are there?</summary><p>Manat, US dollar, euro, pound sterling, Turkish lira and Russian rouble. Each wallet has one currency.</p></details><details><summary>What if I change phones?</summary><p>Make a backup file in Settings and open it on the new phone with the same passphrase. There is no automatic cloud copy, so keep the file yourself.</p></details><details><summary>Does it cost anything?</summary><p>Version 1.0 sells nothing: no subscription and no in-app purchases.</p></details><details><summary>Is there an iPhone version?</summary><p>Not yet. The first release is for Android only.</p></details><details><summary>Is the app on this page real?</summary><p>Yes, it is the same code. What you write stays in this browser only, but it is not encrypted here. Fingerprint unlock and the receipt scanner work on Android only.</p></details></div></div>
+</section>
+<section class="end" aria-labelledby="end-title">
+  <div class="wrap"><h2 id="end-title">Coming soon on Google Play.</h2><p class="lead">There is no date yet. When the app is in the store, the link will be here. Until then, use it on this page.</p><p class="go"><a class="btn" href="#tagline" data-live-link>Run the app here</a></p></div>
+</section>
+</main>
+<footer class="foot"><div class="wrap">
+  <a class="brand" href="./"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Cashelock</a>
+  <ul><li><a href="support/">Support</a></li><li><a href="../privacy/#en">Privacy policy</a></li></ul>
+  <ul class="langs"><li><a href="../" lang="az" hreflang="az">Azərbaycanca</a></li><li><a href="../en/" lang="en" hreflang="en" aria-current=true>English</a></li><li><a href="../ru/" lang="ru" hreflang="ru">Русский</a></li><li><a href="../tr/" lang="tr" hreflang="tr">Türkçe</a></li></ul>
+  <p>Google Play and Android are trademarks of Google LLC. © 2026 Cashelock</p>
+</div></footer>
 </body>
 </html>

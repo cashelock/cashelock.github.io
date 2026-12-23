@@ -3,229 +3,105 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cashelock — личные финансы без лишних глаз, для Android</title>
-<meta name="description" content="Учитывайте расходы, бюджеты и накопления на своём Android-телефоне. Без аккаунта и рекламы. Финансовые записи хранятся на устройстве в зашифрованном виде.">
-<meta name="theme-color" content="#101d1b">
+<title>Cashelock: учёт денег на вашем телефоне</title>
+<meta name="description" content="Дневник доходов и расходов для Android. Без аккаунта и рекламы, а записи остаются на телефоне в зашифрованном виде.">
+<meta name="theme-color" content="#f6f5fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0d0f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="canonical" href="https://lvusall.github.io/cashelock.github.io/ru/">
+<link rel="alternate" hreflang="az" href="https://lvusall.github.io/cashelock.github.io/"><link rel="alternate" hreflang="en" href="https://lvusall.github.io/cashelock.github.io/en/"><link rel="alternate" hreflang="ru" href="https://lvusall.github.io/cashelock.github.io/ru/"><link rel="alternate" hreflang="tr" href="https://lvusall.github.io/cashelock.github.io/tr/"><link rel="alternate" hreflang="x-default" href="https://lvusall.github.io/cashelock.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Cashelock">
-<meta property="og:title" content="Cashelock — личные финансы без лишних глаз, для Android">
-<meta property="og:description" content="Учитывайте расходы, бюджеты и накопления на своём Android-телефоне. Без аккаунта и рекламы. Финансовые записи хранятся на устройстве в зашифрованном виде.">
-<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Cashelock: учёт денег на вашем телефоне">
+<meta property="og:description" content="Дневник доходов и расходов для Android. Без аккаунта и рекламы, а записи остаются на телефоне в зашифрованном виде.">
 <meta property="og:url" content="https://lvusall.github.io/cashelock.github.io/ru/">
 <meta property="og:image" content="https://lvusall.github.io/cashelock.github.io/assets/og-ru.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="../assets/favicon.png">
-<link rel="canonical" href="https://lvusall.github.io/cashelock.github.io/ru/">
-<link rel="alternate" hreflang="az" href="https://lvusall.github.io/cashelock.github.io/"><link rel="alternate" hreflang="en" href="https://lvusall.github.io/cashelock.github.io/en/"><link rel="alternate" hreflang="ru" href="https://lvusall.github.io/cashelock.github.io/ru/"><link rel="alternate" hreflang="tr" href="https://lvusall.github.io/cashelock.github.io/tr/"><link rel="alternate" hreflang="x-default" href="https://lvusall.github.io/cashelock.github.io/">
-<link rel="preload" href="../assets/fonts/Geist_600SemiBold.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="preload" href="../assets/shots/ru/light-1-dashboard.webp" as="image" media="(prefers-color-scheme: light)">
-<link rel="preload" href="../assets/shots/ru/dark-1-dashboard.webp" as="image" media="(prefers-color-scheme: dark)">
-<script>document.documentElement.classList.add("js")</script>
-<link rel="stylesheet" href="../assets/site.css?v=25">
-<script type="module" src="../assets/site.js?v=25"></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Cashelock", "operatingSystem": "Android", "applicationCategory": "FinanceApplication", "description": "Учитывайте расходы, бюджеты и накопления на своём Android-телефоне. Без аккаунта и рекламы. Финансовые записи хранятся на устройстве в зашифрованном виде.", "inLanguage": ["az", "en", "ru", "tr"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Cashelock", "operatingSystem": "Android", "applicationCategory": "FinanceApplication", "description": "Дневник доходов и расходов для Android. Без аккаунта и рекламы, а записи остаются на телефоне в зашифрованном виде.", "inLanguage": ["az", "en", "ru", "tr"]}</script>
+<link rel="preload" href="../assets/fonts/RobotoFlex-Tall.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="../assets/site.css?v=33">
+<script>document.documentElement.classList.add("js");try{const t=sessionStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch{}</script>
+<script type="module" src="../assets/site.js?v=33"></script>
 </head>
 <body>
-<a class="skip" href="#main">Перейти к содержанию</a>
-
-<header class="nav">
-  <div class="wrap">
-    <a class="brand" href="./"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Cashelock</a>
-    <nav class="nav-links" aria-label="Основное"><a href="#features">Возможности</a><a href="#privacy">Конфиденциальность</a><a href="#how">Как это работает</a><a href="#faq">Вопросы</a></nav>
-    <div class="nav-actions">
-      <details class="lang "><summary aria-label="Язык"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><span>RU</span><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ul><li><a href="../" lang="az" hreflang="az">Azərbaycanca</a></li><li><a href="../en/" lang="en" hreflang="en">English</a></li><li><a href="../ru/" lang="ru" hreflang="ru" aria-current="true">Русский</a></li><li><a href="../tr/" lang="tr" hreflang="tr">Türkçe</a></li></ul></details>
-      <a class="btn btn-jade nav-cta" href="#explore">Попробовать</a>
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Меню"><span></span></button>
-    </div>
-  </div>
-</header>
-<div class="sheet" id="sheet" hidden>
-  <a href="#features">Возможности</a><a href="#privacy">Конфиденциальность</a><a href="#how">Как это работает</a><a href="#faq">Вопросы</a>
-  <a class="btn btn-jade" href="#explore">Попробовать</a>
-  <div class="langs" role="group" aria-label="Язык"><a href="../" lang="az" hreflang="az">Azərbaycanca</a><a href="../en/" lang="en" hreflang="en">English</a><a href="../ru/" lang="ru" hreflang="ru" aria-current="true">Русский</a><a href="../tr/" lang="tr" hreflang="tr">Türkçe</a></div>
-</div>
-
+<a class="skip" href="#main">К содержанию</a>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="./"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Cashelock</a>
+  <nav aria-label="Основное"><ul><li><a href="#month">Один месяц</a></li><li><a href="#device">Приватность</a></li><li><a href="#control">Контроль</a></li><li><a href="#faq">Вопросы</a></li></ul></nav>
+  <a class="btn btn-main" href="#tagline" data-live-link>Попробовать</a>
+</div></header>
 <main id="main">
-  <section class="hero dark" aria-labelledby="hero-title">
-    <div class="wrap hero-grid">
-      <div>
-        <h1 class="display in" id="hero-title" lang="en"><span>Your Money.</span><span>Your Device.</span><span>Your Control.</span></h1>
-        <p class="lead in d1">Приложение для личных финансов, которое хранит ваши записи на вашем же устройстве. Учитывайте расходы, ведите бюджеты и понимайте, куда уходят деньги, без регистрации.</p>
-        <p class="actions in d2"><a class="btn btn-jade" href="#explore">Посмотреть приложение<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a><a class="btn btn-line" href="#how">Как это работает</a></p>
-        <ul class="facts in d3"><li><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Без аккаунта</li><li><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Без рекламы</li><li><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Работает офлайн</li></ul>
-        <p class="release in d4"><i aria-hidden="true"></i>Для Android. Скоро в Google Play.</p>
-      </div>
-      <div class="boundary">
-        <span class="boundary-label"><i aria-hidden="true"></i>На этом устройстве</span>
-        <div class="device follow"><div class="glass"><div class="bar" aria-hidden="true"><span>9:41</span><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="15" width="3.5" height="6" rx="1"/><rect x="7.5" y="11" width="3.5" height="10" rx="1"/><rect x="13" y="7" width="3.5" height="14" rx="1"/><rect x="18.5" y="3" width="3.5" height="18" rx="1"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.5 1.6 8.9a15 15 0 0 1 20.8 0z"/></svg><svg viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1.5" y="6" width="22" height="12" rx="3.5"/><rect x="4" y="8.5" width="15" height="7" rx="1.5" fill="currentColor" stroke="none"/></svg></span></div><span class="cam" aria-hidden="true"></span><div class="screen"><picture><source srcset="../assets/shots/ru/dark-1-dashboard.webp" media="(prefers-color-scheme: dark)"><img src="../assets/shots/ru/light-1-dashboard.webp" alt="Главный экран Cashelock: общий баланс, кошельки и расходы по категориям" width="1100" height="2200" fetchpriority="high"></picture></div></div></div>
-        <span class="boundary-foot">Зашифровано</span>
+<section class="hero" aria-labelledby="tagline">
+  <h1 class="sr" id="tagline" lang="en">Your Money. Your Device. Your Control.</h1>
+  <div class="wrap chart">
+    <div class="intro">
+      <p class="lead">Приложение для Android™, где вы записываете доходы, расходы и планы. Аккаунт не нужен, а записи хранятся на телефоне в зашифрованном виде.</p>
+      <p class="go"><button class="btn btn-main" type="button" data-live data-on="Запустить приложение здесь" data-off="Остановить приложение">Запустить приложение здесь</button></p>
+      <p class="status">Скоро в Google Play.</p>
+    </div>
+    <div class="col money">
+      <p class="phrase" lang="en" aria-hidden="true">Your Money.</p>
+      <div class="bar">
+        <span class="ask" id="ask-view">Что показать на телефоне?</span>
+        <div class="views" role="group" aria-labelledby="ask-view"><button type="button" data-view="home" data-alt="Общий баланс, кошельки и расходы за месяц" aria-pressed="true">Баланс</button><button type="button" data-view="add" data-alt="Форма записи: сумма, кошелёк и категория" aria-pressed="false">Запись расхода</button><button type="button" data-view="budgets" data-alt="Бюджеты четырёх категорий и остаток по каждому" aria-pressed="false">Бюджеты</button><button type="button" data-view="analytics" data-alt="Расходы за месяц по категориям" aria-pressed="false">Аналитика</button><button type="button" data-view="calendar" data-alt="Декабрь, дни с расходами выделены цветом" aria-pressed="false">Календарь</button></div>
       </div>
     </div>
-  </section>
-
-  <section class="section" id="privacy" aria-labelledby="privacy-title">
-    <div class="wrap">
-      <div class="head reveal">
-        <h2 class="h2" id="privacy-title">Ваша финансовая жизнь принадлежит только вам.</h2>
-        <p class="lead">Всё, что вы записываете в Cashelock, остаётся на телефоне. Из интернета приложение получает только общедоступные курсы валют. В этих запросах нет финансовых записей; как и любой интернет-запрос, они показывают серверу курсов ваш IP-адрес.</p>
-      </div>
-      <div class="arch reveal" data-path="records">
-        <div class="arch-switch" role="group" aria-label="Выберите, за какими данными проследить">
-          <button type="button" class="r" aria-pressed="true" data-path="records" data-caption="Вы вносите операцию. Приложение шифрует её и сохраняет в памяти этого телефона. Свои записи приложение не отправляет ни на какой сервер."><i aria-hidden="true"></i>Путь ваших записей</button>
-          <button type="button" class="x" aria-pressed="false" data-path="rates" data-caption="Приложение запрашивает официальные курсы у Центрального банка Азербайджана, а в дни без бюллетеня — у общедоступного резервного источника. Внутрь приходят открытые данные, ваши записи остаются на месте."><i aria-hidden="true"></i>Путь курсов валют</button>
+    <div class="col device">
+      <p class="phrase" lang="en" aria-hidden="true">Your Device.</p>
+      <div class="device-bar"></div>
+      <div class="stage"><i></i><i></i><i></i><div class="phone" data-src="../assets/screens/ru/" data-names="[&quot;Банковская карта&quot;, &quot;Наличные&quot;, &quot;Поездка&quot;, &quot;Зарплата&quot;, &quot;Музыка&quot;, &quot;Ноутбук&quot;, &quot;Эльвин&quot;, &quot;Книга&quot;]"><div class="glass"><div class="top" aria-hidden="true">21:40<span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.5 1.6 8.9a15 15 0 0 1 20.8 0z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 3v18H4z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><rect x="7" y="4" width="10" height="17" rx="2.5"/><rect x="10" y="2" width="4" height="3" rx="1"/></svg></span></div><span class="cam" aria-hidden="true"></span><div class="screen"><picture><source srcset="../assets/screens/ru/dark-home.webp" media="(prefers-color-scheme: dark)"><img src="../assets/screens/ru/light-home.webp" alt="Общий баланс, кошельки и расходы за месяц" width="880" height="1760" fetchpriority="high"></picture><iframe title="Cashelock, запущенный в браузере" data-src="../app/" hidden></iframe></div></div></div><p class="under" role="status" data-shown="Экран самого приложения" data-running="Приложение работает, нажимайте" data-locked="Заблокировано, нужен PIN-код">Экран самого приложения</p></div>
+    </div>
+    <div class="col control">
+      <p class="phrase" lang="en" aria-hidden="true">Your Control.</p>
+      <div class="bar">
+        <div class="controls">
+          <div><span class="ask" id="ask-theme">Тема</span><div class="pick" role="group" aria-labelledby="ask-theme"><button type="button" data-theme-set="light" aria-pressed="false">Светлая</button><button type="button" data-theme-set="dark" aria-pressed="false">Тёмная</button></div></div>
+          <div><span class="ask" id="ask-lang">Язык</span><nav class="pick" aria-labelledby="ask-lang"><a href="../" lang="az" hreflang="az" aria-label="AZ, Azərbaycanca">AZ</a><a href="../en/" lang="en" hreflang="en" aria-label="EN, English">EN</a><a href="../ru/" lang="ru" hreflang="ru" aria-label="RU, Русский" aria-current=true>RU</a><a href="../tr/" lang="tr" hreflang="tr" aria-label="TR, Türkçe">TR</a></nav></div>
+          <button class="lock" type="button" data-lock aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="11" width="15" height="9.5" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg><span data-on="Заблокировать" data-off="Разблокировать">Заблокировать</span></button>
         </div>
-        <div class="flow">
-          <div class="zone-device">
-            <span class="boundary-label"><i aria-hidden="true"></i>На этом устройстве</span>
-            <div class="chain">
-              <div class="node" data-k="you"><span class="ni"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span><b>Вы</b><small>Вносите доходы, расходы, бюджеты</small></span></div>
-              <div class="link-v" aria-hidden="true"></div>
-              <div class="node" data-k="app"><span class="ni"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></span><span><b>Приложение Cashelock</b><small>Работает целиком на телефоне</small></span></div>
-              <div class="link-v" aria-hidden="true"></div>
-              <div class="node" data-k="store"><span class="ni"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><span><b>Зашифрованное хранилище</b><small>Ключ защищён Android Keystore</small></span></div>
-            </div>
-          </div>
-          <div class="zone-out">
-            <div class="node"><span class="ni"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 18v-7M9.5 18v-7M14.5 18v-7M19 18v-7"/><path d="M12 3 21 8H3z"/></svg></span><span><b>Курсы валют</b><small>Открытые данные, вне устройства</small><span class="hosts">cbar.az, open.er-api.com</span></span></div>
-            <div class="link-in"><span class="pipe" aria-hidden="true"></span>Только получение. Ваши записи никуда не отправляются.</div>
-          </div>
-        </div>
-        <p class="arch-caption" aria-live="polite">Вы вносите операцию. Приложение шифрует её и сохраняет в памяти этого телефона. Свои записи приложение не отправляет ни на какой сервер.</p>
-        <div class="legend"><span><i aria-hidden="true"></i>Ваши финансовые записи: остаются на устройстве</span><span><i class="g" aria-hidden="true"></i>Курсы валют: открытые данные, загружаются</span></div>
+        <p class="free">Без аккаунта.<br>Без рекламы.<br>Можно офлайн.</p>
       </div>
-      <ul class="points"><li><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="m17 8 5 5M22 8l-5 5"/></svg><div><b>Без аккаунта</b><p>Ни регистрации, ни почты, ни номера телефона. Откройте приложение и начинайте.</p></div></li><li><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.7 5.1A10 10 0 0 1 12 5c5 0 9 4.5 10 7a13 13 0 0 1-2.2 3.3"/><path d="M6.6 6.6C4.4 8 2.8 10.2 2 12c1 2.5 5 7 10 7 1.9 0 3.6-.6 5.1-1.5"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="m2 2 20 20"/></svg><div><b>Без рекламы и трекеров</b><p>Нет рекламных сетей, аналитики и отчётов о сбоях.</p></div></li><li><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2h13a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-5"/><path d="M10 10H4a2 2 0 0 1-2-2V4a2 2 0 0 1 1.3-1.9"/><path d="M22 17v-1a2 2 0 0 0-2-2h-1"/><path d="M4 14a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h16a2 2 0 0 0 1.3-.5"/><path d="M6 6h.01M6 18h.01"/><path d="m2 2 20 20"/></svg><div><b>Без сервера Cashelock</b><p>Ваши записи не синхронизируются с нами. Синхронизировать их просто некуда.</p></div></li><li><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg><div><b>Шифрование на устройстве</b><p>Хранилище зашифровано ключом, который создаётся на телефоне и защищён Android Keystore.</p></div></li><li><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h.01"/><path d="M8.5 16.4a5 5 0 0 1 7 0"/><path d="M2 8.8a15 15 0 0 1 4.2-2.6"/><path d="M10.7 5A15 15 0 0 1 22 8.8"/><path d="M5 12.9a10 10 0 0 1 5.2-2.7"/><path d="M16.9 13.5A10 10 0 0 1 19 12.9"/><path d="m2 2 20 20"/></svg><div><b>Работает офлайн</b><p>Всё работает без подключения. Для пересчёта используются последние загруженные курсы, а до первой загрузки — встроенные в приложение.</p></div></li><li><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 2 20 20"/><path d="M5.8 5.8A7 7 0 0 0 9 19h8.5a4.5 4.5 0 0 0 1.3-.2"/><path d="M21.5 16.5A4.5 4.5 0 0 0 17.5 10h-1.8A7 7 0 0 0 10 5.1"/></svg><div><b>Не попадает в облачную копию</b><p>Автоматическое облачное резервирование Android для данных приложения отключено.</p></div></li></ul>
-    </div>
-  </section>
-
-  <section class="section" id="features" aria-labelledby="features-title">
-    <div class="wrap">
-      <div class="head reveal">
-        <h2 class="h2" id="features-title">Всё, что нужно вашим деньгам. Ничего лишнего.</h2>
-        <p class="lead">Кошельки, бюджеты, цели, долги и аналитика в одном спокойном приложении, устроенном так, как вы на самом деле тратите.</p>
-      </div>
-
-      <article class="story">
-        <div class="copy reveal"><p class="tag">Кошельки и валюты</p><h3 class="h3">Каждый кошелёк. Каждая валюта.</h3><p class="body">Наличные, карты, накопления и кредитки рядом, каждый в своей валюте. Общий баланс и доходы с расходами за месяц — первое, что вы видите.</p><ul class="ticks"><li><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Несколько кошельков<small>Наличные, банковские карты, накопления и кредитки</small></span></li><li><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Своя валюта у каждого<small>Манат, доллар, евро, фунт, лира или рубль</small></span></li><li><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Месяц с одного взгляда<small>Доходы и расходы прямо под балансом</small></span></li></ul></div>
-        <div class="figure reveal"><span class="boundary-label light"><i aria-hidden="true"></i>На этом устройстве</span><div class="device follow"><div class="glass"><div class="bar" aria-hidden="true"><span>9:41</span><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="15" width="3.5" height="6" rx="1"/><rect x="7.5" y="11" width="3.5" height="10" rx="1"/><rect x="13" y="7" width="3.5" height="14" rx="1"/><rect x="18.5" y="3" width="3.5" height="18" rx="1"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.5 1.6 8.9a15 15 0 0 1 20.8 0z"/></svg><svg viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1.5" y="6" width="22" height="12" rx="3.5"/><rect x="4" y="8.5" width="15" height="7" rx="1.5" fill="currentColor" stroke="none"/></svg></span></div><span class="cam" aria-hidden="true"></span><div class="screen"><picture><source srcset="../assets/shots/ru/dark-1-dashboard.webp" media="(prefers-color-scheme: dark)"><img src="../assets/shots/ru/light-1-dashboard.webp" alt="Главный экран с общим балансом, двумя кошельками и структурой расходов" width="1100" height="2200" loading="lazy" decoding="async"></picture></div></div></div></div>
-      </article>
-
-      <article class="story flip capture dark">
-        <div class="copy reveal"><p class="tag">Доходы и расходы</p><h3 class="h3">Запись за пару секунд.</h3><p class="body">Сумма, кошелёк, категория — готово. Или наведите камеру на чек: сумма, магазин и дата распознаются прямо на телефоне, а фото никуда не загружается.</p><ul class="ticks"><li><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Расходы, доходы и переводы<small>Десять категорий расходов и пять доходов</small></span></li><li><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Сканирование чеков<small>Распознавание текста работает на устройстве</small></span></li><li><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Суммы с запятой<small>Вводите 7,25 так, как привыкла клавиатура</small></span></li></ul></div>
-        <div class="figure reveal"><div class="device follow"><div class="glass"><div class="bar" aria-hidden="true"><span>9:41</span><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="15" width="3.5" height="6" rx="1"/><rect x="7.5" y="11" width="3.5" height="10" rx="1"/><rect x="13" y="7" width="3.5" height="14" rx="1"/><rect x="18.5" y="3" width="3.5" height="18" rx="1"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.5 1.6 8.9a15 15 0 0 1 20.8 0z"/></svg><svg viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1.5" y="6" width="22" height="12" rx="3.5"/><rect x="4" y="8.5" width="15" height="7" rx="1.5" fill="currentColor" stroke="none"/></svg></span></div><span class="cam" aria-hidden="true"></span><div class="screen"><picture><source srcset="../assets/shots/ru/dark-5-add-expense.webp" media="(prefers-color-scheme: dark)"><img src="../assets/shots/ru/light-5-add-expense.webp" alt="Экран добавления операции: сумма, кошелёк и категория" width="1100" height="2200" loading="lazy" decoding="async"></picture></div></div></div><div class="callout callout-scan"><b>Сканирование на устройстве</b><small>Фото чека остаётся на телефоне.</small></div></div>
-      </article>
-
-      <article class="story">
-        <div class="copy reveal"><p class="tag">Планирование</p><h3 class="h3">Сначала план, потом траты.</h3><p class="body">Ставьте лимиты, откладывайте деньги и следите за долгами в одном месте.</p><ul class="plan-list"><li><b>Бюджеты</b><p>На неделю, месяц или год, с предупреждением у границы лимита.</p></li><li><b>Цели накоплений</b><p>Задайте сумму и наблюдайте за прогрессом.</p></li><li><b>Долги</b><p>Кому должны вы, кто должен вам и сколько осталось.</p></li><li><b>Подписки</b><p>Регулярные платежи записываются при первом открытии приложения после наступления срока.</p></li></ul></div>
-        <div class="figure reveal"><div class="device follow"><div class="glass"><div class="bar" aria-hidden="true"><span>9:41</span><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="15" width="3.5" height="6" rx="1"/><rect x="7.5" y="11" width="3.5" height="10" rx="1"/><rect x="13" y="7" width="3.5" height="14" rx="1"/><rect x="18.5" y="3" width="3.5" height="18" rx="1"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.5 1.6 8.9a15 15 0 0 1 20.8 0z"/></svg><svg viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1.5" y="6" width="22" height="12" rx="3.5"/><rect x="4" y="8.5" width="15" height="7" rx="1.5" fill="currentColor" stroke="none"/></svg></span></div><span class="cam" aria-hidden="true"></span><div class="screen"><picture><source srcset="../assets/shots/ru/dark-2-budgets.webp" media="(prefers-color-scheme: dark)"><img src="../assets/shots/ru/light-2-budgets.webp" alt="Экран бюджетов: три бюджета по категориям и остаток в каждом" width="1100" height="2200" loading="lazy" decoding="async"></picture></div></div></div></div>
-      </article>
-
-      <div class="pair">
-        <div class="intro reveal"><p class="tag">Аналитика и календарь</p><h3 class="h3">Видно, куда уходят деньги.</h3></div>
-        <figure class="reveal"><div class="device follow"><div class="glass"><div class="bar" aria-hidden="true"><span>9:41</span><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="15" width="3.5" height="6" rx="1"/><rect x="7.5" y="11" width="3.5" height="10" rx="1"/><rect x="13" y="7" width="3.5" height="14" rx="1"/><rect x="18.5" y="3" width="3.5" height="18" rx="1"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.5 1.6 8.9a15 15 0 0 1 20.8 0z"/></svg><svg viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1.5" y="6" width="22" height="12" rx="3.5"/><rect x="4" y="8.5" width="15" height="7" rx="1.5" fill="currentColor" stroke="none"/></svg></span></div><span class="cam" aria-hidden="true"></span><div class="screen"><picture><source srcset="../assets/shots/ru/dark-4-analytics.webp" media="(prefers-color-scheme: dark)"><img src="../assets/shots/ru/light-4-analytics.webp" alt="Аналитика" width="1100" height="2200" loading="lazy" decoding="async"></picture></div></div></div><figcaption><b>Аналитика</b><span>Структура по категориям и динамика расходов за неделю, месяц, квартал или год.</span></figcaption></figure>
-        <figure class="reveal"><div class="device follow"><div class="glass"><div class="bar" aria-hidden="true"><span>9:41</span><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="15" width="3.5" height="6" rx="1"/><rect x="7.5" y="11" width="3.5" height="10" rx="1"/><rect x="13" y="7" width="3.5" height="14" rx="1"/><rect x="18.5" y="3" width="3.5" height="18" rx="1"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.5 1.6 8.9a15 15 0 0 1 20.8 0z"/></svg><svg viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1.5" y="6" width="22" height="12" rx="3.5"/><rect x="4" y="8.5" width="15" height="7" rx="1.5" fill="currentColor" stroke="none"/></svg></span></div><span class="cam" aria-hidden="true"></span><div class="screen"><picture><source srcset="../assets/shots/ru/dark-3-calendar.webp" media="(prefers-color-scheme: dark)"><img src="../assets/shots/ru/light-3-calendar.webp" alt="Календарь" width="1100" height="2200" loading="lazy" decoding="async"></picture></div></div></div><figcaption><b>Календарь</b><span>Расходы каждого дня в календаре и вся история в одно касание.</span></figcaption></figure>
-      </div>
-
-      <article class="story flip">
-        <div class="copy reveal"><p class="tag">Защита и удобство</p><h3 class="h3">Под замком и приятно глазу.</h3><p class="body">Защитите приложение 6-значным PIN-кодом, а открывать его можно и отпечатком пальца или лицом. Выберите светлую или тёмную тему либо доверьте выбор телефону.</p><ul class="ticks"><li><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>PIN и биометрия<small>Запрашиваются при открытии приложения</small></span></li><li><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Светлая и тёмная темы<small>Как в системе или на ваш выбор</small></span></li></ul></div>
-        <div class="figure compare reveal">
-          <div class="device"><div class="glass"><div class="bar" aria-hidden="true"><span>9:41</span><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="15" width="3.5" height="6" rx="1"/><rect x="7.5" y="11" width="3.5" height="10" rx="1"/><rect x="13" y="7" width="3.5" height="14" rx="1"/><rect x="18.5" y="3" width="3.5" height="18" rx="1"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.5 1.6 8.9a15 15 0 0 1 20.8 0z"/></svg><svg viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1.5" y="6" width="22" height="12" rx="3.5"/><rect x="4" y="8.5" width="15" height="7" rx="1.5" fill="currentColor" stroke="none"/></svg></span></div><span class="cam" aria-hidden="true"></span><div class="screen"><img src="../assets/shots/ru/light-1-dashboard.webp" alt="Главный экран в светлой теме" width="1100" height="2200" loading="lazy" decoding="async"><img class="night" src="../assets/shots/ru/dark-1-dashboard.webp" alt="Главный экран в тёмной теме" width="1100" height="2200" loading="lazy" decoding="async"><span class="split" aria-hidden="true"></span><input type="range" min="0" max="100" value="50" aria-label="Сравнить светлую и тёмную темы"></div></div></div>
-          <p class="compare-hint">Потяните разделитель, чтобы сравнить светлую и тёмную темы.</p>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <section class="section dark showcase" id="explore" aria-labelledby="explore-title">
-    <div class="wrap showcase-grid">
-      <div class="col reveal">
-        <h2 class="h2" id="explore-title">Загляните внутрь.</h2>
-        <p class="lead">Пролистайте основные экраны или запустите настоящий Cashelock прямо в браузере.</p>
-        <div class="screens" role="tablist" aria-label="Экраны приложения"><button type="button" role="tab" id="tab-0" aria-controls="stage" aria-selected="true" tabindex="0" data-src="../assets/shots/ru/light-1-dashboard.webp" data-alt="Главная" data-note="Общий баланс, кошельки и расходы за месяц.">Главная<small>Общий баланс, кошельки и расходы за месяц.</small></button><button type="button" role="tab" id="tab-1" aria-controls="stage" aria-selected="false" tabindex="-1" data-src="../assets/shots/ru/light-2-budgets.webp" data-alt="Бюджеты" data-note="Бюджеты, цели, долги и подписки в одном разделе.">Бюджеты<small>Бюджеты, цели, долги и подписки в одном разделе.</small></button><button type="button" role="tab" id="tab-2" aria-controls="stage" aria-selected="false" tabindex="-1" data-src="../assets/shots/ru/light-3-calendar.webp" data-alt="Календарь" data-note="Расходы по дням со списком всех операций.">Календарь<small>Расходы по дням со списком всех операций.</small></button><button type="button" role="tab" id="tab-3" aria-controls="stage" aria-selected="false" tabindex="-1" data-src="../assets/shots/ru/light-4-analytics.webp" data-alt="Аналитика" data-note="Куда ушли деньги — по категориям и во времени.">Аналитика<small>Куда ушли деньги — по категориям и во времени.</small></button><button type="button" role="tab" id="tab-4" aria-controls="stage" aria-selected="false" tabindex="-1" data-src="../assets/shots/ru/light-5-add-expense.webp" data-alt="Новая операция" data-note="Сумма, кошелёк и категория или скан чека.">Новая операция<small>Сумма, кошелёк и категория или скан чека.</small></button><button type="button" role="tab" id="tab-5" aria-controls="stage" aria-selected="false" tabindex="-1" data-src="../assets/shots/ru/light-6-settings.webp" data-alt="Настройки" data-note="Язык, валюта, тема, блокировка, резервная копия и восстановление.">Настройки<small>Язык, валюта, тема, блокировка, резервная копия и восстановление.</small></button></div>
-        <p class="screen-note" aria-live="polite">Общий баланс, кошельки и расходы за месяц.</p>
-        <div class="live">
-          <button class="btn btn-jade" type="button" data-run>Запустить приложение</button>
-          <button class="btn btn-line" type="button" data-back hidden>Вернуться к скриншотам</button>
-          <a class="btn btn-line" href="../app/">Открыть на весь экран</a>
-        </div>
-        <p class="live-note">Браузерная версия — демо: её записи хранятся только в этом браузере и не шифруются, загрузка около 2,2 МБ. Шифрование, биометрическая блокировка и сканирование чеков работают в приложении для Android.</p>
-      </div>
-      <div class="stage reveal" id="stage" role="tabpanel" aria-labelledby="tab-0">
-        <div class="device"><div class="glass"><div class="bar" aria-hidden="true"><span>9:41</span><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="15" width="3.5" height="6" rx="1"/><rect x="7.5" y="11" width="3.5" height="10" rx="1"/><rect x="13" y="7" width="3.5" height="14" rx="1"/><rect x="18.5" y="3" width="3.5" height="18" rx="1"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.5 1.6 8.9a15 15 0 0 1 20.8 0z"/></svg><svg viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1.5" y="6" width="22" height="12" rx="3.5"/><rect x="4" y="8.5" width="15" height="7" rx="1.5" fill="currentColor" stroke="none"/></svg></span></div><span class="cam" aria-hidden="true"></span><div class="screen"><img src="../assets/shots/ru/light-1-dashboard.webp" alt="Главная" width="1100" height="2200" loading="lazy" decoding="async"><iframe title="Cashelock в браузере" data-src="../app/" hidden></iframe></div></div></div>
-        <p class="stage-status"><i aria-hidden="true"></i><span data-shots="Скриншоты из приложения для Android" data-live="Живое приложение в вашем браузере">Скриншоты из приложения для Android</span></p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="how" aria-labelledby="how-title">
-    <div class="wrap">
-      <div class="head reveal"><h2 class="h2" id="how-title">Три шага к ясной картине.</h2><p class="lead">Ни подключения к банку, ни аккаунта. Только вы и ваши цифры.</p></div>
-      <ol class="steps"><li class="step reveal"><span class="no" aria-hidden="true">1</span><div><h3>Создайте кошельки</h3><p>Добавьте наличные, карты и накопления, у каждого своя валюта и начальный баланс.</p><div class="mini" aria-hidden="true"><div class="mini-row"><span><i style="background:#2563eb"></i>Банковская карта</span><span class="money">₼3 331,90</span></div><div class="mini-row"><span><i style="background:#7c3aed"></i>Наличные</span><span class="money">₼152,70</span></div></div></div></li><li class="step reveal"><span class="no" aria-hidden="true">2</span><div><h3>Записывайте доходы и расходы</h3><p>Каждая операция — в пару касаний или по скану чека.</p><div class="mini" aria-hidden="true"><div class="mini-row"><span><i style="background:#16a06a"></i>Зарплата</span><span class="money pos">+₼1 850,00</span></div><div class="mini-row"><span><i style="background:#f97316"></i>Продукты</span><span class="money neg">−₼24,60</span></div></div></div></li><li class="step reveal"><span class="no" aria-hidden="true">3</span><div><h3>Понимайте и управляйте</h3><p>Бюджеты, аналитика и календарь показывают, куда уходят деньги, а вы решаете, куда им идти.</p><div class="mini" aria-hidden="true"><div class="mini-row"><span><i style="background:#f97316"></i>Бюджет на еду</span><span class="money">₼182,10 / ₼400,00</span></div><div class="mini-bar"><i style="width:45.5%"></i></div><small><span>Осталось в этом месяце</span><span class="money">₼217,90</span></small></div></div></li></ol>
-    </div>
-  </section>
-
-  <section class="section dark" id="currencies" aria-labelledby="cur-title">
-    <div class="wrap cur-grid">
-      <div class="reveal">
-        <h2 class="h2" id="cur-title">Много валют. Ни копейки на округлении.</h2>
-        <p class="lead" style="margin-top:var(--s-5)">Ведите каждый кошелёк в той валюте, в которой на самом деле лежат деньги.</p>
-        <p class="body" style="margin-top:var(--s-4)">Когда вы записываете покупку в другой валюте, Cashelock пересчитывает её один раз, в момент записи, по официальному курсу Центрального банка Азербайджана, а в дни без бюллетеня — по курсу резервного источника. Суммы хранятся в целых минимальных единицах, поэтому ошибки округления не накапливаются, а последующее изменение курса не переписывает прошлый баланс.</p>
-        <div class="rate-src"><span><i aria-hidden="true"></i>Официальный курс: Центральный банк Азербайджана</span><span><i aria-hidden="true"></i>Резервный источник: open.er-api.com</span></div>
-      </div>
-      <div class="reveal">
-        <ul class="wallets" aria-label="Примеры кошельков в трёх валютах"><li class="wallet"><span class="code">AZN</span><span><b>Банковская карта</b><small>Банковская карта, манат</small></span><span class="money">₼3 331,90</span></li><li class="wallet"><span class="code">USD</span><span><b>Накопления</b><small>Доллар США</small></span><span class="money">$420,00</span></li><li class="wallet"><span class="code">EUR</span><span><b>Наличные</b><small>Евро</small></span><span class="money">€150,00</span></li></ul>
-        <div class="transfer">
-          <div class="legs">
-            <div class="leg"><small>Откуда</small><b>Накопления</b><span class="money">$100,00</span></div>
-            <svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-            <div class="leg"><small>Куда</small><b>Банковская карта</b><span>по курсу дня</span></div>
-          </div>
-          <p>Перевод между валютами записывает обе стороны: что ушло из одного кошелька и что пришло в другой.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="security" aria-labelledby="sec-title">
-    <div class="wrap">
-      <div class="head reveal"><h2 class="h2" id="sec-title">Как защищены ваши данные.</h2><p class="lead">Простые ответы о том, что приложение хранит, где и что вообще отправляет.</p></div>
-      <dl class="spec reveal"><div><dt>Где хранятся записи</dt><dd>В закрытом хранилище приложения на вашем телефоне, в зашифрованном виде.</dd></div><div><dt>Ключ шифрования</dt><dd>При первом запуске создаётся случайный ключ; его хранит Android Keystore, с привязкой к этому устройству.</dd></div><div><dt>Резервная копия</dt><dd>Экспортируйте файл копии, защищённый выбранной вами парольной фразой (<code>AES-256-GCM</code>, ключ выводится через <code>PBKDF2-SHA256</code>). Восстановите его на любом телефоне с той же фразой.</dd></div><div><dt>Сетевой доступ</dt><dd><span class="g">В этой версии — только курсы валют</span>: cbar.az, резервно open.er-api.com. В запросах нет финансовых записей.</dd></div><div><dt>Облачная копия</dt><dd>Отключена для данных приложения, поэтому записи не копируются на серверы Google.</dd></div><div><dt>Блокировка</dt><dd>6-значный PIN-код при открытии приложения. По желанию — отпечаток пальца или лицо.</dd></div></dl>
-    </div>
-  </section>
-
-  <section class="section" id="faq" aria-labelledby="faq-title">
-    <div class="wrap faq-grid">
-      <div class="head"><h2 class="h2" id="faq-title">Вопросы и ответы.</h2><p class="lead">Коротко и честно о том, как работает Cashelock.</p></div>
-      <div class="faq"><details><summary>Нужна ли регистрация?<span class="pm" aria-hidden="true"></span></summary><p>Нет. Аккаунта нет, и приложение никогда не спрашивает почту или номер телефона.</p></details><details><summary>Где хранятся мои финансовые данные?<span class="pm" aria-hidden="true"></span></summary><p>Только на вашем телефоне, в зашифрованном хранилище. Ключ защищён Android Keystore. Приложение не отправляет ваши записи ни на какой сервер.</p></details><details><summary>Работает ли приложение без интернета?<span class="pm" aria-hidden="true"></span></summary><p>Да. Всё работает без подключения. В сеть приложение выходит только за свежими курсами. Без связи используются последние загруженные курсы, а до первой загрузки — встроенные, которые могут быть устаревшими.</p></details><details><summary>Подключается ли оно к банковским счетам?<span class="pm" aria-hidden="true"></span></summary><p>Нет. Операции вы вносите сами или сканируете чек. Cashelock никогда не просит данные для входа в банк.</p></details><details><summary>Как работают резервная копия и восстановление?<span class="pm" aria-hidden="true"></span></summary><p>В настройках экспортируйте файл копии, защищённый вашей парольной фразой. Храните его где удобно и восстановите на этом или новом телефоне с той же фразой. Без неё файл не открыть.</p></details><details><summary>Шифруются ли мои данные?<span class="pm" aria-hidden="true"></span></summary><p>Да. Хранилище на телефоне шифруется ключом из Android Keystore, а файлы резервных копий — вашей парольной фразой.</p></details><details><summary>Поддерживается ли несколько валют?<span class="pm" aria-hidden="true"></span></summary><p>Да: манат, доллар США, евро, фунт стерлингов, турецкая лира и российский рубль. У каждого кошелька своя валюта, пересчёт идёт по курсу Центрального банка Азербайджана, а в дни без бюллетеня — по резервному источнику; переводы между валютами записывают обе суммы.</p></details><details><summary>Есть ли версия для iOS?<span class="pm" aria-hidden="true"></span></summary><p>Пока нет. Первый выпуск — для Android.</p></details><details><summary>Когда приложение появится в Google Play?<span class="pm" aria-hidden="true"></span></summary><p>Скоро. Даты выхода пока нет. Как только приложение появится в магазине, здесь будет ссылка; а пока его можно попробовать в браузере.</p></details></div>
-    </div>
-  </section>
-
-  <section class="final dark" aria-labelledby="final-title">
-    <span class="ring" aria-hidden="true"></span>
-    <div class="wrap">
-      <h2 class="h2" id="final-title">Возьмите деньги под контроль.</h2>
-      <p class="lead">Конфиденциальность в основе, простота в использовании и полный контроль у вас. Пока готовится выход для Android, попробуйте полное приложение в браузере.</p>
-      <p class="actions"><a class="btn btn-jade" href="#explore">Попробовать в браузере<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a><span class="release" style="margin:0"><i aria-hidden="true"></i>Google Play: скоро</span></p>
-    </div>
-  </section>
-</main>
-
-<footer class="footer dark">
-  <div class="wrap">
-    <div class="footer-grid">
-      <div>
-        <a class="brand" href="./"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Cashelock</a>
-        <p class="tagline" lang="en">Your Money. Your Device. Your Control.</p>
-      </div>
-      <nav aria-label="Продукт"><h2>Продукт</h2><ul><li><a href="#features">Возможности</a></li><li><a href="#privacy">Конфиденциальность</a></li><li><a href="#how">Как это работает</a></li><li><a href="#explore">Попробовать</a></li></ul></nav>
-      <nav aria-label="Доверие"><h2>Доверие</h2><ul><li><a href="../privacy/#en">Политика конфиденциальности (англ.)</a></li><li><a href="#security">Безопасность</a></li><li><a href="#faq">Вопросы</a></li></ul></nav>
-    </div>
-    <div class="base">
-      <span>© 2026 Cashelock</span>
-      <details class="lang up"><summary aria-label="Язык"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><span>RU</span><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ul><li><a href="../" lang="az" hreflang="az">Azərbaycanca</a></li><li><a href="../en/" lang="en" hreflang="en">English</a></li><li><a href="../ru/" lang="ru" hreflang="ru" aria-current="true">Русский</a></li><li><a href="../tr/" lang="tr" hreflang="tr">Türkçe</a></li></ul></details>
     </div>
   </div>
-</footer>
+</section>
+<section class="month" id="month" aria-labelledby="month-title">
+  <div class="wrap">
+    <h2 id="month-title">Один месяц с Cashelock.</h2>
+    <p class="lead soft">Пройдите декабрь день за днём. Баланс меняется с каждой записью, и на телефоне та же цифра.</p>
+    <div class="run">
+      <div class="now" aria-hidden="true"><p class="when">23 декабря</p><p class="sum" data-lang="ru">₼2 947,10</p><p class="soft total">Общий баланс</p><div class="cal"><i></i><span data-d="1">1</span><span data-d="2">2</span><span data-d="3" data-heat=3>3</span><span data-d="4">4</span><span data-d="5" data-heat=2>5</span><span data-d="6">6</span><span data-d="7">7</span><span data-d="8" data-heat=1>8</span><span data-d="9">9</span><span data-d="10">10</span><span data-d="11" data-heat=2>11</span><span data-d="12">12</span><span data-d="13">13</span><span data-d="14" data-heat=1>14</span><span data-d="15">15</span><span data-d="16">16</span><span data-d="17">17</span><span data-d="18" data-heat=3>18</span><span data-d="19">19</span><span data-d="20">20</span><span data-d="21">21</span><span data-d="22" data-heat=3>22</span><span data-d="23">23</span><span data-d="24">24</span><span data-d="25">25</span><span data-d="26">26</span><span data-d="27">27</span><span data-d="28">28</span><span data-d="29">29</span><span data-d="30">30</span><span data-d="31">31</span></div></div>
+      <ol class="days"><li data-day="1" data-label="1 декабря" data-sum="326000"><p class="date" aria-hidden="true">1</p><div><h3><span class="sr">1 декабря. </span>Пришла зарплата</h3><p class="soft">Выбираете кошелёк и вводите сумму. Наличные, карты и сбережения лежат в отдельных кошельках, у каждого своя валюта.</p><div class="frag" role="img" aria-label="Три кошелька: Банковская карта 2490 манатов, Наличные 120 манатов, Поездка 0 долларов"><div aria-hidden="true"><div class="wallets"><div><small>Банк</small>Карта<b>₼2 490,00</b></div><div><small>Наличные</small>Наличные<b>₼120,00</b></div><div><small>Сбережения</small>Поездка<b>$0,00</b></div></div></div></div></div></li><li data-day="5" data-label="5 декабря" data-sum="314970"><p class="date" aria-hidden="true">5</p><div><h3><span class="sr">5 декабря. </span>Вы сняли чек на выходе из магазина</h3><p class="soft">Телефон сам читает сумму, магазин и дату. Вы проверяете и подтверждаете. Снимок не сохраняется и никуда не отправляется.</p><div class="frag" role="img" aria-label="Поля, прочитанные с чека: 48,30 маната, Маркет, 5 декабря"><div aria-hidden="true"><dl class="form"><div><dt>Сумма</dt><dd><b>₼48,30</b></dd></div><div><dt>Магазин</dt><dd>Маркет</dd></div><div><dt>Дата</dt><dd>5 декабря 2026</dd></div></dl></div></div></div></li><li data-day="9" data-label="9 декабря" data-sum="312370"><p class="date" aria-hidden="true">9</p><div><h3><span class="sr">9 декабря. </span>Доллары для поездки</h3><p class="soft">Перевод записывает обе суммы: сколько ушло и сколько пришло. Если завтра курс изменится, старые записи останутся прежними.</p><div class="frag" role="img" aria-label="С банковской карты ушло 170,11 маната, в кошелёк Поездка пришло 100 долларов"><div aria-hidden="true"><div class="legs"><div><small>Карта</small><b class="minus">−₼170,11</b></div><div><small>Поездка</small><b class="plus">+$100,00</b></div></div></div></div></div></li><li data-day="14" data-label="14 декабря" data-sum="307420"><p class="date" aria-hidden="true">14</p><div><h3><span class="sr">14 декабря. </span>Подписка записалась сама</h3><p class="soft">День платежа указываете один раз. Когда после этого дня вы откроете приложение, расход уже будет в списке.</p><div class="frag" role="img" aria-label="Подписка на музыку, расход 9,90 маната"><div aria-hidden="true"><div class="row"><i style="background:#a78bfa"></i><span>Музыка<small>Каждый месяц, 14-го</small></span><b class="minus">−₼9,90</b></div></div></div></div></li><li data-day="17" data-label="17 декабря" data-sum="307420"><p class="date" aria-hidden="true">17</p><div><h3><span class="sr">17 декабря. </span>Вы одолжили Эльвину на книгу</h3><p class="soft">Кто должен вам, кому должны вы, сколько осталось и к какому сроку: всё в одном списке.</p><div class="frag" role="img" aria-label="Эльвин должен вам 50 манатов"><div aria-hidden="true"><div class="row"><i style="background:#60a5fa"></i><span>Эльвин<small>Должен вам, до 15 января</small></span><b class="plus">₼50,00</b></div></div></div></div></li><li data-day="20" data-label="20 декабря" data-sum="301000"><p class="date" aria-hidden="true">20</p><div><h3><span class="sr">20 декабря. </span>Копите на ноутбук</h3><p class="soft">У цели есть сумма и дата. Отложенные деньги показаны отдельно внутри общего баланса.</p><div class="frag" role="img" aria-label="Цель Ноутбук: накоплено 650 из 1800 манатов"><div aria-hidden="true"><div class="plan"><p>Ноутбук<small>36%</small></p><div class="track"><i style="width:36.1%;background:#a78bfa"></i></div><p><b>₼650,00</b><small>₼1 800,00</small></p></div></div></div></div></li><li data-day="22" data-label="22 декабря" data-sum="294710"><p class="date" aria-hidden="true">22</p><div><h3><span class="sr">22 декабря. </span>Бюджет на еду почти исчерпан</h3><p class="soft">Телефон предупредит, когда бюджет дойдёт до 85 процентов. Лимит бывает недельным, месячным или годовым.</p><div class="frag" role="img" aria-label="Бюджет на еду: потрачено 215 из 250 манатов, осталось 35"><div aria-hidden="true"><div class="plan"><p>Еда<small>Остаток ₼35,00</small></p><div class="track"><i style="width:86%;background:#fb923c"></i></div><p><b>₼215,00</b><small>₼250,00</small></p></div></div></div></div></li><li data-day="23" data-label="23 декабря" data-sum="294710"><p class="date" aria-hidden="true">23</p><div><h3><span class="sr">23 декабря. </span>Куда ушли деньги</h3><p class="soft">Категории складываются за неделю, месяц, квартал и год. В календаре дни с большими тратами темнее.</p><div class="frag" role="img" aria-label="Расходы декабря: Еда 215, Коммунальные 62, Транспорт 26, Развлечения 9,90 маната"><div aria-hidden="true"><div class="plan cats"><p>Еда<b>₼215,00</b></p><div class="track"><i style="width:100.0%;background:#fb923c"></i></div><p>Коммунальные<b>₼62,00</b></p><div class="track"><i style="width:28.8%;background:#fbbf24"></i></div><p>Транспорт<b>₼26,00</b></p><div class="track"><i style="width:12.1%;background:#60a5fa"></i></div><p>Развлечения<b>₼9,90</b></p><div class="track"><i style="width:4.6%;background:#a78bfa"></i></div></div></div></div></div></li></ol>
+    </div>
+  </div>
+</section>
+<section class="only" id="device" aria-labelledby="only-title">
+  <div class="wrap">
+    <h2 id="only-title">Приложение запрашивает в сети только курс валют.</h2>
+    <p class="lead">Ваши записи остаются на телефоне. Если вы создаёте файл экспорта или копии, куда его отправить, решаете вы.</p>
+    <div class="split">
+      <div class="inside"><p>На телефоне, в зашифрованном виде</p><p class="words">Суммы. Кошельки. Категории. Бюджеты. Цели. Долги. Подписки. Заметки.</p></div>
+      <div class="outside"><h3>Запрос, как он есть</h3><code>GET https://www.cbar.az/<wbr>currencies/<wbr>23.12.2026.xml</code><p>Таблица курсов Центрального банка Азербайджана. Из данных в запросе только сегодняшняя дата. После успешной загрузки приложение не спрашивает снова 24 часа.</p><p>Как и любой открытый вами сайт, банк видит ваш IP-адрес. Если бюллетеня в этот день нет, таблица приходит с <span class="host">open.er-api.com</span>.</p></div>
+    </div>
+    <div class="facts"><div><h3>Ключ остаётся на телефоне</h3><p>Телефон сам создаёт ключ шифрования и защищает его с помощью Android Keystore.</p></div><div><h3>Копия Google отключена</h3><p>Android не копирует данные этого приложения в облако.</p></div><div><h3>У нас нет сервера</h3><p>Мы не видим ваших записей: они до нас не доходят.</p></div></div>
+  </div>
+</section>
+<section class="control-section" id="control" aria-labelledby="control-title">
+  <div class="wrap"><h2 id="control-title">Замок, копия и удаление в ваших руках.</h2><dl class="terms"><div><dt>Замок</dt><dd>PIN-код из шести цифр и, если хотите, отпечаток пальца. После пяти неверных PIN-кодов приложение заставит подождать.</dd></div><div><dt>Копия</dt><dd>Все записи в одном файле, зашифрованном вашим паролем. На новом телефоне его открывает тот же пароль. Если пароль потерян, файл не откроем и мы.</dd></div><div><dt>Экспорт</dt><dd>Операции выгружаются таблицей CSV. Этот файл не шифруется, и куда он попадёт, решаете вы.</dd></div><div><dt>Вид</dt><dd>Светлая тема, тёмная или как в телефоне. Приложение говорит на четырёх языках.</dd></div><div><dt>Удаление</dt><dd>Удалили запись по ошибке? Её можно сразу вернуть. Чтобы стереть всё, удалите приложение: у нас копии нет.</dd></div></dl></div>
+</section>
+<section class="faq" id="faq" aria-labelledby="faq-title">
+  <div class="wrap"><h2 id="faq-title">Вопросы</h2><div class="qs"><details><summary>Нужна ли регистрация?</summary><p>Нет. Аккаунта нет, приложение не спрашивает ни почту, ни номер телефона.</p></details><details><summary>Подключается ли оно к моему банку?</summary><p>Нет. Расходы вы записываете сами или снимаете чек. Данные для входа в банк приложение не спрашивает никогда.</p></details><details><summary>Работает ли без интернета?</summary><p>Да. Интернет нужен только для обновления курсов. Без связи используются последние загруженные курсы.</p></details><details><summary>Какие есть валюты?</summary><p>Манат, доллар США, евро, фунт стерлингов, турецкая лира и российский рубль. У каждого кошелька одна валюта.</p></details><details><summary>Что будет при смене телефона?</summary><p>Создайте файл копии в настройках и откройте его на новом телефоне тем же паролем. Автоматической копии в облаке нет, поэтому храните файл сами.</p></details><details><summary>Сколько это стоит?</summary><p>В версии 1.0 ничего не продаётся: нет ни подписки, ни встроенных покупок.</p></details><details><summary>Есть ли версия для iPhone?</summary><p>Пока нет. Первый выпуск только для Android.</p></details><details><summary>Приложение на этой странице настоящее?</summary><p>Да, это тот же код. Записи остаются только в этом браузере, но здесь они не шифруются. Отпечаток пальца и сканер чеков работают только на Android.</p></details></div></div>
+</section>
+<section class="end" aria-labelledby="end-title">
+  <div class="wrap"><h2 id="end-title">Скоро в Google Play.</h2><p class="lead">Даты пока нет. Когда приложение появится в магазине, ссылка будет здесь. А пока пользуйтесь им прямо на этой странице.</p><p class="go"><a class="btn" href="#tagline" data-live-link>Запустить приложение здесь</a></p></div>
+</section>
+</main>
+<footer class="foot"><div class="wrap">
+  <a class="brand" href="./"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Cashelock</a>
+  <ul><li><a href="support/">Поддержка</a></li><li><a href="../privacy/#en">Политика конфиденциальности (EN)</a></li></ul>
+  <ul class="langs"><li><a href="../" lang="az" hreflang="az">Azərbaycanca</a></li><li><a href="../en/" lang="en" hreflang="en">English</a></li><li><a href="../ru/" lang="ru" hreflang="ru" aria-current=true>Русский</a></li><li><a href="../tr/" lang="tr" hreflang="tr">Türkçe</a></li></ul>
+  <p>Google Play и Android являются товарными знаками Google LLC. © 2026 Cashelock</p>
+</div></footer>
 </body>
 </html>

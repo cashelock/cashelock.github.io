@@ -1,144 +1,195 @@
-// Cashelock site interactions. No dependencies, no network requests.
-const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+// Cashelock site. No dependencies and no requests of its own.
 const root = document.documentElement;
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const systemDark = matchMedia("(prefers-color-scheme: dark)");
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
 
-/* One quiet entrance per block. First, so nothing below can leave the page hidden. */
-const reveals = document.querySelectorAll(".reveal");
-if ("IntersectionObserver" in window && !reduced) {
-  const io = new IntersectionObserver((entries) => entries.forEach((en) => {
-    if (en.isIntersecting) { en.target.classList.add("on"); io.unobserve(en.target); }
-  }), { rootMargin: "0px 0px -8% 0px" });
-  reveals.forEach((el) => io.observe(el));
-} else {
-  reveals.forEach((el) => el.classList.add("on"));
-}
+/* ---------- The app, running in the phone ----------
+   It keeps its data in this browser, under these keys. A first visit gets a
+   month of sample entries in the page's language, so there is something to
+   look at. Entries the visitor already made are never touched. */
+const SETTINGS = "finmaster\\finmaster-settings", DATA = "finmaster\\finmaster-data", PREFS = "finmaster-prefs\\";
 
-/* Safari before 14 has no addEventListener on media queries. */
-const onMedia = (query, fn) => (query.addEventListener ? query.addEventListener("change", fn) : query.addListener(fn));
-
-/* Navigation: solid once the page scrolls. */
-const nav = document.querySelector(".nav");
-const onScroll = () => nav.classList.toggle("solid", scrollY > 12);
-addEventListener("scroll", onScroll, { passive: true });
-onScroll();
-
-/* Mobile menu. */
-const menuBtn = document.querySelector(".menu-btn");
-const sheet = document.getElementById("sheet");
-function setMenu(open) {
-  menuBtn.setAttribute("aria-expanded", String(open));
-  sheet.hidden = !open;
-  root.classList.toggle("menu-open", open);
-}
-if (menuBtn && sheet) {
-  menuBtn.addEventListener("click", () => setMenu(sheet.hidden));
-  sheet.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
-  addEventListener("keydown", (e) => { if (e.key === "Escape" && !sheet.hidden) { setMenu(false); menuBtn.focus(); } });
-  onMedia(matchMedia("(min-width: 900px)"), (e) => { if (e.matches) setMenu(false); });
-}
-
-/* Language menus close on outside click and Escape. */
-const langs = [...document.querySelectorAll("details.lang")];
-document.addEventListener("click", (e) => langs.forEach((d) => { if (d.open && !d.contains(e.target)) d.open = false; }));
-addEventListener("keydown", (e) => {
-  if (e.key !== "Escape") return;
-  langs.forEach((d) => { if (d.open) { d.open = false; d.querySelector("summary").focus(); } });
-});
-
-/* Privacy architecture: follow a path. */
-const arch = document.querySelector(".arch");
-if (arch) {
-  const buttons = [...arch.querySelectorAll(".arch-switch button")];
-  const caption = arch.querySelector(".arch-caption");
-  const set = (b) => {
-    buttons.forEach((o) => o.setAttribute("aria-pressed", String(o === b)));
-    arch.dataset.path = b.dataset.path;
-    caption.textContent = b.dataset.caption;
+function sampleMonth([card, cash, trip, salary, music, laptop, friend, book]) {
+  const id = () => crypto.randomUUID();
+  const [w1, w2, w3] = [id(), id(), id()];
+  const ago = (days) => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - days); return d.toISOString(); };
+  const tx = (type, amount, category, days, walletId = w1, description = "", more = {}) => ({ id: id(), type, amount, category, description, walletId, date: ago(days), currency: "AZN", source: "manual", ...more });
+  const budget = (category, limit) => ({ id: id(), category, limit, period: "monthly", currency: "AZN" });
+  const now = new Date(), month = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+  return {
+    wallets: [
+      { id: w1, name: card, type: "bank", openingBalance: 64000, currency: "AZN", icon: "CreditCard", gradientColors: ["#2563EB", "#1E40AF"] },
+      { id: w2, name: cash, type: "cash", openingBalance: 12000, currency: "AZN", icon: "Banknote", gradientColors: ["#7C3AED", "#4C1D95"] },
+      { id: w3, name: trip, type: "savings", openingBalance: 0, currency: "USD", icon: "PiggyBank", gradientColors: ["#059669", "#065F46"] },
+    ],
+    transactions: [
+      tx("income", 185000, "salary", 22, w1, salary), tx("expense", 6200, "utilities", 20), tx("expense", 4830, "food", 18),
+      tx("expense", 2600, "transport", 15), tx("transfer", 17011, "other", 14, w1, "", { toWalletId: w3, toAmount: 10000 }),
+      tx("expense", 3960, "food", 12), tx("expense", 990, "entertainment", 9, w1, music), tx("expense", 6420, "food", 5, w2), tx("expense", 6290, "food", 1),
+    ],
+    budgets: [budget("food", 25000), budget("utilities", 9000), budget("transport", 6000), budget("entertainment", 4000)],
+    savingsGoals: [{ id: id(), name: laptop, targetAmount: 180000, openingAmount: 65000, icon: "tech", currency: "AZN", deadline: ago(-150) }],
+    debts: [{ id: id(), personName: friend, type: "owed_to_me", amount: 5000, openingPaidAmount: 0, description: book, currency: "AZN", dueDate: ago(-25) }],
+    subscriptions: [{ id: id(), name: music, amount: 990, billingDay: 14, category: "entertainment", walletId: w1, currency: "AZN", isActive: true, lastProcessedMonth: month }],
+    recurringRules: [],
   };
-  buttons.forEach((b) => b.addEventListener("click", () => set(b)));
 }
 
-/* Swap a screenshot with a short crossfade. The latest request wins. */
-let swapId = 0;
-function swapImage(img, src, alt) {
-  const id = ++swapId;
-  if (img.getAttribute("src") === src) { img.alt = alt; img.classList.remove("fade"); return; }
-  const next = new Image();
-  next.src = src;
-  const apply = () => { img.src = src; img.alt = alt; requestAnimationFrame(() => img.classList.remove("fade")); };
-  if (reduced) { apply(); return; }
-  img.classList.add("fade");
-  Promise.all([next.decode().catch(() => {}), new Promise((r) => setTimeout(r, 180))]).then(() => { if (id === swapId) apply(); });
+function prepareApp(theme, names) {
+  try {
+    const saved = JSON.parse(localStorage.getItem(SETTINGS) || "null");
+    const settings = saved || { state: { baseCurrency: "AZN", profile: { firstName: "", lastName: "", username: "", avatarUri: null, email: "", linkedAccount: null }, language: root.lang, accentColor: "#7C3AED" }, version: 3 };
+    settings.state.themeMode = theme;
+    localStorage.setItem(SETTINGS, JSON.stringify(settings));
+    localStorage.setItem(PREFS + "themeHint", theme);
+    if (saved || localStorage.getItem(DATA)) return;
+    localStorage.setItem(DATA, JSON.stringify({ state: sampleMonth(names), version: 4 }));
+    for (const [key, value] of Object.entries({ hasOnboarded: "true", onboardingStarted: "true", languageHint: root.lang, accentHint: "#7C3AED" })) localStorage.setItem(PREFS + key, value);
+  } catch {
+    // Storage is blocked: the app starts from its own first screen.
+  }
 }
 
-/* Product showcase: screens and the live app. Screens follow the system theme. */
-const darkScheme = matchMedia("(prefers-color-scheme: dark)");
-const themed = (src) => (darkScheme.matches ? src.replace("/light-", "/dark-") : src);
-const showcase = document.querySelector(".showcase");
-if (showcase) {
-  const tabs = [...showcase.querySelectorAll('[role="tab"]')];
-  const stage = document.getElementById("stage");
-  const device = showcase.querySelector(".stage .device");
-  const img = device.querySelector(".screen > img");
-  const frame = device.querySelector("iframe");
-  const note = showcase.querySelector(".screen-note");
-  const run = showcase.querySelector("[data-run]");
-  const back = showcase.querySelector("[data-back]");
-  const status = showcase.querySelector(".stage-status span");
+/* ---------- The three bars ---------- */
+const phone = $(".phone");
+if (phone) {
+  const screen = $(".screen", phone), frame = $("iframe", phone), under = $(".under");
+  const views = $$("[data-view]"), themes = $$("[data-theme-set]");
+  const lock = $("[data-lock]"), lockText = $("span", lock), live = $("[data-live]");
+  const state = { view: "home", theme: root.dataset.theme || (systemDark.matches ? "dark" : "light"), locked: false, live: false };
+  let turn = 0;
 
-  const stopLive = () => {
-    if (frame.hidden) return;
-    frame.hidden = true;
-    img.hidden = false;
-    applyScheme();
-    device.classList.remove("running", "night");
-    run.hidden = false;
-    back.hidden = true;
-    status.textContent = status.dataset.shots;
+  // The first picture comes from <picture>, so it is right before this runs.
+  const first = $("img", screen), start = first.cloneNode();
+  start.src = first.currentSrc || first.src;
+  $("picture", screen).replaceWith(start);
+
+  /** Show a screen: the new picture is ready before the old one fades off it. */
+  async function paint() {
+    const mine = ++turn;
+    const next = new Image(880, 1760);
+    next.src = `${phone.dataset.src}${state.theme}-${state.locked ? "lock" : state.view}.webp`;
+    next.alt = state.locked ? under.dataset.locked : $(`[data-view="${state.view}"]`).dataset.alt;
+    await next.decode().catch(() => {});
+    if (mine !== turn) return;
+    const old = $$("img", screen);
+    screen.prepend(next);
+    old.forEach((img) => img.classList.add("gone"));
+    setTimeout(() => old.forEach((img) => img.remove()), 300);
+    phone.classList.toggle("dark", state.theme === "dark");
+  }
+
+  function label() {
+    views.forEach((b) => b.setAttribute("aria-pressed", String(!state.live && !state.locked && b.dataset.view === state.view)));
+    themes.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.themeSet === state.theme)));
+    lock.setAttribute("aria-pressed", String(state.locked));
+    lock.disabled = state.live;
+    lockText.textContent = state.locked ? lockText.dataset.off : lockText.dataset.on;
+    live.textContent = state.live ? live.dataset.off : live.dataset.on;
+    under.textContent = state.live ? under.dataset.running : state.locked ? under.dataset.locked : under.dataset.shown;
+  }
+
+  function startApp() {
+    prepareApp(state.theme, JSON.parse(phone.dataset.names));
+    phone.classList.toggle("dark", state.theme === "dark");
+    frame.src = frame.dataset.src;
+  }
+
+  function setLive(on) {
+    state.live = on;
+    if (on) { state.locked = false; startApp(); }
+    frame.hidden = !on;
+    label();
+    if (!on) paint();
+  }
+  const toPhone = () => phone.scrollIntoView({ block: "center", behavior: calm.matches ? "auto" : "smooth" });
+  /** On a narrow page the controls sit below the phone: bring it back when most of it is out of view. */
+  const seePhone = () => {
+    const { top, bottom, height } = phone.getBoundingClientRect();
+    if (Math.min(bottom, innerHeight) - Math.max(top, 0) < height * 0.5) toPhone();
   };
-  const select = (tab, focus) => {
-    tabs.forEach((t) => { const on = t === tab; t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1; });
-    stage.setAttribute("aria-labelledby", tab.id);
-    stopLive();
-    swapImage(img, themed(tab.dataset.src), tab.dataset.alt);
-    note.textContent = tab.dataset.note;
-    if (focus) tab.focus();
-    if (matchMedia("(max-width: 899px)").matches) tab.scrollIntoView({ inline: "center", block: "nearest", behavior: reduced ? "auto" : "smooth" });
-  };
-  tabs.forEach((tab, i) => {
-    tab.addEventListener("click", () => select(tab));
-    tab.addEventListener("keydown", (e) => {
-      const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
-      if (!d) return;
-      e.preventDefault();
-      select(tabs[(i + d + tabs.length) % tabs.length], true);
+
+  views.forEach((b) => b.addEventListener("click", () => {
+    if (state.live) setLive(false);
+    Object.assign(state, { view: b.dataset.view, locked: false });
+    label();
+    paint();
+    seePhone();
+  }));
+  themes.forEach((b) => b.addEventListener("click", () => {
+    state.theme = b.dataset.themeSet;
+    root.dataset.theme = state.theme;
+    try { sessionStorage.setItem("theme", state.theme); } catch { /* storage is blocked: the choice lasts for this page */ }
+    label();
+    if (state.live) startApp(); else paint();
+  }));
+  lock.addEventListener("click", () => { state.locked = !state.locked; label(); paint(); seePhone(); });
+  live.addEventListener("click", () => { setLive(!state.live); if (state.live) toPhone(); });
+  $$("[data-live-link]").forEach((a) => a.addEventListener("click", (ev) => {
+    ev.preventDefault();
+    if (!state.live) setLive(true);
+    toPhone();
+  }));
+  systemDark.addEventListener("change", (m) => {
+    if (root.dataset.theme) return;
+    state.theme = m.matches ? "dark" : "light";
+    label();
+    if (!state.live) paint();
+  });
+
+  const fit = () => screen.style.setProperty("--fit", String(screen.clientWidth / 393));
+  new ResizeObserver(fit).observe(screen);
+  fit();
+  label();
+  phone.classList.toggle("dark", state.theme === "dark");
+  // A theme kept from another page of the site can differ from the system's.
+  if (root.dataset.theme) paint();
+}
+
+/* ---------- One month ----------
+   The balance and the calendar beside the days follow the day being read. */
+const now = $(".now");
+if (now) {
+  const when = $(".when", now), sum = $(".sum", now), cells = $$(".cal span", now), days = $$(".days > li");
+  const [group, comma] = { en: [",", "."], ru: ["\u00a0", ","] }[root.lang] || [".", ","];
+  const write = (minor) => { sum.textContent = "₼" + String(Math.floor(minor / 100)).replace(/\B(?=(\d{3})+$)/g, group) + comma + String(minor % 100).padStart(2, "0"); };
+  let shown = Number(days.at(-1).dataset.sum), current = null, run = 0;
+
+  function count(to) {
+    cancelAnimationFrame(run);
+    const from = shown, began = performance.now();
+    if (calm.matches || from === to) { shown = to; write(to); return; }
+    const step = (at) => {
+      const k = Math.min(1, Math.max(0, (at - began) / 420));
+      shown = Math.round(from + (to - from) * (1 - (1 - k) ** 3));
+      write(shown);
+      if (k < 1) run = requestAnimationFrame(step);
+    };
+    run = requestAnimationFrame(step);
+  }
+
+  function follow() {
+    const line = innerHeight * 0.45;
+    const day = days.filter((li) => li.getBoundingClientRect().top < line).at(-1) || days[0];
+    if (day === current) return;
+    current = day;
+    const d = Number(day.dataset.day);
+    when.textContent = day.dataset.label;
+    cells.forEach((c) => {
+      c.classList.toggle("today", Number(c.dataset.d) === d);
+      c.classList.toggle("past", Number(c.dataset.d) < d);
     });
-  });
-  run.addEventListener("click", () => {
-    if (!frame.getAttribute("src")) frame.src = frame.dataset.src;
-    frame.hidden = false;
-    img.hidden = true;
-    device.classList.add("running", "night");
-    run.hidden = true;
-    back.hidden = false;
-    status.textContent = status.dataset.live;
-    frame.focus();
-  });
-  back.addEventListener("click", () => { stopLive(); run.focus(); });
-  const applyScheme = () => {
-    device.classList.toggle("dark-shot", darkScheme.matches);
-    const cur = tabs.find((t) => t.getAttribute("aria-selected") === "true");
-    if (cur && frame.hidden) { img.src = themed(cur.dataset.src); }
+    count(Number(day.dataset.sum));
+  }
+  let queued = false;
+  const queue = () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => { queued = false; follow(); });
   };
-  onMedia(darkScheme, applyScheme);
-  applyScheme();
+  addEventListener("scroll", queue, { passive: true });
+  addEventListener("resize", queue);
+  follow();
 }
-
-/* Light and dark: drag the divider. */
-document.querySelectorAll(".compare").forEach((cmp) => {
-  const screen = cmp.querySelector(".screen");
-  const range = cmp.querySelector('input[type="range"]');
-  const set = () => screen.style.setProperty("--pos", `${range.value}%`);
-  range.addEventListener("input", set);
-  set();
-});

@@ -3,352 +3,288 @@
   "name": "Türkçe",
   "short": "TR",
   "meta": {
-    "title": "Cashelock — Android için gizliliğe önem veren kişisel finans",
-    "desc": "Harcamalarınızı, bütçelerinizi ve birikimlerinizi Android telefonunuzda takip edin. Hesap yok, reklam yok. Finansal kayıtlarınız cihazınızda şifreli olarak kalır.",
-    "og_locale": "tr_TR"
+    "title": "Cashelock: paranızın hesabı kendi telefonunuzda",
+    "desc": "Android için gelir ve gider defteri. Hesap yok, reklam yok, yazdıklarınız telefonunuzda şifreli kalır."
   },
   "skip": "İçeriğe geç",
   "nav": {
-    "main": "Ana menü",
-    "features": "Özellikler",
-    "privacy": "Gizlilik",
-    "how": "Nasıl çalışır",
-    "faq": "SSS",
-    "cta": "Cashelock'u deneyin",
-    "menu": "Menü",
-    "lang": "Dil"
+    "label": "Ana menü",
+    "links": [
+      [
+        "month",
+        "Bir ay"
+      ],
+      [
+        "device",
+        "Gizlilik"
+      ],
+      [
+        "control",
+        "Kontrol"
+      ],
+      [
+        "faq",
+        "Sorular"
+      ]
+    ],
+    "cta": "Uygulamayı dene"
   },
   "hero": {
-    "sub": "Finansal kayıtlarınızı kendi cihazınızda tutan bir kişisel finans uygulaması. Hesap açmadan harcamalarınızı takip edin, bütçelerinizi yönetin ve paranızın nereye gittiğini görün.",
-    "cta1": "Uygulamayı keşfedin",
-    "cta2": "Nasıl çalıştığını görün",
-    "facts": [
-      "Hesap gerekmez",
-      "Reklamsız",
-      "Çevrimdışı çalışır"
-    ],
-    "release": "Android için. Yakında Google Play'de.",
-    "boundary": "Bu cihazda",
-    "boundary_foot": "Şifreli",
-    "alt": "Cashelock ana ekranı: toplam bakiye, cüzdanlar ve kategorilere göre harcamalar"
-  },
-  "privacy": {
-    "h": "Finansal hayatınız yalnızca size ait.",
-    "lead": "Cashelock'a kaydettiğiniz her şey telefonunuzda kalır. Uygulamanın internetten aldığı tek şey herkese açık döviz kuru verisidir. Bu isteklerde finansal kayıt bulunmaz; her internet isteği gibi, kur sunucusuna IP adresinizi gösterir.",
-    "switch_label": "Hangi verinin yolunu izleyeceğinizi seçin",
-    "switch_records": "Kayıtlarınızın yolu",
-    "switch_rates": "Döviz kurlarının yolu",
-    "cap_records": "Bir işlem girersiniz. Uygulama onu şifreler ve bu telefondaki depolamaya yazar. Uygulama kayıtlarınızı hiçbir sunucuya göndermez.",
-    "cap_rates": "Uygulama resmî kurları Azerbaycan Merkez Bankası'ndan, bülten yayımlanmayan günlerde ise herkese açık yedek bir kaynaktan alır. İçeri herkese açık veri gelir; kayıtlarınız olduğu yerde kalır.",
-    "you": "Siz",
-    "you_sub": "Gelir, gider ve bütçe girersiniz",
-    "app": "Cashelock uygulaması",
-    "app_sub": "Tamamen telefonda çalışır",
-    "store": "Şifreli depolama",
-    "store_sub": "Anahtar Android Keystore ile korunur",
-    "rates": "Döviz kurları",
-    "rates_sub": "Cihaz dışında, herkese açık veri",
-    "rates_in": "Yalnızca alınır. Kayıtlarınız asla gönderilmez.",
-    "legend_records": "Finansal kayıtlarınız: cihazda kalır",
-    "legend_rates": "Döviz kurları: herkese açık veri, indirilir",
-    "points": [
+    "lead": "Gelirinizi, giderinizi ve bütçenizi yazdığınız bir Android™ uygulaması. Hesap açmazsınız, yazdıklarınız telefonunuzda şifreli kalır.",
+    "live": "Uygulamayı burada çalıştır",
+    "live_stop": "Uygulamayı durdur",
+    "status": "Yakında Google Play'de.",
+    "ask_view": "Telefonda ne görünsün?",
+    "views": [
       [
-        "Hesap yok",
-        "Kayıt, e-posta ya da telefon numarası istenmez. Uygulamayı açın ve başlayın."
+        "Bakiye",
+        "Toplam bakiye, cüzdanlar ve bu ayın giderleri"
       ],
       [
-        "Reklam ve izleyici yok",
-        "Reklam ağı, analitik ya da çökme raporlama eklenmemiştir."
-      ],
-      [
-        "Cashelock sunucusu yok",
-        "Kayıtlarınız bize senkronize edilmez. Senkronize edilecek bir yer yok."
-      ],
-      [
-        "Cihazda şifreleme",
-        "Depolama, telefonunuzda oluşturulan ve Android Keystore ile korunan bir anahtarla şifrelenir."
-      ],
-      [
-        "Çevrimdışı çalışır",
-        "Her şey bağlantı olmadan çalışır. Dönüşümler uygulamanın en son indirdiği kurlarla, ilk indirmeden önce ise uygulamaya gömülü kurlarla yapılır."
-      ],
-      [
-        "Bulut yedeğine girmez",
-        "Uygulama verileri için Android'in otomatik bulut yedeklemesi kapalıdır."
-      ]
-    ]
-  },
-  "features": {
-    "h": "Paranızın ihtiyacı olan her şey, fazlası değil.",
-    "lead": "Cüzdanlar, bütçeler, hedefler, borçlar ve analizler; gerçekten nasıl harcıyorsanız ona göre kurulmuş sakin bir uygulamada.",
-    "s1": {
-      "tag": "Cüzdanlar ve para birimleri",
-      "h": "Her cüzdan. Her para birimi.",
-      "body": "Nakit, kartlar, birikim ve kredi kartları yan yana, her biri kendi para biriminde. Uygulamayı açtığınızda ilk gördüğünüz şey toplam bakiyeniz ve bu ayın geliri ile gideri.",
-      "ticks": [
-        [
-          "Birden fazla cüzdan",
-          "Nakit, banka kartı, birikim ve kredi kartı"
-        ],
-        [
-          "Her cüzdana bir para birimi",
-          "Manat, dolar, avro, sterlin, lira veya ruble"
-        ],
-        [
-          "Bu ay tek bakışta",
-          "Gelir ve gider, bakiyenin hemen altında"
-        ]
-      ],
-      "alt": "Toplam bakiye, iki cüzdan ve harcama dağılımını gösteren ana ekran"
-    },
-    "s2": {
-      "tag": "Gelir ve giderler",
-      "h": "Saniyeler içinde kaydedin.",
-      "body": "Tutar, cüzdan, kategori, tamam. Ya da kamerayı fişe tutun: tutar, mağaza ve tarih telefonun kendisinde okunur, fotoğraf hiçbir yere yüklenmez.",
-      "ticks": [
-        [
-          "Gider, gelir ve transfer",
-          "On gider ve beş gelir kategorisi"
-        ],
-        [
-          "Fiş tarama",
-          "Metin tanıma cihazda çalışır"
-        ],
-        [
-          "Virgüllü tutarlar",
-          "Klavyeniz nasıl yazıyorsa 7,25 yazın"
-        ]
-      ],
-      "callout_t": "Cihazda tarama",
-      "callout_s": "Fişin fotoğrafı telefonunuzda kalır.",
-      "alt": "Tutar, cüzdan ve kategoriyle işlem ekleme ekranı"
-    },
-    "s3": {
-      "tag": "Planlama",
-      "h": "Harcamadan önce planlayın.",
-      "body": "Limit belirleyin, para biriktirin ve borçlarınızı takip edin; hepsi tek yerden.",
-      "list": [
-        [
-          "Bütçeler",
-          "Haftalık, aylık ya da yıllık; limite yaklaşınca uyarı gelir."
-        ],
-        [
-          "Birikim hedefleri",
-          "Bir hedef koyun ve ilerlemeyi izleyin."
-        ],
-        [
-          "Borçlar",
-          "Kime borçlusunuz, kim size borçlu ve ne kadar kaldı."
-        ],
-        [
-          "Abonelikler",
-          "Düzenli ödemeler, vadesi geldikten sonra uygulamayı ilk açtığınızda kaydedilir."
-        ]
-      ],
-      "alt": "Üç kategori bütçesi ve her birinde kalan tutarı gösteren bütçeler ekranı"
-    },
-    "pair": {
-      "tag": "Analiz ve takvim",
-      "h": "Paranın nereye gittiğini görün.",
-      "a": [
-        "Analiz",
-        "Hafta, ay, çeyrek ya da yıl bazında kategori dağılımı ve harcama eğilimi."
-      ],
-      "b": [
-        "Takvim",
-        "Her günün harcaması takvimde, tüm geçmiş bir dokunuş uzakta."
-      ]
-    },
-    "s5": {
-      "tag": "Koruma ve konfor",
-      "h": "Kilitli ve göze rahat.",
-      "body": "Uygulamayı 6 haneli PIN ile kilitleyin, isterseniz parmak iziniz ya da yüzünüzle açın. Açık ya da koyu temayı seçin veya telefonunuza bırakın.",
-      "ticks": [
-        [
-          "PIN ve biyometrik kilit",
-          "Uygulama açılırken istenir"
-        ],
-        [
-          "Açık ve koyu tema",
-          "Sistemi izler ya da siz seçersiniz"
-        ]
-      ],
-      "hint": "Açık ve koyu temayı karşılaştırmak için ayırıcıyı sürükleyin.",
-      "light": "Açık temada ana ekran",
-      "dark": "Koyu temada ana ekran",
-      "slider": "Açık ve koyu temayı karşılaştır"
-    }
-  },
-  "show": {
-    "h": "Uygulamayı keşfedin.",
-    "lead": "Ana ekranlarda gezinin ya da gerçek Cashelock'u doğrudan tarayıcınızda çalıştırın.",
-    "tabs_label": "Uygulama ekranları",
-    "tabs": [
-      [
-        "Ana sayfa",
-        "Toplam bakiye, cüzdanlar ve bu ayın harcamaları."
+        "Gider yazma",
+        "Kayıt formu: tutar, cüzdan ve kategori"
       ],
       [
         "Bütçeler",
-        "Bütçeler, birikim hedefleri, borçlar ve abonelikler tek sekmede."
-      ],
-      [
-        "Takvim",
-        "Günlük harcamalar ve tüm işlemlerin listesi."
+        "Dört kategorinin bütçesi ve kalan tutarlar"
       ],
       [
         "Analiz",
-        "Paranın kategorilere göre ve zaman içinde nereye gittiği."
+        "Bu ayın giderleri, kategorilere göre"
       ],
       [
-        "İşlem ekle",
-        "Tutar, cüzdan ve kategori ya da fiş tarama."
-      ],
-      [
-        "Ayarlar",
-        "Dil, para birimi, tema, kilit, yedekleme ve geri yükleme."
+        "Takvim",
+        "Aralık ayı, harcama olan günler renkli"
       ]
     ],
-    "run": "Canlı uygulamayı çalıştır",
-    "back": "Ekran görüntülerine dön",
-    "full": "Tam ekran aç",
-    "frame_title": "Tarayıcıda çalışan Cashelock",
-    "status_shots": "Android uygulamasından ekran görüntüleri",
-    "status_live": "Canlı uygulama, tarayıcınızda çalışıyor",
-    "note": "Tarayıcı sürümü bir demodur: kayıtları yalnızca bu tarayıcıda kalır ve şifrelenmez, yaklaşık 2,2 MB indirir. Şifreleme, biyometrik kilit ve fiş tarama Android uygulamasında çalışır."
+    "frame": "Tarayıcıda çalışan Cashelock",
+    "shown": "Uygulamanın kendi ekranı",
+    "running": "Uygulama çalışıyor, dokunun",
+    "locked": "Kilitli, PIN kodu istiyor",
+    "ask_theme": "Görünüm",
+    "light": "Açık",
+    "dark": "Koyu",
+    "ask_lang": "Dil",
+    "lock": "Telefonu kilitle",
+    "unlock": "Kilidi aç",
+    "free": [
+      "Hesap yok.",
+      "Reklam yok.",
+      "İnternetsiz çalışır."
+    ],
+    "names": [
+      "Banka kartı",
+      "Nakit",
+      "Seyahat",
+      "Maaş",
+      "Müzik",
+      "Laptop",
+      "Elvin",
+      "Kitap"
+    ]
   },
-  "how": {
-    "h": "Net bir tabloya üç adım.",
-    "lead": "Banka bağlantısı yok, hesap yok. Yalnızca siz ve rakamlarınız.",
-    "steps": [
+  "only": {
+    "h": "Uygulama internetten yalnızca kuru sorar.",
+    "lead": "Yazdıklarınız telefonda kalır. Dışa aktarma ya da yedek dosyası oluşturursanız nereye göndereceğinizi siz seçersiniz.",
+    "in_label": "Telefonda, şifreli",
+    "words": "Tutarlar. Cüzdanlar. Kategoriler. Bütçeler. Hedefler. Borçlar. Abonelikler. Notlar.",
+    "out_h": "Çıkan istek, olduğu gibi",
+    "out": [
+      "Azerbaycan Merkez Bankası'nın kur tablosu. İçinde yalnızca günün tarihi var. Başarılı bir indirmeden sonra uygulama 24 saat yeniden sormaz.",
+      "Açtığınız her site gibi banka da IP adresinizi görür. Bülten çıkmayan günlerde tablo open.er-api.com adresinden gelir."
+    ],
+    "facts": [
       [
-        "Cüzdanlarınızı oluşturun",
-        "Nakit, kart ve birikimleri ekleyin; her birinin kendi para birimi ve açılış bakiyesi olsun."
+        "Anahtar telefonda kalır",
+        "Şifreleme anahtarını telefon kendisi oluşturur ve Android Keystore ile korur."
       ],
       [
-        "Gelir ve giderleri kaydedin",
-        "Her işlemi birkaç dokunuşla kaydedin ya da fişi tarayın."
+        "Google yedeği kapalı",
+        "Android bu uygulamanın verilerini buluta kopyalamaz."
       ],
       [
-        "Paranızı anlayın ve yönetin",
-        "Bütçeler, analizler ve takvim paranın nereye gittiğini gösterir; nereye gitmesi gerektiğine siz karar verirsiniz."
+        "Sunucumuz yok",
+        "Kayıtlarınızı göremeyiz, çünkü bize hiç ulaşmaz."
+      ]
+    ]
+  },
+  "month": {
+    "h": "Cashelock ile bir ay.",
+    "lead": "Aralık ayını gün gün gezin. Bakiye her kayıtla değişir, telefondaki rakam da budur.",
+    "date": "{} Aralık",
+    "total": "Toplam bakiye",
+    "days": [
+      [
+        "Maaş yattı",
+        "Cüzdanı seçip tutarı yazarsınız. Nakit, kart ve birikim ayrı cüzdanlardır, her birinin kendi para birimi vardır.",
+        "Üç cüzdan: Banka kartı 2.490 manat, Nakit 120 manat, Seyahat 0 dolar"
+      ],
+      [
+        "Marketten çıkarken fişi çektiniz",
+        "Tutarı, mağazayı ve tarihi telefon kendisi okur. Kontrol edip onaylarsınız. Fotoğraf saklanmaz, hiçbir yere gitmez.",
+        "Fişten okunan alanlar: 48,30 manat, Market, 5 Aralık"
+      ],
+      [
+        "Seyahat için dolar ayırdınız",
+        "Transfer iki tutarı da yazar: çıkanı ve geleni. Kur yarın değişse de eski kayıtlar değişmez.",
+        "Banka kartından 170,11 manat çıktı, Seyahat cüzdanına 100 dolar geldi"
+      ],
+      [
+        "Abonelik kendi yazıldı",
+        "Ödeme gününü bir kez belirlersiniz. O günden sonra uygulamayı ilk açtığınızda gider deftere işlenir.",
+        "Müzik aboneliği, 9,90 manat gider"
+      ],
+      [
+        "Elvin'e kitap parası verdiniz",
+        "Kim size, siz kime borçlusunuz, ne kadar kaldı ve ne zamana kadar: hepsi tek listede.",
+        "Elvin size 50 manat borçlu"
+      ],
+      [
+        "Laptop için biriktiriyorsunuz",
+        "Hedefe bir tutar ve bir tarih verirsiniz. Ayırdığınız para toplam bakiyede ayrıca gösterilir.",
+        "Laptop hedefi: 1.800 manatın 650'si birikti"
+      ],
+      [
+        "Yemek bütçesi bitmek üzere",
+        "Bütçe yüzde 85'e ulaşınca telefon haber verir. Limit haftalık, aylık ya da yıllık olabilir.",
+        "Yemek bütçesi: 250 manatın 215'i harcandı, 35 kaldı"
+      ],
+      [
+        "Para nereye gitti",
+        "Kategoriler hafta, ay, çeyrek ve yıl olarak toplanır. Takvimde çok harcadığınız günler daha koyudur.",
+        "Aralık giderleri: Yemek 215, Faturalar 62, Ulaşım 26, Eğlence 9,90 manat"
       ]
     ],
-    "w_cash": "Nakit",
-    "tx_income": "Maaş",
-    "tx_food": "Market",
-    "budget": "Yemek bütçesi",
-    "left": "Bu ay kalan",
-    "bank": "Banka kartı"
-  },
-  "cur": {
-    "h": "Birçok para birimi. Yuvarlama kayması yok.",
-    "lead": "Her cüzdanı gerçekte tuttuğu para biriminde yönetin.",
-    "body": "Başka bir para biriminde alışveriş kaydettiğinizde Cashelock onu bir kez, kayıt anında, Azerbaycan Merkez Bankası'nın resmî kuruyla, bülten yayımlanmayan günlerde ise yedek kaynağın kuruyla çevirir. Tutarlar tam kuruş olarak saklanır; böylece yuvarlama hataları birikmez ve sonradan değişen kur geçmiş bakiyeyi değiştirmez.",
-    "src1": "Resmî kur: Azerbaycan Merkez Bankası",
-    "src2": "Yedek kaynak: open.er-api.com",
-    "wallets_label": "Üç para biriminde örnek cüzdanlar",
-    "w": [
-      [
-        "Banka kartı",
-        "Banka kartı, manat"
-      ],
-      [
-        "Birikim",
-        "ABD doları"
-      ],
-      [
-        "Nakit",
-        "Avro"
+    "frag": {
+      "bank": "Banka",
+      "card": "Banka kartı",
+      "cash_kind": "Nakit",
+      "cash": "Nakit",
+      "savings": "Birikim",
+      "trip": "Seyahat",
+      "amount": "Tutar",
+      "shop": "Mağaza",
+      "market": "Market",
+      "date": "Tarih",
+      "d5": "5 Aralık 2026",
+      "music": "Müzik",
+      "sub_day": "Her ayın 14'ü",
+      "friend": "Elvin",
+      "owes": "Size borçlu, 15 Ocak'a kadar",
+      "laptop": "Laptop",
+      "food": "Yemek",
+      "left": "Kalan",
+      "cats": [
+        "Yemek",
+        "Faturalar",
+        "Ulaşım",
+        "Eğlence"
       ]
-    ],
-    "from": "Nereden",
-    "to": "Nereye",
-    "at_rate": "günün kuruyla çevrilir",
-    "transfer_note": "Para birimleri arasındaki transfer iki tarafı da kaydeder: bir cüzdandan çıkanı ve diğerine gireni."
+    }
   },
-  "sec": {
-    "h": "Verileriniz nasıl korunur.",
-    "lead": "Uygulamanın neyi, nerede sakladığına ve neyi gönderdiğine dair sade yanıtlar.",
+  "control": {
+    "h": "Kilit de yedek de sizin elinizde.",
     "rows": [
       [
-        "Kayıtlar nerede durur",
-        "Telefonunuzda, uygulamanın özel depolama alanında, şifreli olarak."
+        "Kilit",
+        "Altı haneli PIN kodu, isterseniz parmak izi. Beş yanlış PIN'den sonra uygulama bekletir."
       ],
       [
-        "Şifreleme anahtarı",
-        "İlk açılışta rastgele bir anahtar oluşturulur ve bu cihaza bağlı olarak Android Keystore'da tutulur."
+        "Yedek",
+        "Bütün defter tek dosyada, seçtiğiniz parolayla şifrelenir. Yeni telefonda aynı parolayla açılır. Parolayı kaybederseniz dosyayı biz de açamayız."
       ],
       [
-        "Yedekleme ve geri yükleme",
-        "Seçtiğiniz bir parola ile mühürlenmiş bir yedek dosyası dışa aktarın (<code>AES-256-GCM</code>, anahtar <code>PBKDF2-SHA256</code> ile türetilir). Aynı parolayla herhangi bir telefonda geri yükleyin."
+        "Dışa aktarma",
+        "İşlemler CSV tablosu olarak çıkar. Bu dosya şifrelenmez, nereye gideceğini siz seçersiniz."
       ],
       [
-        "Ağ erişimi",
-        "<span class=\"g\">Bu sürümde yalnızca döviz kurları</span>: cbar.az, yedek olarak open.er-api.com. İsteklerde finansal kayıt bulunmaz."
+        "Görünüm",
+        "Açık, koyu ya da telefonun kendi modu. Uygulama dört dilde."
       ],
       [
-        "Bulut yedeği",
-        "Uygulama verileri için kapalıdır; kayıtlarınız Google sunucularına kopyalanmaz."
-      ],
-      [
-        "Uygulama kilidi",
-        "Uygulama açılırken 6 haneli PIN. İsterseniz parmak izi ya da yüz ile açılır."
+        "Silme",
+        "Yanlışlıkla sildiğiniz kaydı hemen geri alırsınız. Her şeyi silmek için uygulamayı kaldırın, bizde kopyası yok."
       ]
     ]
   },
   "faq": {
-    "h": "Sorular ve yanıtlar.",
-    "lead": "Cashelock'un nasıl çalıştığına dair kısa ve dürüst yanıtlar.",
+    "h": "Sorular",
     "items": [
       [
-        "Kayıt olmak gerekiyor mu?",
-        "Hayır. Hesap yoktur ve uygulama hiçbir zaman e-posta ya da telefon numarası istemez."
+        "Kayıt olmam gerekiyor mu?",
+        "Hayır. Hesap yok, e-posta ya da telefon numarası sorulmaz."
       ],
       [
-        "Finansal verilerim nerede saklanıyor?",
-        "Yalnızca telefonunuzda, şifreli depolamada. Anahtar Android Keystore ile korunur. Uygulama kayıtlarınızı hiçbir sunucuya göndermez."
+        "Bankama bağlanıyor mu?",
+        "Hayır. Gideri kendiniz yazarsınız ya da fişi çekersiniz. Uygulama banka girişinizi hiçbir zaman istemez."
       ],
       [
-        "Uygulama çevrimdışı çalışıyor mu?",
-        "Evet. Her şey bağlantı olmadan çalışır. Uygulama internete yalnızca kurları yenilemek için bağlanır. Bağlantı yoksa en son indirdiği kurları, ilk indirmeden önce ise güncel olmayabilecek gömülü kurları kullanır."
+        "İnternetsiz çalışır mı?",
+        "Evet. İnternet yalnızca kurları yenilemek için gerekir. Bağlantı yoksa son indirilen kurlar kullanılır."
       ],
       [
-        "Banka hesaplarıma bağlanıyor mu?",
-        "Hayır. İşlemleri kendiniz girersiniz ya da fişi tararsınız. Cashelock asla banka giriş bilgisi istemez."
+        "Hangi para birimleri var?",
+        "Manat, ABD doları, euro, sterlin, Türk lirası ve Rus rublesi. Her cüzdanın tek para birimi olur."
       ],
       [
-        "Yedekleme ve geri yükleme nasıl çalışıyor?",
-        "Ayarlar'dan, seçtiğiniz bir parolayla korunan yedek dosyasını dışa aktarın. Dosyayı istediğiniz yerde saklayın, sonra aynı parolayla aynı ya da yeni bir telefonda geri yükleyin. Parola olmadan dosya açılamaz."
+        "Telefon değiştirirsem ne olur?",
+        "Ayarlarda bir yedek dosyası oluşturun, yeni telefonda aynı parolayla açın. Otomatik bulut yedeği yok, bu yüzden dosyayı kendiniz saklayın."
       ],
       [
-        "Verilerim şifreleniyor mu?",
-        "Evet. Telefondaki depolama Android Keystore'daki bir anahtarla, yedek dosyaları ise sizin parolanızla şifrelenir."
+        "Ücretli mi?",
+        "1.0 sürümünde satılan bir şey yok: ne abonelik ne uygulama içi satın alma."
       ],
       [
-        "Birden fazla para birimini destekliyor mu?",
-        "Evet: manat, ABD doları, avro, İngiliz sterlini, Türk lirası ve Rus rublesi. Her cüzdanın kendi para birimi vardır, dönüşümler Azerbaycan Merkez Bankası'nın kuruyla, bülten olmayan günlerde ise yedek kaynakla yapılır ve para birimleri arası transferler iki tutarı da kaydeder."
+        "iPhone sürümü var mı?",
+        "Henüz yok. İlk sürüm yalnızca Android için."
       ],
       [
-        "iOS sürümü var mı?",
-        "Henüz yok. İlk sürüm Android için."
-      ],
-      [
-        "Google Play'de ne zaman olacak?",
-        "Yakında. Henüz bir çıkış tarihi yok. Uygulama mağazada yayınlandığında bu sayfa ona bağlantı verecek; o zamana kadar uygulamayı tarayıcınızda deneyebilirsiniz."
+        "Bu sayfadaki uygulama gerçek mi?",
+        "Evet, aynı kod. Yazdıklarınız yalnızca bu tarayıcıda kalır ama burada şifrelenmez. Parmak izi ve fiş tarayıcı yalnızca Android'de çalışır."
       ]
     ]
   },
-  "final": {
-    "h": "Paranızın kontrolünü elinize alın.",
-    "lead": "Temelinde gizlilik var, kullanımı sade ve tamamen size ait. Android sürümü yoldayken uygulamanın tamamını tarayıcınızda deneyin.",
-    "cta": "Tarayıcıda deneyin",
-    "status": "Google Play: yakında"
+  "end": {
+    "h": "Yakında Google Play'de.",
+    "lead": "Tarih henüz belli değil. Uygulama mağazaya çıkınca bağlantı burada olacak. O zamana kadar bu sayfada kullanın."
   },
   "footer": {
-    "product": "Ürün",
-    "legal": "Güven",
-    "privacy_policy": "Gizlilik politikası (İngilizce)",
-    "security": "Güvenlik"
+    "support": "Destek",
+    "privacy": "Gizlilik politikası (EN)",
+    "legal": "Google Play ve Android, Google LLC'nin ticari markalarıdır. © 2026 Cashelock"
+  },
+  "support": {
+    "title": "Cashelock: destek",
+    "desc": "Cashelock hakkında bize nasıl ulaşacağınız; PIN, yedek ve verilerin silinmesiyle ilgili yanıtlar.",
+    "h": "Destek",
+    "lead": "Sorularınızı, bulduğunuz hataları ve önerilerinizi bu adrese yazın.",
+    "note": "Tutar ve isim yazmanıza gerek yok. Telefon modeli, Android sürümü ve ne yaptığınız yeterli.",
+    "h2": "En çok gerekenler",
+    "items": [
+      [
+        "PIN kodumu unuttum",
+        "PIN kodu sıfırlanamaz, onu kilit yapan da budur. Parmak izi açıksa onunla girin. Değilse uygulamayı kaldırıp yeniden kurun ve yedek dosyanızdan geri yükleyin. Yedek yoksa kayıtlar geri gelmez."
+      ],
+      [
+        "Yedek parolamı unuttum",
+        "Dosya o parolayla şifrelidir ve onsuz açılmaz. Uygulama hâlâ telefonunuzdaysa yeni parolayla yeni bir yedek oluşturun."
+      ],
+      [
+        "Yeni telefona geçiyorum",
+        "Eski telefonda Ayarlar, Yedekleme ve Geri Yükleme bölümünden dosyayı kaydedin. Yeni telefonda uygulamayı kurun, aynı bölümden dosyayı seçip parolayı yazın."
+      ],
+      [
+        "Verilerimi silmek istiyorum",
+        "Tek tek kayıtları uygulamadan silin. Her şeyi silmek için uygulamayı kaldırın ya da Android Ayarları, Uygulamalar, Cashelock, Depolama, Verileri temizle yolunu izleyin. Bizde kopya yok, bu yüzden bize başvurmanız gerekmez."
+      ],
+      [
+        "Fiş yanlış okundu",
+        "Solgun ya da buruşuk fişlerde olur. Tutarı formda düzeltin: siz onaylamadan hiçbir şey kaydedilmez."
+      ],
+      [
+        "Kur eski görünüyor",
+        "Uygulama kurları günde bir kez yeniler. Bağlantı yokken son indirilenleri kullanır, bağlantı gelince yeniler."
+      ]
+    ]
   }
 }
