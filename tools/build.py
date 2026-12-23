@@ -49,7 +49,7 @@ def phone(t, r):
     src = f'{r}assets/screens/{t["lang"]}/'
     return (f'<div class="phone" data-src="{src}" data-names="{e(json.dumps(t["hero"]["names"], ensure_ascii=False))}"><div class="glass">'
             f'<div class="leave"><button type="button" data-leave>{BACK}{e(t["hero"]["back"])}</button><span role="status" data-opening="{e(t["hero"]["opening"])}" data-ready="{e(t["hero"]["sample"])}" data-failed="{e(t["hero"]["failed"])}"></span></div>{STATUS_BAR}<span class="cam" aria-hidden="true"></span>'
-            f'<div class="screen"><picture><source srcset="{BLANK}" media="(max-width: 699px)"><source srcset="{src}dark-home.webp" media="(prefers-color-scheme: dark)">'
+            f'<div class="screen"><picture><source srcset="{BLANK}" media="(max-width: 699px), (max-width: 1099px) and (max-height: 480px)"><source srcset="{src}dark-home.webp" media="(prefers-color-scheme: dark)">'
             f'<img src="{src}light-home.webp" alt="{e(t["hero"]["views"][0][1])}" width="880" height="1760" fetchpriority="high"></picture>'
             f'<iframe title="{e(t["hero"]["frame"])}" data-src="{r}app/" hidden></iframe><p class="fail">{e(t["hero"]["failed_help"])}</p></div></div></div>')
 

@@ -256,7 +256,7 @@ h3 { font: 600 21px/1.3 var(--text); letter-spacing: -0.01em; text-wrap: balance
 @media (max-width: 359px) { .nav .wrap { gap: 10px; } .nav .brand { font-size: 18px; } .nav .btn { padding-inline: 11px; font-size: 15px; } }
 
 /* Tablets: the phrases and the phone side by side, the two sets of controls under them. */
-@media (min-width: 700px) and (max-width: 1099px) {
+@media (min-width: 700px) and (max-width: 1099px) and (min-height: 481px) {
   .chart { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); grid-template-rows: auto auto auto 1fr auto; padding-top: 28px; }
   .phrase { grid-column: 1; font-size: min(14.6vw, 150px); }
   .intro { grid-area: 4 / 1; margin: 28px 24px 40px 0; }
@@ -268,9 +268,10 @@ h3 { font: 600 21px/1.3 var(--text); letter-spacing: -0.01em; text-wrap: balance
   .views { flex-direction: column; margin: 0; padding: 0 32px 0 0; overflow: visible; }
 }
 
-/* On a phone the visitor's own phone is the frame: no picture of one. The logo's
-   three bars lie on their side, each with a promise, and the app opens over the page. */
-@media (max-width: 699px) {
+/* On a phone, upright or on its side, the visitor's own phone is the frame: no picture
+   of one. The logo's three bars lie on their side, each with a promise, and the app
+   opens over the page. assets/site.js and tools/build.py use the same condition. */
+@media (max-width: 699px), (max-width: 1099px) and (max-height: 480px) {
   .money .bar, .stage > i, .under, .controls .lock, .controls > div:has([data-theme-set]) { display: none; }
   .stage { display: contents; }
   .phone:not(.full) { display: none; }
@@ -286,10 +287,20 @@ h3 { font: 600 21px/1.3 var(--text); letter-spacing: -0.01em; text-wrap: balance
   .controls .ask { margin: 0; }
   .controls .pick { flex: 0 1 260px; background: var(--line); }
   .controls .pick [aria-current="true"] { background: var(--ink); color: var(--paper); }
-
-  /* One button at a time: the header's comes when the page's own has gone. */
+}
+/* One button at a time: the header's comes when the page's own has gone. */
+@media (max-width: 699px), (max-width: 899px) and (max-height: 480px) {
   .nav .btn { transition: opacity 160ms ease, visibility 160ms; }
   .nav .btn.spare { opacity: 0; visibility: hidden; }
+}
+/* On its side: the phrases on the left, what the app is and the button on the right. */
+@media (min-width: 560px) and (max-width: 1099px) and (max-height: 480px) {
+  .chart { display: grid; grid-template-columns: max-content minmax(0, 1fr); align-content: start; column-gap: 40px; padding-top: 12px; }
+  .phrase { grid-column: 1; font-size: min(13.4vw, 27svh); }
+  .intro { grid-area: 1 / 2 / span 3 / auto; align-self: center; margin: 0; }
+  .intro .lead { font-size: 17px; line-height: 1.4; }
+  .control .bar { grid-column: 1 / -1; }
+  .free { font-size: clamp(40px, 8vw, 72px); }
 }
 /* The app over the page. Not only at phone width: a phone turned on its side is wider. */
 .stage .phone.full { position: fixed; inset: 0; z-index: 60; width: auto; padding: 0; border-radius: 0; box-shadow: none; }
@@ -437,7 +448,7 @@ h3 { font: 600 21px/1.3 var(--text); letter-spacing: -0.01em; text-wrap: balance
   @keyframes grow { from { transform: translateY(102%); } }
 }
 @media (max-width: 1099px) { .js .chart .bar { animation: none; } }
-@media (max-width: 699px) and (prefers-reduced-motion: no-preference) {
+@media (max-width: 699px) and (prefers-reduced-motion: no-preference), (max-width: 1099px) and (max-height: 480px) and (prefers-reduced-motion: no-preference) {
   .js .free span { animation: reach 700ms var(--ease) backwards; }
   .js .free span:nth-child(2) { animation-delay: 80ms; }
   .js .free span:nth-child(3) { animation-delay: 160ms; }

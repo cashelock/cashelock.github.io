@@ -117,7 +117,7 @@ if (phone) {
   const screen = $(".screen", phone), frame = $("iframe", phone), under = $(".under"), note = $(".leave [role=status]", phone);
   const views = $$("[data-view]"), lock = $("[data-lock]"), lockText = $("span", lock), live = $("[data-live]"), leave = $("[data-leave]");
   // A small screen shows no phone: the visitor's own is the frame, and the app opens over the page.
-  const small = matchMedia("(max-width: 699px)");
+  const small = matchMedia("(max-width: 699px), (max-width: 1099px) and (max-height: 480px)");
   /** app: "" while it is not running, then "opening", "ready" or "failed". own: the theme picked inside it. */
   const state = { view: "home", locked: false, app: "", own: "" };
   const full = () => phone.classList.contains("full");
