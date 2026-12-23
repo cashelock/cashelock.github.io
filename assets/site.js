@@ -52,155 +52,235 @@ function prepareApp(theme, names) {
   }
 }
 
+/* ---------- Light and dark ----------
+   A change goes over the page as the icon's three bars: dark rises, light lets it
+   sink. The picture on the phone is loaded first, so page and phone turn together.
+   The choice lasts until the tab is closed. */
+const PAPER = { light: "#f6f5fa", dark: "#0c0d0f" }, RISE = 760, LAG = 80;
+const systemTheme = () => (systemDark.matches ? "dark" : "light");
+const themeNow = () => root.dataset.theme || systemTheme();
+/** The phone, where there is one, adds its part of the change here. */
+const withTheme = { before: async () => {}, change: () => {} };
+let turns = 0;
+
+function showTheme() {
+  $$("[data-theme-set]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.themeSet === themeNow())));
+  $$("[data-theme-toggle]").forEach((b) => b.setAttribute("aria-pressed", String(themeNow() === "dark")));
+  // The browser's own bar follows the system unless the visitor chose.
+  $$("meta[name=theme-color]").forEach((m) => { m.content = PAPER[root.dataset.theme || (m.media.includes("dark") ? "dark" : "light")]; });
+}
+
+/** The dark page cut to three round-topped bars, the right one tallest all the way, as in the icon. */
+function bars(at, rising) {
+  // The picture of the page is taller than innerHeight while a phone's address bar shows.
+  const w = innerWidth / 3, r = (w + 1) / 2, foot = innerHeight + 90;
+  return `path("${[0, 1, 2].map((i) => {
+    const late = (rising ? 2 - i : i) * LAG, t = Math.min(1, Math.max(0, (at - late) / (RISE - 2 * LAG)));
+    const left = (1 - t) ** 3, top = (foot + r) * (rising ? left : 1 - left) - r;
+    return `M${i * w} ${foot}V${top + r}A${r} ${r} 0 0 1 ${(i + 1) * w + 1} ${top + r}V${foot}Z`;
+  }).join("")}")`;
+}
+
+async function setTheme(theme) {
+  if (theme === themeNow()) return;
+  const mine = ++turns;
+  const picture = await withTheme.before(theme);
+  if (mine !== turns) return;
+  const change = () => {
+    root.classList.toggle("sink", theme === "light");
+    if (theme === systemTheme()) delete root.dataset.theme; else root.dataset.theme = theme;
+    try { sessionStorage.setItem("theme", root.dataset.theme || ""); } catch { /* storage is blocked: the choice lasts for this page */ }
+    showTheme();
+    withTheme.change(picture);
+  };
+  if (!document.startViewTransition || document.hidden) { change(); return; }
+  root.classList.add("turning");
+  const turn = document.startViewTransition(change), rising = theme === "dark";
+  let sweep;
+  turn.ready.then(() => {
+    // Less motion asked for: the browser's own cross-fade stays.
+    if (calm.matches) return;
+    const steps = Array.from({ length: 39 }, (_, i) => ({ clipPath: bars((RISE * i) / 38, rising) }));
+    sweep = root.animate(steps, { duration: RISE, fill: "both", pseudoElement: `::view-transition-${rising ? "new" : "old"}(root)` });
+  }).catch(() => { /* a newer change took over */ });
+  await turn.finished.catch(() => {});
+  sweep?.cancel();
+  if (mine === turns) root.classList.remove("turning", "sink");
+}
+$$("[data-theme-set]").forEach((b) => b.addEventListener("click", () => setTheme(b.dataset.themeSet)));
+$$("[data-theme-toggle]").forEach((b) => b.addEventListener("click", () => setTheme(themeNow() === "dark" ? "light" : "dark")));
+showTheme();
+
 /* ---------- The three bars ---------- */
 const phone = $(".phone");
 if (phone) {
-  const screen = $(".screen", phone), frame = $("iframe", phone), under = $(".under");
-  const views = $$("[data-view]"), themes = $$("[data-theme-set]");
-  const lock = $("[data-lock]"), lockText = $("span", lock), live = $("[data-live]");
+  const screen = $(".screen", phone), frame = $("iframe", phone), under = $(".under"), note = $(".leave [role=status]", phone);
+  const views = $$("[data-view]"), lock = $("[data-lock]"), lockText = $("span", lock), live = $("[data-live]"), leave = $("[data-leave]");
   // A small screen shows no phone: the visitor's own is the frame, and the app opens over the page.
-  const small = matchMedia("(max-width: 699px)"), leave = $("[data-leave]");
-  const state = { view: "home", theme: root.dataset.theme || (systemDark.matches ? "dark" : "light"), locked: false, live: false };
-  let turn = 0, waiting = 0;
+  const small = matchMedia("(max-width: 699px)");
+  /** app: "" while it is not running, then "opening", "ready" or "failed". */
+  const state = { view: "home", locked: false, app: "" };
+  const full = () => phone.classList.contains("full");
+  let latest = 0, waiting = 0;
 
-  // The first picture comes from <picture>, so it is right before this runs. A small
-  // page keeps the empty one. Not currentSrc: on a slow line it can still be blank
-  // here, and a dark page then showed the light picture.
-  if (!small.matches) {
-    const start = $("img", screen).cloneNode();
-    start.src = `${phone.dataset.src}${state.theme}-home.webp`;
-    $("picture", screen).replaceWith(start);
+  /** What stands on the phone: the app itself lies over its picture once it is ready. */
+  function picture(theme = themeNow()) {
+    const img = new Image(880, 1760);
+    img.src = `${phone.dataset.src}${theme}-${state.locked ? "lock" : state.app ? "home" : state.view}.webp`;
+    img.alt = state.locked ? under.dataset.locked : state.app ? "" : $(`[data-view="${state.view}"]`).dataset.alt;
+    return img;
+  }
+  const loaded = (img) => img.decode().catch(() => {});
+
+  function put(img, fade) {
+    const old = $$("img", screen);
+    screen.prepend(img);
+    if (fade) { old.forEach((o) => o.classList.add("gone")); setTimeout(() => old.forEach((o) => o.remove()), 300); } else old.forEach((o) => o.remove());
+    phone.classList.toggle("dark", themeNow() === "dark");
+    phone.classList.toggle("locked", state.locked);
   }
 
   /** Show a screen: the new picture is ready before the old one fades off it. */
   async function paint() {
-    if (small.matches) return;
-    const mine = ++turn;
-    const next = new Image(880, 1760);
-    next.src = `${phone.dataset.src}${state.theme}-${state.locked ? "lock" : state.view}.webp`;
-    next.alt = state.locked ? under.dataset.locked : $(`[data-view="${state.view}"]`).dataset.alt;
-    await next.decode().catch(() => {});
-    if (mine !== turn) return;
-    const old = $$("img", screen);
-    screen.prepend(next);
-    old.forEach((img) => img.classList.add("gone"));
-    setTimeout(() => old.forEach((img) => img.remove()), 300);
-    phone.classList.toggle("dark", state.theme === "dark");
+    if (small.matches && !full()) return;
+    const mine = ++latest, img = picture();
+    await loaded(img);
+    if (mine === latest) put(img, true);
   }
+
+  // The first picture comes from <picture>, so it is right before this runs. A small
+  // page keeps the empty one. Not currentSrc: on a slow line it can still be blank
+  // here, and a dark page then showed the light picture.
+  if (!small.matches) { const first = $("img", screen).cloneNode(); first.src = picture().src; $("picture", screen).replaceWith(first); }
 
   function label() {
-    views.forEach((b) => b.setAttribute("aria-pressed", String(!state.live && !state.locked && b.dataset.view === state.view)));
-    themes.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.themeSet === state.theme)));
-    lock.setAttribute("aria-pressed", String(state.locked));
-    lock.disabled = state.live;
+    views.forEach((b) => b.setAttribute("aria-pressed", String(!state.app && b.dataset.view === state.view)));
+    lock.classList.toggle("open", state.locked);
     lockText.textContent = state.locked ? lockText.dataset.off : lockText.dataset.on;
-    live.textContent = state.live ? live.dataset.off : live.dataset.on;
-    under.textContent = state.live ? under.dataset.running : state.locked ? under.dataset.locked : under.dataset.shown;
+    live.textContent = state.app ? live.dataset.off : live.dataset.on;
+    under.textContent = state.locked ? under.dataset.locked : { "": under.dataset.shown, opening: note.dataset.opening, ready: under.dataset.running, failed: note.dataset.failed }[state.app];
+    note.textContent = { "": "", opening: note.dataset.opening, ready: note.dataset.ready, failed: note.dataset.failed }[state.app];
+    phone.classList.toggle("ready", state.app === "ready");
+    phone.classList.toggle("waiting", state.app === "opening" || state.app === "failed");
+    phone.classList.toggle("failed", state.app === "failed");
   }
 
+  /** The app is a few megabytes: until it has drawn itself, its picture stands in. */
   function startApp() {
-    prepareApp(state.theme, JSON.parse(phone.dataset.names));
-    phone.classList.toggle("dark", state.theme === "dark");
-    frame.src = frame.dataset.src;
+    prepareApp(themeNow(), JSON.parse(phone.dataset.names));
+    state.app = "opening";
+    frame.hidden = false;
+    // The page being left still shows its text for a moment: do not take it for the new one.
+    if (frame.contentDocument) frame.contentDocument.documentElement.dataset.left = "yes";
+    // Not frame.src: that would add a step to the visitor's Back.
+    frame.contentWindow.location.replace(new URL(frame.dataset.src, location.href));
+    clearInterval(waiting);
+    let loadedAt = 0;
+    waiting = setInterval(() => {
+      const page = frame.contentDocument, here = page && !page.documentElement.dataset.left && page.URL !== "about:blank";
+      const drawn = here && (page.body?.innerText.length ?? 0) > 60;
+      if (here && page.readyState === "complete") loadedAt ||= Date.now();
+      // No page at all is the browser's own error page. A page that stays empty lost its script on the way.
+      if (page && !drawn && !(loadedAt && Date.now() - loadedAt > 12000)) return;
+      clearInterval(waiting);
+      state.app = drawn ? "ready" : "failed";
+      label();
+    }, 150);
+  }
+  function stopApp() {
+    clearInterval(waiting);
+    state.app = "";
+    frame.hidden = true;
+    frame.contentWindow.location.replace("about:blank");
   }
 
-  function setLive(on) {
-    state.live = on;
-    if (on) { state.locked = false; startApp(); }
-    frame.hidden = !on;
-    label();
-    if (!on) paint();
-  }
   /** Everything beside the open app is out of reach until it is closed. */
   function rest(off) {
     for (let el = phone; el !== document.body; el = el.parentElement) {
       for (const other of el.parentElement.children) if (other !== el) other.inert = off;
     }
   }
-  /** The app is a few megabytes: until it has drawn itself, its picture stands in. */
-  function waitForApp() {
-    const note = $("[role=status]", leave.parentElement), still = new Image(880, 1760);
-    note.textContent = note.dataset.opening;
-    still.src = `${phone.dataset.src}${state.theme}-home.webp`;
-    still.alt = "";
-    screen.replaceChildren(still, frame);
-    phone.classList.remove("ready");
-    clearInterval(waiting);
-    waiting = setInterval(() => {
-      if (!((frame.contentDocument?.body?.innerText.length ?? 0) > 60)) return;
-      clearInterval(waiting);
-      phone.classList.add("ready");
-      note.textContent = note.dataset.ready;
-    }, 150);
-  }
   function openFull() {
-    if (phone.classList.contains("full")) return;
-    history.pushState({ app: true }, "");
+    if (full()) return;
+    if (!history.state?.app) history.pushState({ app: true }, "");
+    state.locked = false;
     phone.classList.add("full");
     rest(true);
-    waitForApp();
-    setLive(true);
+    put(picture(), false);
+    startApp();
+    label();
     leave.focus({ preventScroll: true });
   }
   function closeFull() {
-    if (!phone.classList.contains("full")) return;
-    clearInterval(waiting);
-    frame.removeAttribute("src");
+    if (!full()) return;
     phone.classList.remove("full");
     rest(false);
-    setLive(false);
+    stopApp();
+    label();
+    paint();
     live.focus({ preventScroll: true });
   }
-  // The phone's own Back closes the app, not the site.
-  addEventListener("popstate", closeFull);
+  // The phone's own Back closes the app, not the site; Forward and a reload open it again.
+  addEventListener("popstate", (ev) => { if (ev.state?.app) openFull(); else closeFull(); });
+  if (history.state?.app) openFull();
   leave.addEventListener("click", () => history.back());
-  small.addEventListener("change", () => { if (!small.matches) { closeFull(); paint(); } });
+  addEventListener("keydown", (ev) => { if (ev.key === "Escape" && full()) history.back(); });
+  small.addEventListener("change", paint);
+
   const toPhone = () => phone.scrollIntoView({ block: "center", behavior: calm.matches ? "auto" : "smooth" });
   /** On a narrow page the controls sit below the phone: bring it back when most of it is out of view. */
   const seePhone = () => {
     const { top, bottom, height } = phone.getBoundingClientRect();
     if (Math.min(bottom, innerHeight) - Math.max(top, 0) < height * 0.5) toPhone();
   };
+  /** Only the lock button opens the lock. Anything else pressed meanwhile points at it. */
+  const nudge = () => lock.animate(calm.matches ? [{ opacity: 1 }, { opacity: 0.5 }, { opacity: 1 }] : [0, -6, 5, -3, 0].map((x) => ({ transform: `translateX(${x}px)` })), { duration: 340, easing: "ease-out" });
 
   views.forEach((b) => b.addEventListener("click", () => {
-    if (state.live) setLive(false);
-    Object.assign(state, { view: b.dataset.view, locked: false });
+    if (state.app) stopApp();
+    state.view = b.dataset.view;
+    if (state.locked) nudge();
     label();
     paint();
     seePhone();
   }));
-  themes.forEach((b) => b.addEventListener("click", () => {
-    state.theme = b.dataset.themeSet;
-    root.dataset.theme = state.theme;
-    try { sessionStorage.setItem("theme", state.theme); } catch { /* storage is blocked: the choice lasts for this page */ }
-    label();
-    if (state.live) startApp(); else paint();
-  }));
+  screen.addEventListener("click", () => { if (state.locked) nudge(); });
   lock.addEventListener("click", () => { state.locked = !state.locked; label(); paint(); seePhone(); });
-  live.addEventListener("click", () => { if (small.matches) return openFull(); setLive(!state.live); if (state.live) toPhone(); });
+  live.addEventListener("click", () => {
+    if (small.matches) { openFull(); return; }
+    if (state.app) stopApp(); else startApp();
+    if (state.locked) nudge();
+    label();
+    paint();
+    if (state.app) toPhone();
+  });
   $$("[data-live-link]").forEach((a) => a.addEventListener("click", (ev) => {
     ev.preventDefault();
-    if (small.matches) return openFull();
-    if (!state.live) setLive(true);
-    toPhone();
+    if (small.matches || !state.app) live.click(); else toPhone();
   }));
   const headLink = $(".nav [data-live-link]");
   new IntersectionObserver(([seen]) => headLink.classList.toggle("spare", seen.isIntersecting), { rootMargin: "-64px 0px 0px" }).observe(live);
-  systemDark.addEventListener("change", (m) => {
-    if (root.dataset.theme) return;
-    state.theme = m.matches ? "dark" : "light";
+
+  withTheme.before = async (theme) => {
+    if (small.matches) return null;
+    const img = picture(theme);
+    await Promise.race([loaded(img), new Promise((r) => setTimeout(r, 400))]);
+    return img;
+  };
+  withTheme.change = (img) => {
+    latest++;
+    if (img) put(img, false);
+    if (state.app) startApp();
     label();
-    if (!state.live) paint();
-  });
+  };
+  systemDark.addEventListener("change", () => { if (root.dataset.theme) return; showTheme(); if (state.app) startApp(); label(); paint(); });
 
   const fit = () => screen.style.setProperty("--fit", String(screen.clientWidth / 393));
   new ResizeObserver(fit).observe(screen);
   fit();
   label();
-  phone.classList.toggle("dark", state.theme === "dark");
-  // A theme kept from another page of the site can differ from the system's.
-  if (root.dataset.theme) paint();
-}
+  phone.classList.toggle("dark", themeNow() === "dark");
+} else systemDark.addEventListener("change", showTheme);
 
 /* ---------- One month ----------
    The balance and the calendar beside the days follow the day being read. */

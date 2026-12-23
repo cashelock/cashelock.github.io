@@ -14,7 +14,7 @@ import re
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 LANGS = ["az", "en", "ru", "tr"]
 VIEWS = ["home", "add", "budgets", "analytics", "calendar"]
-ASSET_VERSION = "39"
+ASSET_VERSION = "40"
 # Public address. Only head tags that must be absolute use it. Change it here
 # if the site moves.
 SITE = "https://cashelock.github.io/"
@@ -22,7 +22,9 @@ SITE = "https://cashelock.github.io/"
 e = lambda s: html.escape(str(s), quote=True)
 
 MARK = '<span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>'
-LOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="11" width="15" height="9.5" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg>'
+LOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="11" width="15" height="9.5" rx="2.5"/><path class="shut" d="M8 11V7.5a4 4 0 0 1 8 0V11"/><path class="ajar" d="M8 11V6.5a4 4 0 0 1 7.8-1.2"/></svg>'
+MOON = '<svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.4A8.3 8.3 0 0 1 9.6 4 8.3 8.3 0 1 0 20 14.4z"/></svg>'
+SUN = '<svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v1.8M12 19.4v1.8M2.8 12h1.8M19.4 12h1.8M5.5 5.5l1.3 1.3M17.2 17.2l1.3 1.3M18.5 5.5l-1.3 1.3M6.8 17.2l-1.3 1.3"/></svg>'
 BACK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>'
 # A small page has no phone picture, so it downloads none.
 BLANK = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
@@ -46,10 +48,10 @@ def absolute(t):
 def phone(t, r):
     src = f'{r}assets/screens/{t["lang"]}/'
     return (f'<div class="phone" data-src="{src}" data-names="{e(json.dumps(t["hero"]["names"], ensure_ascii=False))}"><div class="glass">'
-            f'<div class="leave"><button type="button" data-leave>{BACK}{e(t["hero"]["back"])}</button><span role="status" data-opening="{e(t["hero"]["opening"])}" data-ready="{e(t["hero"]["sample"])}"></span></div>{STATUS_BAR}<span class="cam" aria-hidden="true"></span>'
+            f'<div class="leave"><button type="button" data-leave>{BACK}{e(t["hero"]["back"])}</button><span role="status" data-opening="{e(t["hero"]["opening"])}" data-ready="{e(t["hero"]["sample"])}" data-failed="{e(t["hero"]["failed"])}"></span></div>{STATUS_BAR}<span class="cam" aria-hidden="true"></span>'
             f'<div class="screen"><picture><source srcset="{BLANK}" media="(max-width: 699px)"><source srcset="{src}dark-home.webp" media="(prefers-color-scheme: dark)">'
             f'<img src="{src}light-home.webp" alt="{e(t["hero"]["views"][0][1])}" width="880" height="1760" fetchpriority="high"></picture>'
-            f'<iframe title="{e(t["hero"]["frame"])}" data-src="{r}app/" hidden></iframe></div></div></div>')
+            f'<iframe title="{e(t["hero"]["frame"])}" data-src="{r}app/" hidden></iframe><p class="fail">{e(t["hero"]["failed_help"])}</p></div></div></div>')
 
 
 def hero(t, all_t, r):
@@ -83,7 +85,7 @@ def hero(t, all_t, r):
         <div class="controls">
           <div><span class="ask" id="ask-theme">{e(h["ask_theme"])}</span><div class="pick" role="group" aria-labelledby="ask-theme"><button type="button" data-theme-set="light" aria-pressed="false">{e(h["light"])}</button><button type="button" data-theme-set="dark" aria-pressed="false">{e(h["dark"])}</button></div></div>
           <div><span class="ask" id="ask-lang">{e(h["ask_lang"])}</span><nav class="pick" aria-labelledby="ask-lang">{langs}</nav></div>
-          <button class="lock" type="button" data-lock aria-pressed="false">{LOCK}<span data-on="{e(h["lock"])}" data-off="{e(h["unlock"])}">{e(h["lock"])}</span></button>
+          <button class="lock" type="button" data-lock>{LOCK}<span data-on="{e(h["lock"])}" data-off="{e(h["unlock"])}">{e(h["lock"])}</span></button>
         </div>
         <p class="free">{" ".join(f"<span>{e(x)}</span>" for x in h["free"])}</p>
       </div>
@@ -275,6 +277,7 @@ def shell(t, all_t, r, title, desc, body, page=""):
   <a class="brand" href="{home or "./"}">{MARK}Cashelock</a>
   <nav aria-label="{e(n["label"])}"><ul>{"".join(f'<li><a href="{home}#{a}">{e(b)}</a></li>' for a, b in n["links"])}</ul></nav>
   <a class="btn btn-main" href="{home}#tagline"{"" if page else " data-live-link"}>{e(n["cta"])}</a>
+  <button class="tone" type="button" data-theme-toggle aria-label="{e(t["hero"]["ask_theme"])}: {e(t["hero"]["dark"])}">{MOON}{SUN}</button>
 </div></header>
 <main id="main">
 {body}

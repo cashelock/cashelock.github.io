@@ -20,12 +20,21 @@
   --on-bar-3: #1a0f33;
 
   --paper: #f6f5fa;
-  --raise: #ffffff;
   --ink: #15131c;
   --ink-2: #57536a;
   --line: rgba(21, 19, 28, 0.14);
   --link: #5b21b6;
   --out: #96470a;
+  /* The app's own colours, for the pieces of its screens. */
+  --card: #ffffff;
+  --edge-line: rgba(15, 13, 10, 0.12);
+  --t: #1c1917;
+  --t2: #6b645e;
+  --track: rgba(15, 13, 10, 0.12);
+  --minus: #b91c1c;
+  --plus: #065f46;
+
+  transition: --paper 320ms ease, --ink 320ms ease, --ink-2 320ms ease, --line 320ms ease, --link 320ms ease, --out 320ms ease, --card 320ms ease, --edge-line 320ms ease, --t 320ms ease, --t2 320ms ease, --track 320ms ease, --minus 320ms ease, --plus 320ms ease;
 
   --tall: "Tall", "Roboto Condensed", "Arial Narrow", sans-serif;
   --text: "Geist", "Segoe UI", system-ui, sans-serif;
@@ -35,13 +44,35 @@
   --nav: 64px;
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) { color-scheme: dark; --paper: #0c0d0f; --raise: #1d1f24; --ink: #f2f3f5; --ink-2: #a9adb8; --line: rgba(242, 243, 245, 0.16); --link: #bba6fc; --out: #f0a63a; }
+  :root:not([data-theme="light"]) { color-scheme: dark; --paper: #0c0d0f; --ink: #f2f3f5; --ink-2: #a9adb8; --line: rgba(242, 243, 245, 0.16); --link: #bba6fc; --out: #f0a63a; --card: #1d1f24; --edge-line: rgba(242, 243, 245, 0.1); --t: #f2f3f5; --t2: #a1a6b0; --track: rgba(242, 243, 245, 0.1); --minus: #fb8585; --plus: #6ee7b7; }
 }
-:root[data-theme="dark"] { color-scheme: dark; --paper: #0c0d0f; --raise: #1d1f24; --ink: #f2f3f5; --ink-2: #a9adb8; --line: rgba(242, 243, 245, 0.16); --link: #bba6fc; --out: #f0a63a; }
+:root[data-theme="dark"] { color-scheme: dark; --paper: #0c0d0f; --ink: #f2f3f5; --ink-2: #a9adb8; --line: rgba(242, 243, 245, 0.16); --link: #bba6fc; --out: #f0a63a; --card: #1d1f24; --edge-line: rgba(242, 243, 245, 0.1); --t: #f2f3f5; --t2: #a1a6b0; --track: rgba(242, 243, 245, 0.1); --minus: #fb8585; --plus: #6ee7b7; }
+
+/* A change of theme (assets/site.js, setTheme): the dark page is cut to three rising
+   bars. The colours are registered so that, where the browser cannot do that or the
+   system itself changes, they fade on the root and the whole page fades as one. */
+@property --paper { syntax: "<color>"; inherits: true; initial-value: #f6f5fa; }
+@property --ink { syntax: "<color>"; inherits: true; initial-value: #15131c; }
+@property --ink-2 { syntax: "<color>"; inherits: true; initial-value: #57536a; }
+@property --line { syntax: "<color>"; inherits: true; initial-value: rgba(21, 19, 28, 0.14); }
+@property --link { syntax: "<color>"; inherits: true; initial-value: #5b21b6; }
+@property --out { syntax: "<color>"; inherits: true; initial-value: #96470a; }
+@property --card { syntax: "<color>"; inherits: true; initial-value: #ffffff; }
+@property --edge-line { syntax: "<color>"; inherits: true; initial-value: rgba(15, 13, 10, 0.12); }
+@property --t { syntax: "<color>"; inherits: true; initial-value: #1c1917; }
+@property --t2 { syntax: "<color>"; inherits: true; initial-value: #6b645e; }
+@property --track { syntax: "<color>"; inherits: true; initial-value: rgba(15, 13, 10, 0.12); }
+@property --minus { syntax: "<color>"; inherits: true; initial-value: #b91c1c; }
+@property --plus { syntax: "<color>"; inherits: true; initial-value: #065f46; }
+.turning, .turning *, .turning *::before, .turning *::after { transition: none !important; }
+::view-transition { pointer-events: none; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 240ms; }
+@media (prefers-reduced-motion: no-preference) { ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; } }
+.sink::view-transition-old(root) { z-index: 1; }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; scroll-padding-top: calc(var(--nav) + 12px); }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.55 var(--text); overflow-x: clip; transition: background-color 280ms ease, color 280ms ease; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.55 var(--text); overflow-x: clip; }
 h1, h2, h3, p, ul, ol, dl, dd, fieldset, figure { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
 fieldset { border: 0; min-width: 0; }
@@ -60,13 +91,13 @@ h3 { font: 600 21px/1.3 var(--text); letter-spacing: -0.01em; text-wrap: balance
 .lead { font-size: clamp(18px, 1.5vw, 21px); line-height: 1.5; text-wrap: pretty; }
 .soft { color: var(--ink-2); }
 
-.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 24px; border-radius: 999px; font-weight: 500; font-size: 17px; line-height: 1.15; text-decoration: none; text-align: center; transition: transform 140ms var(--ease), background-color 160ms ease; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 24px; border-radius: 999px; font-weight: 500; font-size: 17px; line-height: 1.15; text-decoration: none; text-align: center; transition: transform 140ms var(--ease); }
 .btn:active { transform: scale(0.97); }
 .btn-main { background: var(--ink); color: var(--paper); }
 .btn-plain { padding-inline: 6px; color: var(--link); text-decoration: underline; text-underline-offset: 0.3em; }
 
 /* ---------- Header ---------- */
-.nav { position: sticky; top: 0; z-index: 40; height: var(--nav); background: var(--paper); transition: background-color 280ms ease; }
+.nav { position: sticky; top: 0; z-index: 40; height: var(--nav); background: var(--paper); }
 .nav .wrap { display: flex; align-items: center; height: 100%; gap: 24px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 20px; letter-spacing: -0.03em; text-decoration: none; }
 .mark { display: flex; align-items: flex-end; gap: 3px; height: 24px; }
@@ -74,11 +105,16 @@ h3 { font: 600 21px/1.3 var(--text); letter-spacing: -0.01em; text-wrap: balance
 .mark i:nth-child(1) { height: 58%; background: var(--bar-1); }
 .mark i:nth-child(2) { height: 79%; background: var(--bar-2); }
 .mark i:nth-child(3) { height: 100%; background: var(--bar-3); }
-.nav nav { margin-left: auto; }
-.nav ul { display: none; gap: 32px; }
+.nav nav { display: none; }
+.nav .btn, .nav nav { margin-left: auto; }
+.nav ul { display: flex; gap: 32px; }
 .nav li a { color: var(--ink-2); text-decoration: none; font-size: 16px; padding: 12px 0; }
 .nav li a:hover { color: var(--ink); }
 .nav .btn { min-height: 44px; padding-inline: 18px; font-size: 16px; white-space: nowrap; }
+.tone { flex: none; display: grid; place-items: center; width: 44px; height: 44px; margin-inline: -12px -10px; border-radius: 50%; }
+.tone:active { transform: scale(0.94); }
+.tone svg { grid-area: 1 / 1; width: 22px; height: 22px; }
+.tone[aria-pressed="false"] .sun, .tone[aria-pressed="true"] .moon, .tone:not([aria-pressed]) { visibility: hidden; }
 
 /* ---------- The chart: tagline, phone and controls ---------- */
 .phrase { font: 400 min(27.8vw, 164px) / 0.88 var(--tall); white-space: nowrap; }
@@ -114,7 +150,7 @@ h3 { font: 600 21px/1.3 var(--text); letter-spacing: -0.01em; text-wrap: balance
 .lock { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 52px; border-radius: 999px; background: var(--on-bar-3); color: #fff; font-weight: 500; transition: transform 140ms var(--ease); }
 .lock:active { transform: scale(0.98); }
 .lock svg { width: 20px; height: 20px; }
-.lock:disabled { opacity: 0.55; cursor: default; transform: none; }
+.lock.open .shut, .lock:not(.open) .ajar { display: none; }
 .free { margin-top: 32px; font: 400 clamp(44px, 12.5vw, 64px) / 0.96 var(--tall); white-space: nowrap; }
 .free span { display: block; }
 
@@ -134,17 +170,24 @@ h3 { font: 600 21px/1.3 var(--text); letter-spacing: -0.01em; text-wrap: balance
 .screen img { transition: opacity 260ms ease; }
 .screen img.gone { opacity: 0; }
 /* The live app is laid out for a real phone's width and drawn at this one's. */
-.screen iframe { width: 393px; height: 786px; transform-origin: 0 0; transform: scale(var(--fit, 1)); background: inherit; }
-.under { margin-top: 18px; padding: 5px 16px; border-radius: 999px; background: var(--paper); font-size: 15px; font-weight: 500; text-align: center; transition: background-color 280ms ease; }
+.screen iframe { width: 393px; height: 786px; transform-origin: 0 0; transform: scale(var(--fit, 1)); background: inherit; opacity: 0; visibility: hidden; transition: opacity 260ms ease, visibility 260ms; }
+/* The app lies over its picture, and the lock over the app. */
+.ready:not(.locked) .screen iframe { opacity: 1; visibility: visible; }
+.waiting:not(.locked) .screen img:not(.gone) { opacity: 0.4; }
+.fail { display: none; position: absolute; inset: 0; place-content: center; padding: 12%; font-size: 17px; font-weight: 500; text-align: center; text-wrap: balance; }
+.failed:not(.locked) .fail { display: grid; }
+.failed:not(.locked) .screen img:not(.gone) { opacity: 0; }
+.under { margin-top: 18px; padding: 5px 16px; border-radius: 999px; background: var(--paper); font-size: 15px; font-weight: 500; text-align: center; }
 
 /* The way out of the app when it fills a small screen. */
 .leave { display: none; align-items: center; justify-content: space-between; gap: 16px; height: 52px; padding: 0 16px 0 8px; font-size: 15px; }
 .leave button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; border-radius: 999px; font-weight: 500; }
+.leave button:focus-visible { outline-offset: 0; }
 .leave svg { width: 20px; height: 20px; }
 .leave span { opacity: 0.72; }
 
 /* Without scripts the buttons can do nothing, so they are not shown. */
-:root:not(.js) :is([data-live], [data-lock], .views, #ask-view), :root:not(.js) .controls > :has([data-theme-set]) { display: none; }
+:root:not(.js) :is([data-live], [data-lock], [data-theme-toggle], .views, #ask-view), :root:not(.js) .controls > :has([data-theme-set]) { display: none; }
 @media (prefers-color-scheme: dark) { :root:not(.js) .glass { background: #0c0d0f; color: #f2f3f5; } }
 
 /* ---------- What leaves the phone ---------- */
@@ -165,7 +208,8 @@ h3 { font: 600 21px/1.3 var(--text); letter-spacing: -0.01em; text-wrap: balance
 
 @media (min-width: 900px) {
   :root { --edge: clamp(32px, 5vw, 72px); --nav: 72px; }
-  .nav ul { display: flex; }
+  .nav nav { display: block; }
+  .nav .btn { margin-left: 0; }
 
   .split { grid-template-columns: minmax(0, 2.15fr) minmax(0, 1fr); align-items: center; }
   .inside { padding: clamp(48px, 5vw, 72px) clamp(72px, 9vw, 136px); border-radius: 999px; }
@@ -207,8 +251,9 @@ h3 { font: 600 21px/1.3 var(--text); letter-spacing: -0.01em; text-wrap: balance
   .views button { min-height: 44px; font-size: 17px; }
 }
 
-/* The smallest phones: the longest button (Russian) still has to fit beside the name. */
-@media (max-width: 359px) { .nav .wrap { gap: 12px; } .nav .brand { font-size: 18px; } .nav .btn { padding-inline: 14px; font-size: 15px; } }
+/* The smallest phones: the longest button (Russian, Turkish) still has to fit beside the name. */
+@media (max-width: 399px) { .nav .wrap { gap: 14px; } .nav .btn { padding-inline: 14px; } }
+@media (max-width: 359px) { .nav .wrap { gap: 10px; } .nav .brand { font-size: 18px; } .nav .btn { padding-inline: 11px; font-size: 15px; } }
 
 /* Tablets: the phrases and the phone side by side, the two sets of controls under them. */
 @media (min-width: 700px) and (max-width: 1099px) {
@@ -245,22 +290,21 @@ h3 { font: 600 21px/1.3 var(--text); letter-spacing: -0.01em; text-wrap: balance
   /* One button at a time: the header's comes when the page's own has gone. */
   .nav .btn { transition: opacity 160ms ease, visibility 160ms; }
   .nav .btn.spare { opacity: 0; visibility: hidden; }
-
-  .phone.full { position: fixed; inset: 0; z-index: 60; width: auto; padding: 0; border-radius: 0; box-shadow: none; }
-  .full::before, .full::after, .full .top, .full .cam { display: none; }
-  .full .glass { display: flex; flex-direction: column; height: 100%; border-radius: 0; }
-  .full .leave { display: flex; flex: none; }
-  .full .screen { flex: 1; aspect-ratio: auto; }
-  .full .screen iframe { width: 100%; height: 100%; transform: none; transition: opacity 200ms ease; }
-  .full .screen img { object-fit: cover; object-position: top; opacity: 0.4; }
-  .full:not(.ready) .screen iframe { opacity: 0; }
-  :root:has(.phone.full) { overflow: hidden; }
 }
+/* The app over the page. Not only at phone width: a phone turned on its side is wider. */
+.stage .phone.full { position: fixed; inset: 0; z-index: 60; width: auto; padding: 0; border-radius: 0; box-shadow: none; }
+.full::before, .full::after, .full .top, .full .cam { display: none; }
+.full .glass { display: flex; flex-direction: column; height: 100%; border-radius: 0; }
+.full .leave { display: flex; flex: none; }
+.full .screen { flex: 1; aspect-ratio: auto; }
+.full .screen iframe { width: 100%; height: 100%; transform: none; }
+.full .screen img { object-fit: cover; object-position: top; }
+:root:has(.phone.full) { overflow: hidden; }
 
 /* ---------- One month ---------- */
 .month { padding-top: clamp(88px, 11vw, 160px); }
 .month .lead { margin-top: 24px; max-width: 34em; }
-.now { position: sticky; z-index: 5; top: var(--nav); display: grid; grid-template-columns: 1fr auto; align-items: baseline; margin: 32px calc(var(--edge) * -1) 0; padding: 10px var(--edge) 12px; background: var(--paper); border-bottom: 1px solid var(--line); transition: background-color 280ms ease; }
+.now { position: sticky; z-index: 5; top: var(--nav); display: grid; grid-template-columns: 1fr auto; align-items: baseline; margin: 32px calc(var(--edge) * -1) 0; padding: 10px var(--edge) 12px; background: var(--paper); border-bottom: 1px solid var(--line); }
 .when { font-weight: 500; }
 .sum { font: 400 44px/1 var(--tall); font-variant-numeric: tabular-nums; }
 .total, .cal { display: none; }
@@ -271,9 +315,7 @@ h3 { font: 600 21px/1.3 var(--text); letter-spacing: -0.01em; text-wrap: balance
 .days h3 + p { margin-top: 6px; max-width: 34em; }
 
 /* Pieces of the app's own screens, in the app's own colours. */
-.frag { --card: #ffffff; --edge-line: rgba(15, 13, 10, 0.12); --t: #1c1917; --t2: #6b645e; --track: rgba(15, 13, 10, 0.12); --minus: #b91c1c; --plus: #065f46; max-width: 460px; margin-top: 20px; font-family: "Space Grotesk", "Geist", sans-serif; font-size: 15px; line-height: 1.35; color: var(--t); }
-:root[data-theme="dark"] .frag { --card: #1d1f24; --edge-line: rgba(242, 243, 245, 0.1); --t: #f2f3f5; --t2: #a1a6b0; --track: rgba(242, 243, 245, 0.1); --minus: #fb8585; --plus: #6ee7b7; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .frag { --card: #1d1f24; --edge-line: rgba(242, 243, 245, 0.1); --t: #f2f3f5; --t2: #a1a6b0; --track: rgba(242, 243, 245, 0.1); --minus: #fb8585; --plus: #6ee7b7; } }
+.frag { max-width: 460px; margin-top: 20px; font-family: "Space Grotesk", "Geist", sans-serif; font-size: 15px; line-height: 1.35; color: var(--t); }
 .frag small { display: block; color: var(--t2); font-size: 13px; }
 .frag b { font-weight: 400; font-size: 17px; white-space: nowrap; }
 .row, .plan, .form, .legs, .wallets > div { background: var(--card); border: 1px solid var(--edge-line); border-radius: 15px; }
