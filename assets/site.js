@@ -118,9 +118,11 @@ if (phone) {
   const views = $$("[data-view]"), lock = $("[data-lock]"), lockText = $("span", lock), live = $("[data-live]"), leave = $("[data-leave]");
   // A small screen shows no phone: the visitor's own is the frame, and the app opens over the page.
   const small = matchMedia("(max-width: 699px)");
-  /** app: "" while it is not running, then "opening", "ready" or "failed". */
-  const state = { view: "home", locked: false, app: "" };
+  /** app: "" while it is not running, then "opening", "ready" or "failed". own: the theme picked inside it. */
+  const state = { view: "home", locked: false, app: "", own: "" };
   const full = () => phone.classList.contains("full");
+  /** The strip above the screen is part of what the screen shows. */
+  const tint = () => phone.classList.toggle("dark", ((!state.locked && state.own) || themeNow()) === "dark");
   let latest = 0, waiting = 0;
 
   /** What stands on the phone: the app itself lies over its picture once it is ready. */
@@ -136,8 +138,8 @@ if (phone) {
     const old = $$("img", screen);
     screen.prepend(img);
     if (fade) { old.forEach((o) => o.classList.add("gone")); setTimeout(() => old.forEach((o) => o.remove()), 300); } else old.forEach((o) => o.remove());
-    phone.classList.toggle("dark", themeNow() === "dark");
     phone.classList.toggle("locked", state.locked);
+    tint();
   }
 
   /** Show a screen: the new picture is ready before the old one fades off it. */
@@ -168,7 +170,7 @@ if (phone) {
   /** The app is a few megabytes: until it has drawn itself, its picture stands in. */
   function startApp() {
     prepareApp(themeNow(), JSON.parse(phone.dataset.names));
-    state.app = "opening";
+    Object.assign(state, { app: "opening", own: "" });
     frame.hidden = false;
     // The page being left still shows its text for a moment: do not take it for the new one.
     if (frame.contentDocument) frame.contentDocument.documentElement.dataset.left = "yes";
@@ -189,7 +191,7 @@ if (phone) {
   }
   function stopApp() {
     clearInterval(waiting);
-    state.app = "";
+    Object.assign(state, { app: "", own: "" });
     frame.hidden = true;
     frame.contentWindow.location.replace("about:blank");
   }
@@ -261,6 +263,12 @@ if (phone) {
   const headLink = $(".nav [data-live-link]");
   new IntersectionObserver(([seen]) => headLink.classList.toggle("spare", seen.isIntersecting), { rootMargin: "-64px 0px 0px" }).observe(live);
 
+  // A hand on its way to a button: fetch the picture it will ask for.
+  const fetchSoon = (el, names, theme = () => themeNow()) => el.addEventListener("pointerenter", () => names().forEach((n) => { new Image().src = `${phone.dataset.src}${theme()}-${n}.webp`; }));
+  fetchSoon($(".views"), () => views.map((b) => b.dataset.view));
+  fetchSoon(lock, () => ["lock", state.view]);
+  if (!small.matches) $$("[data-theme-toggle], .pick:has([data-theme-set])").forEach((el) => fetchSoon(el, () => [state.locked ? "lock" : state.app ? "home" : state.view], () => (themeNow() === "dark" ? "light" : "dark")));
+
   withTheme.before = async (theme) => {
     if (small.matches) return null;
     const img = picture(theme);
@@ -275,11 +283,19 @@ if (phone) {
   };
   systemDark.addEventListener("change", () => { if (root.dataset.theme) return; showTheme(); if (state.app) startApp(); label(); paint(); });
 
+  // The app writes its settings where this page can see them.
+  addEventListener("storage", (ev) => {
+    if (ev.key !== SETTINGS || !ev.newValue || state.app !== "ready") return;
+    const mode = JSON.parse(ev.newValue).state.themeMode;
+    state.own = mode === "system" ? systemTheme() : mode;
+    tint();
+  });
+
   const fit = () => screen.style.setProperty("--fit", String(screen.clientWidth / 393));
   new ResizeObserver(fit).observe(screen);
   fit();
   label();
-  phone.classList.toggle("dark", themeNow() === "dark");
+  tint();
 } else systemDark.addEventListener("change", showTheme);
 
 /* ---------- One month ----------
