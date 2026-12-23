@@ -11,11 +11,11 @@ const calm = matchMedia("(prefers-reduced-motion: reduce)");
    look at. Entries the visitor already made are never touched. */
 const SETTINGS = "finmaster\\finmaster-settings", DATA = "finmaster\\finmaster-data", PREFS = "finmaster-prefs\\";
 
-function sampleMonth([card, cash, trip, salary, music, laptop, friend, book]) {
+function sampleMonth([card, cash, trip, salary, music, laptop, friend, book, power, groceries, taxi, forTrip, dinner, market]) {
   const id = () => crypto.randomUUID();
   const [w1, w2, w3] = [id(), id(), id()];
   const ago = (days) => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - days); return d.toISOString(); };
-  const tx = (type, amount, category, days, walletId = w1, description = "", more = {}) => ({ id: id(), type, amount, category, description, walletId, date: ago(days), currency: "AZN", source: "manual", ...more });
+  const tx = (type, amount, category, days, walletId, description, more = {}) => ({ id: id(), type, amount, category, description, walletId, date: ago(days), currency: "AZN", source: "manual", ...more });
   const budget = (category, limit) => ({ id: id(), category, limit, period: "monthly", currency: "AZN" });
   const now = new Date(), month = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
   return {
@@ -25,9 +25,9 @@ function sampleMonth([card, cash, trip, salary, music, laptop, friend, book]) {
       { id: w3, name: trip, type: "savings", openingBalance: 0, currency: "USD", icon: "PiggyBank", gradientColors: ["#059669", "#065F46"] },
     ],
     transactions: [
-      tx("income", 185000, "salary", 22, w1, salary), tx("expense", 6200, "utilities", 20), tx("expense", 4830, "food", 18),
-      tx("expense", 2600, "transport", 15), tx("transfer", 17011, "other", 14, w1, "", { toWalletId: w3, toAmount: 10000 }),
-      tx("expense", 3960, "food", 12), tx("expense", 990, "entertainment", 9, w1, music), tx("expense", 6420, "food", 5, w2), tx("expense", 6290, "food", 1),
+      tx("income", 185000, "salary", 22, w1, salary), tx("expense", 6200, "utilities", 20, w1, power), tx("expense", 4830, "food", 18, w1, groceries),
+      tx("expense", 2600, "transport", 15, w1, taxi), tx("transfer", 17011, "other", 14, w1, forTrip, { toWalletId: w3, toAmount: 10000 }),
+      tx("expense", 3960, "food", 12, w1, dinner), tx("expense", 990, "entertainment", 9, w1, music), tx("expense", 6420, "food", 5, w2, market), tx("expense", 6290, "food", 1, w1, groceries),
     ],
     budgets: [budget("food", 25000), budget("utilities", 9000), budget("transport", 6000), budget("entertainment", 4000)],
     savingsGoals: [{ id: id(), name: laptop, targetAmount: 180000, openingAmount: 65000, icon: "tech", currency: "AZN", deadline: ago(-150) }],

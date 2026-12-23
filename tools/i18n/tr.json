@@ -80,7 +80,13 @@
       "Müzik",
       "Laptop",
       "Elvin",
-      "Kitap"
+      "Kitap",
+      "Elektrik ve gaz",
+      "Market",
+      "Taksi",
+      "Seyahat için",
+      "Restoran",
+      "Pazar"
     ]
   },
   "only": {

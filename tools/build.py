@@ -14,7 +14,7 @@ import re
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 LANGS = ["az", "en", "ru", "tr"]
 VIEWS = ["home", "add", "budgets", "analytics", "calendar"]
-ASSET_VERSION = "37"
+ASSET_VERSION = "38"
 # Public address. Only head tags that must be absolute use it. Change it here
 # if the site moves.
 SITE = "https://cashelock.github.io/"
