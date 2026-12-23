@@ -78,7 +78,7 @@ Device holds the phone, Control changes the theme, the language and the lock.
 path. Rebuild it if the site moves. Build it from the released code, so the
 demo and the screenshots show only what the shipped app has.
 
-The build here is from app commit `f2addc4`. The screens in
+The build here is from app commit `41189ae`. The screens in
 `assets/screens/` are photographs of the same build, with the sample month
 that `site.js` puts in, so retake them when `app/` changes.
 
