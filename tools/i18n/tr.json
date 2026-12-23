@@ -90,7 +90,7 @@
     "words": "Tutarlar. Cüzdanlar. Kategoriler. Bütçeler. Hedefler. Borçlar. Abonelikler. Notlar.",
     "out_h": "Çıkan istek, olduğu gibi",
     "out": [
-      "Azerbaycan Merkez Bankası'nın kur tablosu. İçinde yalnızca günün tarihi var. Başarılı bir indirmeden sonra uygulama 24 saat yeniden sormaz.",
+      "Azerbaycan Merkez Bankası'nın kur tablosu. İstekte yalnızca günün tarihi var. Başarılı bir indirmeden sonra uygulama 24 saat yeniden sormaz.",
       "Açtığınız her site gibi banka da IP adresinizi görür. Bülten çıkmayan günlerde tablo open.er-api.com adresinden gelir."
     ],
     "facts": [

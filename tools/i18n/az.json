@@ -90,7 +90,7 @@
     "words": "Məbləğlər. Cüzdanlar. Kateqoriyalar. Büdcələr. Hədəflər. Borclar. Abunəliklər. Qeydlər.",
     "out_h": "Çıxan sorğu, olduğu kimi",
     "out": [
-      "Mərkəzi Bankın məzənnə cədvəli. İçində yalnız günün tarixi var. Uğurlu yükləmədən sonra tətbiq 24 saat bir də soruşmur.",
+      "Mərkəzi Bankın məzənnə cədvəli. Sorğuda yalnız günün tarixi var. Uğurlu yükləmədən sonra tətbiq 24 saat ərzində yenidən soruşmur.",
       "Açdığınız hər sayt kimi, bank da IP ünvanınızı görür. Bülleten çıxmayan günlərdə cədvəl open.er-api.com ünvanından gəlir."
     ],
     "facts": [

@@ -90,7 +90,7 @@
     "words": "Amounts. Wallets. Categories. Budgets. Goals. Debts. Subscriptions. Notes.",
     "out_h": "The request, as it is sent",
     "out": [
-      "The Central Bank of Azerbaijan's rate table. The only detail in it is today's date. After a successful download the app does not ask again for 24 hours.",
+      "The Central Bank of Azerbaijan's rate table. The request carries only today's date. After a successful download the app does not ask again for 24 hours.",
       "Like any site you open, the bank sees your IP address. On days with no bulletin the table comes from open.er-api.com."
     ],
     "facts": [
