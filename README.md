@@ -1,7 +1,9 @@
 # Cashelock site
 
 The public site for Cashelock, a privacy-first personal finance app for
-Android (`az.cashelock.app`). Static files served by GitHub Pages. The pages
+Android (`az.cashelock.app`). Static files served by GitHub Pages at
+`https://cashelock.github.io/`. That address exists only while a GitHub
+organisation named `cashelock` owns this repository. The pages
 make no third-party requests: fonts, images, scripts and the app demo are all
 served from this repository. The demo itself, once a visitor starts it, asks
 the same two hosts as the app for exchange rates.
@@ -86,21 +88,21 @@ In the app repository, add a temporary, uncommitted `app.config.js`:
 module.exports = ({ config }) => ({
   ...config,
   web: { ...config.web, output: "single" },
-  experiments: { ...config.experiments, baseUrl: "/cashelock.github.io/app" },
+  experiments: { ...config.experiments, baseUrl: "/app" },
 });
 ```
 
 Run `npx expo export -p web --output-dir <this repo>/app`, then delete
 `app.config.js` and run `python tools/build.py`, which adds the Cyrillic
-fallback font to `app/index.html`. For a site served at a domain root, use `baseUrl: "/app"`.
+fallback font to `app/index.html`. `/app` is right for a site at a domain
+root; under a project path it needs that path in front.
 
 ## Preview
 
-The demo needs the published path, so serve the parent folder of a folder
-named `cashelock.github.io`:
+Serve this folder itself, because the demo expects to be at `/app`:
 
 ```bash
 python -m http.server 8765 --bind 127.0.0.1
 ```
 
-Then open `http://127.0.0.1:8765/cashelock.github.io/`.
+Then open `http://127.0.0.1:8765/`.

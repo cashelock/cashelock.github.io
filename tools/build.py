@@ -17,7 +17,7 @@ VIEWS = ["home", "add", "budgets", "analytics", "calendar"]
 ASSET_VERSION = "37"
 # Public address. Only head tags that must be absolute use it. Change it here
 # if the site moves.
-SITE = "https://lvusall.github.io/cashelock.github.io/"
+SITE = "https://cashelock.github.io/"
 
 e = lambda s: html.escape(str(s), quote=True)
 
