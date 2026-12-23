@@ -78,7 +78,7 @@ h3 { font: 600 21px/1.3 var(--text); letter-spacing: -0.01em; text-wrap: balance
 .nav ul { display: none; gap: 32px; }
 .nav li a { color: var(--ink-2); text-decoration: none; font-size: 16px; padding: 12px 0; }
 .nav li a:hover { color: var(--ink); }
-.nav .btn { min-height: 44px; padding-inline: 18px; font-size: 16px; }
+.nav .btn { min-height: 44px; padding-inline: 18px; font-size: 16px; white-space: nowrap; }
 
 /* ---------- The chart: tagline, phone and controls ---------- */
 .phrase { font: 400 min(27.8vw, 164px) / 0.88 var(--tall); white-space: nowrap; }
@@ -97,7 +97,9 @@ h3 { font: 600 21px/1.3 var(--text); letter-spacing: -0.01em; text-wrap: balance
 .money .bar { order: 4; background: var(--bar-1); }
 .control .bar { order: 5; background: var(--bar-3); color: var(--on-bar-3); }
 .device-bar { display: none; }
-.bar :focus-visible { outline-color: currentColor; }
+/* The ring is drawn on the bar, not on the button, so it takes the bar's text colour. */
+.money .bar :focus-visible { outline-color: var(--on-bar); }
+.control .bar :focus-visible { outline-color: var(--on-bar-3); }
 .ask { display: block; margin-bottom: 10px; font-size: 16px; font-weight: 500; }
 
 .views { display: flex; gap: 4px; margin-inline: calc(var(--edge) * -1); padding: 4px var(--edge); overflow-x: auto; scrollbar-width: none; }
@@ -195,6 +197,22 @@ h3 { font: 600 21px/1.3 var(--text); letter-spacing: -0.01em; text-wrap: balance
   .intro .btn { min-height: 48px; padding-inline: 20px; font-size: 16px; }
   .intro .status { margin-top: 10px; }
   .views button { min-height: 44px; font-size: 17px; }
+}
+
+/* The smallest phones: the longest button (Russian) still has to fit beside the name. */
+@media (max-width: 359px) { .nav .wrap { gap: 12px; } .nav .brand { font-size: 18px; } .nav .btn { padding-inline: 14px; font-size: 15px; } }
+
+/* Tablets: the phrases and the phone side by side, the two sets of controls under them. */
+@media (min-width: 700px) and (max-width: 1099px) {
+  .chart { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); grid-template-rows: auto auto auto 1fr auto; padding-top: 28px; }
+  .phrase { grid-column: 1; font-size: min(14.6vw, 150px); }
+  .intro { grid-area: 4 / 1; margin: 28px 24px 40px 0; }
+  .stage { grid-area: 1 / 2 / span 4 / auto; align-content: end; margin: 0; padding: 0 0 28px; }
+  .stage .phone { --pw: min(35vw, 320px); }
+  .money .bar { grid-area: 5 / 1; margin-right: 0; }
+  .control .bar { grid-area: 5 / 2; margin-left: 0; padding-left: 32px; }
+  .bar { padding-block: 32px 36px; }
+  .views { flex-direction: column; margin: 0; padding: 0 32px 0 0; overflow: visible; }
 }
 
 /* ---------- One month ---------- */

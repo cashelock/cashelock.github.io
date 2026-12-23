@@ -65,7 +65,8 @@ Device holds the phone, Control changes the theme, the language and the lock.
 - The amounts in "One month" add up to the balance on the phone's screen.
   Change one and the other has to follow (`DAYS` in `tools/build.py`,
   `sampleMonth` in `assets/site.js`).
-- Below 1100 px the three phrases stack and the bars stand behind the phone.
+- From 700 to 1099 px the phrases stand beside the phone and the two sets of
+  controls share a row under them. Below 700 px everything stacks.
 - The pages follow the system theme. The theme buttons change the page and the
   phone together, and last until the tab is closed.
 
