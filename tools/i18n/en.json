@@ -33,6 +33,8 @@
     "lead": "An Android™ app for writing down what you earn, spend and plan. There is no account to open, and what you write stays encrypted on your phone.",
     "live": "Run the app here",
     "live_stop": "Stop the app",
+    "back": "Back to the site",
+    "opening": "Opening…", "sample": "With sample entries",
     "status": "Coming soon on Google Play.",
     "ask_view": "What should the phone show?",
     "views": [
@@ -116,7 +118,7 @@
   },
   "month": {
     "h": "One month with Cashelock.",
-    "lead": "Go through December day by day. The balance moves with every entry, and it is the same figure the phone shows.",
+    "lead": "Go through December day by day. The balance moves with every entry, and it is the same figure the app shows.",
     "date": "December {}",
     "total": "Total balance",
     "days": [

@@ -14,7 +14,7 @@ import re
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 LANGS = ["az", "en", "ru", "tr"]
 VIEWS = ["home", "add", "budgets", "analytics", "calendar"]
-ASSET_VERSION = "38"
+ASSET_VERSION = "39"
 # Public address. Only head tags that must be absolute use it. Change it here
 # if the site moves.
 SITE = "https://cashelock.github.io/"
@@ -23,6 +23,9 @@ e = lambda s: html.escape(str(s), quote=True)
 
 MARK = '<span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>'
 LOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="11" width="15" height="9.5" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg>'
+BACK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>'
+# A small page has no phone picture, so it downloads none.
+BLANK = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
 STATUS_BAR = ('<div class="top" aria-hidden="true">21:40<span>'
               '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.5 1.6 8.9a15 15 0 0 1 20.8 0z"/></svg>'
               '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 3v18H4z"/></svg>'
@@ -42,8 +45,9 @@ def absolute(t):
 
 def phone(t, r):
     src = f'{r}assets/screens/{t["lang"]}/'
-    return (f'<div class="phone" data-src="{src}" data-names="{e(json.dumps(t["hero"]["names"], ensure_ascii=False))}"><div class="glass">{STATUS_BAR}<span class="cam" aria-hidden="true"></span>'
-            f'<div class="screen"><picture><source srcset="{src}dark-home.webp" media="(prefers-color-scheme: dark)">'
+    return (f'<div class="phone" data-src="{src}" data-names="{e(json.dumps(t["hero"]["names"], ensure_ascii=False))}"><div class="glass">'
+            f'<div class="leave"><button type="button" data-leave>{BACK}{e(t["hero"]["back"])}</button><span role="status" data-opening="{e(t["hero"]["opening"])}" data-ready="{e(t["hero"]["sample"])}"></span></div>{STATUS_BAR}<span class="cam" aria-hidden="true"></span>'
+            f'<div class="screen"><picture><source srcset="{BLANK}" media="(max-width: 699px)"><source srcset="{src}dark-home.webp" media="(prefers-color-scheme: dark)">'
             f'<img src="{src}light-home.webp" alt="{e(t["hero"]["views"][0][1])}" width="880" height="1760" fetchpriority="high"></picture>'
             f'<iframe title="{e(t["hero"]["frame"])}" data-src="{r}app/" hidden></iframe></div></div></div>')
 
@@ -81,7 +85,7 @@ def hero(t, all_t, r):
           <div><span class="ask" id="ask-lang">{e(h["ask_lang"])}</span><nav class="pick" aria-labelledby="ask-lang">{langs}</nav></div>
           <button class="lock" type="button" data-lock aria-pressed="false">{LOCK}<span data-on="{e(h["lock"])}" data-off="{e(h["unlock"])}">{e(h["lock"])}</span></button>
         </div>
-        <p class="free">{"<br>".join(e(x) for x in h["free"])}</p>
+        <p class="free">{" ".join(f"<span>{e(x)}</span>" for x in h["free"])}</p>
       </div>
     </div>
   </div>

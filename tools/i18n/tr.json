@@ -33,6 +33,8 @@
     "lead": "Gelirinizi, giderinizi ve bütçenizi yazdığınız bir Android™ uygulaması. Hesap açmazsınız, yazdıklarınız telefonunuzda şifreli kalır.",
     "live": "Uygulamayı burada çalıştır",
     "live_stop": "Uygulamayı durdur",
+    "back": "Siteye dön",
+    "opening": "Açılıyor…", "sample": "Örnek kayıtlarla",
     "status": "Yakında Google Play'de.",
     "ask_view": "Telefonda ne görünsün?",
     "views": [
@@ -116,7 +118,7 @@
   },
   "month": {
     "h": "Cashelock ile bir ay.",
-    "lead": "Aralık ayını gün gün gezin. Bakiye her kayıtla değişir, telefondaki rakam da budur.",
+    "lead": "Aralık ayını gün gün gezin. Bakiye her kayıtla değişir, uygulamadaki rakam da budur.",
     "date": "{} Aralık",
     "total": "Toplam bakiye",
     "days": [

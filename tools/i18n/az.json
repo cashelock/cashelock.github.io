@@ -33,6 +33,8 @@
     "lead": "Gəlirinizi, xərcinizi və büdcənizi yazdığınız Android™ tətbiqi. Hesab açmırsınız, yazdıqlarınız telefonunuzda şifrələnmiş qalır.",
     "live": "Tətbiqi burada işə sal",
     "live_stop": "Tətbiqi dayandır",
+    "back": "Sayta qayıt",
+    "opening": "Açılır…", "sample": "Nümunə qeydlərlə",
     "status": "Google Play-də tezliklə.",
     "ask_view": "Telefonda nəyi görmək istəyirsiniz?",
     "views": [
@@ -116,7 +118,7 @@
   },
   "month": {
     "h": "Bir ay Cashelock ilə.",
-    "lead": "Dekabrı gün-gün keçin. Balans hər yazıdan sonra dəyişir, telefondakı rəqəm də budur.",
+    "lead": "Dekabrı gün-gün keçin. Balans hər yazıdan sonra dəyişir, tətbiqdəki rəqəm də budur.",
     "date": "{} dekabr",
     "total": "Ümumi balans",
     "days": [

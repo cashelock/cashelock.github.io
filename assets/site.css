@@ -116,6 +116,7 @@ h3 { font: 600 21px/1.3 var(--text); letter-spacing: -0.01em; text-wrap: balance
 .lock svg { width: 20px; height: 20px; }
 .lock:disabled { opacity: 0.55; cursor: default; transform: none; }
 .free { margin-top: 32px; font: 400 clamp(44px, 12.5vw, 64px) / 0.96 var(--tall); white-space: nowrap; }
+.free span { display: block; }
 
 /* ---------- The phone ---------- */
 .phone { --pw: min(70vw, 300px); position: relative; width: var(--pw); padding: calc(var(--pw) * 0.026); border-radius: calc(var(--pw) * 0.13); background: #08080a; box-shadow: 0 0 0 1px #4a4a55, 0 0 0 calc(var(--pw) * 0.011) #1f1f26, 0 calc(var(--pw) * 0.09) calc(var(--pw) * 0.16) calc(var(--pw) * -0.06) rgba(12, 6, 30, 0.55); }
@@ -135,6 +136,12 @@ h3 { font: 600 21px/1.3 var(--text); letter-spacing: -0.01em; text-wrap: balance
 /* The live app is laid out for a real phone's width and drawn at this one's. */
 .screen iframe { width: 393px; height: 786px; transform-origin: 0 0; transform: scale(var(--fit, 1)); background: inherit; }
 .under { margin-top: 18px; padding: 5px 16px; border-radius: 999px; background: var(--paper); font-size: 15px; font-weight: 500; text-align: center; transition: background-color 280ms ease; }
+
+/* The way out of the app when it fills a small screen. */
+.leave { display: none; align-items: center; justify-content: space-between; gap: 16px; height: 52px; padding: 0 16px 0 8px; font-size: 15px; }
+.leave button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; border-radius: 999px; font-weight: 500; }
+.leave svg { width: 20px; height: 20px; }
+.leave span { opacity: 0.72; }
 
 /* Without scripts the buttons can do nothing, so they are not shown. */
 :root:not(.js) :is([data-live], [data-lock], .views, #ask-view), :root:not(.js) .controls > :has([data-theme-set]) { display: none; }
@@ -214,6 +221,40 @@ h3 { font: 600 21px/1.3 var(--text); letter-spacing: -0.01em; text-wrap: balance
   .control .bar { grid-area: 5 / 2; margin-left: 0; padding-left: 32px; }
   .bar { padding-block: 32px 36px; }
   .views { flex-direction: column; margin: 0; padding: 0 32px 0 0; overflow: visible; }
+}
+
+/* On a phone the visitor's own phone is the frame: no picture of one. The logo's
+   three bars lie on their side, each with a promise, and the app opens over the page. */
+@media (max-width: 699px) {
+  .money .bar, .stage > i, .under, .controls .lock, .controls > div:has([data-theme-set]) { display: none; }
+  .stage { display: contents; }
+  .phone:not(.full) { display: none; }
+  .control .bar { order: 3; display: flex; flex-direction: column; margin-top: 36px; padding: 0; background: none; color: inherit; }
+  .control .bar :focus-visible { outline-color: var(--link); }
+  .free { order: -1; display: grid; gap: 6px; margin: 0; font-size: clamp(46px, 14.6vw, 84px); line-height: 1; }
+  .free span { padding: 0.24em 0.5em 0.3em var(--edge); border-radius: 0 999px 999px 0; color: #fff; }
+  .free span:nth-child(1) { width: 62%; background: var(--bar-1); }
+  .free span:nth-child(2) { width: 80%; background: var(--bar-2); }
+  .free span:nth-child(3) { width: calc(100% - var(--edge)); background: var(--bar-3); color: var(--on-bar-3); }
+  .controls { margin: 28px var(--edge) 0; }
+  .controls > div:has(nav) { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+  .controls .ask { margin: 0; }
+  .controls .pick { flex: 0 1 260px; background: var(--line); }
+  .controls .pick [aria-current="true"] { background: var(--ink); color: var(--paper); }
+
+  /* One button at a time: the header's comes when the page's own has gone. */
+  .nav .btn { transition: opacity 160ms ease, visibility 160ms; }
+  .nav .btn.spare { opacity: 0; visibility: hidden; }
+
+  .phone.full { position: fixed; inset: 0; z-index: 60; width: auto; padding: 0; border-radius: 0; box-shadow: none; }
+  .full::before, .full::after, .full .top, .full .cam { display: none; }
+  .full .glass { display: flex; flex-direction: column; height: 100%; border-radius: 0; }
+  .full .leave { display: flex; flex: none; }
+  .full .screen { flex: 1; aspect-ratio: auto; }
+  .full .screen iframe { width: 100%; height: 100%; transform: none; transition: opacity 200ms ease; }
+  .full .screen img { object-fit: cover; object-position: top; opacity: 0.4; }
+  .full:not(.ready) .screen iframe { opacity: 0; }
+  :root:has(.phone.full) { overflow: hidden; }
 }
 
 /* ---------- One month ---------- */
@@ -354,4 +395,12 @@ h3 { font: 600 21px/1.3 var(--text); letter-spacing: -0.01em; text-wrap: balance
   @keyframes grow { from { transform: translateY(102%); } }
 }
 @media (max-width: 1099px) { .js .chart .bar { animation: none; } }
+@media (max-width: 699px) and (prefers-reduced-motion: no-preference) {
+  .js .free span { animation: reach 700ms var(--ease) backwards; }
+  .js .free span:nth-child(2) { animation-delay: 80ms; }
+  .js .free span:nth-child(3) { animation-delay: 160ms; }
+  .js .phone.full { animation: open 260ms var(--ease); }
+  @keyframes reach { from { clip-path: inset(0 100% 0 0 round 0 999px 999px 0); } to { clip-path: inset(0 0 0 0 round 0 999px 999px 0); } }
+  @keyframes open { from { opacity: 0; transform: translateY(24px); } }
+}
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0.01ms !important; animation: none !important; } }

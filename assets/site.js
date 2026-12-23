@@ -58,16 +58,23 @@ if (phone) {
   const screen = $(".screen", phone), frame = $("iframe", phone), under = $(".under");
   const views = $$("[data-view]"), themes = $$("[data-theme-set]");
   const lock = $("[data-lock]"), lockText = $("span", lock), live = $("[data-live]");
+  // A small screen shows no phone: the visitor's own is the frame, and the app opens over the page.
+  const small = matchMedia("(max-width: 699px)"), leave = $("[data-leave]");
   const state = { view: "home", theme: root.dataset.theme || (systemDark.matches ? "dark" : "light"), locked: false, live: false };
-  let turn = 0;
+  let turn = 0, waiting = 0;
 
-  // The first picture comes from <picture>, so it is right before this runs.
-  const first = $("img", screen), start = first.cloneNode();
-  start.src = first.currentSrc || first.src;
-  $("picture", screen).replaceWith(start);
+  // The first picture comes from <picture>, so it is right before this runs. A small
+  // page keeps the empty one. Not currentSrc: on a slow line it can still be blank
+  // here, and a dark page then showed the light picture.
+  if (!small.matches) {
+    const start = $("img", screen).cloneNode();
+    start.src = `${phone.dataset.src}${state.theme}-home.webp`;
+    $("picture", screen).replaceWith(start);
+  }
 
   /** Show a screen: the new picture is ready before the old one fades off it. */
   async function paint() {
+    if (small.matches) return;
     const mine = ++turn;
     const next = new Image(880, 1760);
     next.src = `${phone.dataset.src}${state.theme}-${state.locked ? "lock" : state.view}.webp`;
@@ -104,6 +111,50 @@ if (phone) {
     label();
     if (!on) paint();
   }
+  /** Everything beside the open app is out of reach until it is closed. */
+  function rest(off) {
+    for (let el = phone; el !== document.body; el = el.parentElement) {
+      for (const other of el.parentElement.children) if (other !== el) other.inert = off;
+    }
+  }
+  /** The app is a few megabytes: until it has drawn itself, its picture stands in. */
+  function waitForApp() {
+    const note = $("[role=status]", leave.parentElement), still = new Image(880, 1760);
+    note.textContent = note.dataset.opening;
+    still.src = `${phone.dataset.src}${state.theme}-home.webp`;
+    still.alt = "";
+    screen.replaceChildren(still, frame);
+    phone.classList.remove("ready");
+    clearInterval(waiting);
+    waiting = setInterval(() => {
+      if (!((frame.contentDocument?.body?.innerText.length ?? 0) > 60)) return;
+      clearInterval(waiting);
+      phone.classList.add("ready");
+      note.textContent = note.dataset.ready;
+    }, 150);
+  }
+  function openFull() {
+    if (phone.classList.contains("full")) return;
+    history.pushState({ app: true }, "");
+    phone.classList.add("full");
+    rest(true);
+    waitForApp();
+    setLive(true);
+    leave.focus({ preventScroll: true });
+  }
+  function closeFull() {
+    if (!phone.classList.contains("full")) return;
+    clearInterval(waiting);
+    frame.removeAttribute("src");
+    phone.classList.remove("full");
+    rest(false);
+    setLive(false);
+    live.focus({ preventScroll: true });
+  }
+  // The phone's own Back closes the app, not the site.
+  addEventListener("popstate", closeFull);
+  leave.addEventListener("click", () => history.back());
+  small.addEventListener("change", () => { if (!small.matches) { closeFull(); paint(); } });
   const toPhone = () => phone.scrollIntoView({ block: "center", behavior: calm.matches ? "auto" : "smooth" });
   /** On a narrow page the controls sit below the phone: bring it back when most of it is out of view. */
   const seePhone = () => {
@@ -126,12 +177,15 @@ if (phone) {
     if (state.live) startApp(); else paint();
   }));
   lock.addEventListener("click", () => { state.locked = !state.locked; label(); paint(); seePhone(); });
-  live.addEventListener("click", () => { setLive(!state.live); if (state.live) toPhone(); });
+  live.addEventListener("click", () => { if (small.matches) return openFull(); setLive(!state.live); if (state.live) toPhone(); });
   $$("[data-live-link]").forEach((a) => a.addEventListener("click", (ev) => {
     ev.preventDefault();
+    if (small.matches) return openFull();
     if (!state.live) setLive(true);
     toPhone();
   }));
+  const headLink = $(".nav [data-live-link]");
+  new IntersectionObserver(([seen]) => headLink.classList.toggle("spare", seen.isIntersecting), { rootMargin: "-64px 0px 0px" }).observe(live);
   systemDark.addEventListener("change", (m) => {
     if (root.dataset.theme) return;
     state.theme = m.matches ? "dark" : "light";
