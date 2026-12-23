@@ -3,7 +3,7 @@
   "name": "Azərbaycanca",
   "short": "AZ",
   "meta": {
-    "title": "Cashelock: pulunuzun hesabı öz telefonunuzda",
+    "title": "Cashelock: pulunuzun qeydləri öz telefonunuzda",
     "desc": "Android üçün gəlir və xərc dəftəri. Hesab açmırsınız, reklam görmürsünüz, qeydləriniz telefonunuzda şifrələnmiş qalır."
   },
   "skip": "Məzmuna keç",
@@ -100,7 +100,7 @@
     "out_h": "Çıxan sorğu, olduğu kimi",
     "out": [
       "Mərkəzi Bankın məzənnə cədvəli. Sorğuda yalnız günün tarixi var. Uğurlu yükləmədən sonra tətbiq 24 saat ərzində yenidən soruşmur.",
-      "Açdığınız hər sayt kimi, bank da IP ünvanınızı görür. Bülleten çıxmayan günlərdə cədvəl open.er-api.com ünvanından gəlir."
+      "Açdığınız hər sayt kimi, bank da IP ünvanınızı görür. Bülleten çıxmayan günlərdə cədvəl open.er-api.com ünvanından gəlir. Bülletendə məzənnə qeyri-adi dəyişəndə də tətbiq həmin ünvanla tutuşdurur."
     ],
     "facts": [
       [
@@ -129,9 +129,9 @@
         "Üç cüzdan: Bank kartı 2.490 manat, Nağd 120 manat, Səyahət 0 dollar"
       ],
       [
-        "Mağazadan çıxıb qəbzi çəkdiniz",
+        "Mağazadan çıxıb çekin şəklini çəkdiniz",
         "Məbləği, mağazanı və tarixi telefon özü oxuyur. Yoxlayıb təsdiqləyirsiniz. Şəkil saxlanılmır və heç yerə getmir.",
-        "Qəbzdən oxunan sahələr: 48,30 manat, Market, 5 dekabr"
+        "Çekdən oxunan sahələr: 48,30 manat, Market, 5 dekabr"
       ],
       [
         "Səfər üçün dollar ayırdınız",
@@ -139,7 +139,7 @@
         "Bank kartından 170,11 manat çıxdı, Səyahət cüzdanına 100 dollar gəldi"
       ],
       [
-        "Abunəlik özü yazıldı",
+        "Abunəlik avtomatik yazıldı",
         "Ödəniş gününü bir dəfə göstərirsiniz. Vaxtı çatandan sonra tətbiqi açanda xərc dəftərə düşür.",
         "Musiqi abunəliyi, 9,90 manat xərc"
       ],
@@ -204,7 +204,7 @@
       ],
       [
         "İxrac",
-        "Əməliyyatlar CSV cədvəli kimi çıxır. Bu fayl şifrələnmir, haraya gedəcəyini siz seçirsiniz."
+        "Əməliyyatlar CSV və ya JSON faylı, yaxud mətn hesabatı kimi çıxır. Bu fayllar şifrələnmir, haraya gedəcəyini siz seçirsiniz."
       ],
       [
         "Görünüş",
@@ -225,11 +225,11 @@
       ],
       [
         "Bank hesabıma qoşulur?",
-        "Yox. Xərci özünüz yazırsınız və ya qəbzi çəkirsiniz. Tətbiq bank girişinizi heç vaxt istəmir."
+        "Yox. Xərci özünüz yazırsınız və ya çekin şəklini çəkirsiniz. Tətbiq bank girişinizi heç vaxt istəmir."
       ],
       [
         "İnternetsiz işləyir?",
-        "Bəli. İnternet yalnız məzənnəni yeniləmək üçün lazımdır. Bağlantı yoxdursa, son yüklənən məzənnə işlədilir."
+        "Bəli. İnternet yalnız məzənnəni yeniləmək üçün lazımdır. Bağlantı yoxdursa, son yüklənən məzənnə işlədilir. Tətbiq hələ heç vaxt internetə çıxmayıbsa, içindəki hazır məzənnələri götürür."
       ],
       [
         "Hansı valyutalar var?",
@@ -249,7 +249,7 @@
       ],
       [
         "Bu səhifədəki tətbiq əsldir?",
-        "Bəli, eyni koddur. Yazdıqlarınız yalnız bu brauzerdə qalır, amma burada şifrələnmir. Barmaq izi və qəbz skaneri yalnız Android-də işləyir."
+        "Bəli, eyni koddur. Yazdıqlarınız yalnız bu brauzerdə qalır, amma burada şifrələnmir. Barmaq izi və çek skaneri yalnız Android-də işləyir."
       ]
     ]
   },
@@ -272,7 +272,7 @@
     "items": [
       [
         "PIN kodu unutmuşam",
-        "PIN kodu sıfırlamaq mümkün deyil, kilid buna görə kiliddir. Barmaq izi qoşulubsa, onunla açın. Qoşulmayıbsa, tətbiqi silib yenidən quraşdırın və nüsxə faylınızdan bərpa edin. Nüsxə yoxdursa, qeydlər geri qayıtmır."
+        "PIN kodu sıfırlamaq mümkün deyil, bunu biz də edə bilmərik. Barmaq izi qoşulubsa, onunla açın. Qoşulmayıbsa, tətbiqi silib yenidən quraşdırın və nüsxə faylınızdan bərpa edin. Nüsxə yoxdursa, qeydlər geri qayıtmır."
       ],
       [
         "Nüsxə faylının parolunu unutmuşam",
@@ -287,8 +287,8 @@
         "Ayrı-ayrı yazıları tətbiqin içindən silin. Hamısını silmək üçün tətbiqi silin və ya Android Parametrlərində Tətbiqlər, Cashelock, Yaddaş, Məlumatları təmizlə seçin. Bizdə surət yoxdur, ona görə bizə müraciət etməyə ehtiyac da yoxdur."
       ],
       [
-        "Qəbz səhv oxundu",
-        "Solğun və ya əzik qəbzlərdə bu olur. Məbləği formada düzəldin: siz təsdiqləməyincə heç nə yazılmır."
+        "Çek səhv oxundu",
+        "Solğun və ya əzik çeklərdə bu olur. Məbləği formada düzəldin: siz təsdiqləməyincə heç nə yazılmır."
       ],
       [
         "Məzənnə köhnədir",

@@ -41,7 +41,7 @@
     "views": [
       [
         "Balance",
-        "Total balance, wallets and this month's spending"
+        "Total balance, wallets and this month’s spending"
       ],
       [
         "Adding an expense",
@@ -53,7 +53,7 @@
       ],
       [
         "Analytics",
-        "This month's spending by category"
+        "This month’s spending by category"
       ],
       [
         "Calendar",
@@ -61,7 +61,7 @@
       ]
     ],
     "frame": "Cashelock running in the browser",
-    "shown": "The app's own screen",
+    "shown": "The app’s own screen",
     "running": "The app is running, tap it",
     "locked": "Locked, asking for the PIN",
     "ask_theme": "Theme",
@@ -99,8 +99,8 @@
     "words": "Amounts. Wallets. Categories. Budgets. Goals. Debts. Subscriptions. Notes.",
     "out_h": "The request, as it is sent",
     "out": [
-      "The Central Bank of Azerbaijan's rate table. The request carries only today's date. After a successful download the app does not ask again for 24 hours.",
-      "Like any site you open, the bank sees your IP address. On days with no bulletin the table comes from open.er-api.com."
+      "The Central Bank of Azerbaijan’s rate table. The request carries only today’s date. After a successful download the app does not ask again for 24 hours.",
+      "Like any site you open, the bank sees your IP address. On days with no bulletin the table comes from open.er-api.com. The app also compares with it when a rate in the bulletin jumps."
     ],
     "facts": [
       [
@@ -109,7 +109,7 @@
       ],
       [
         "Google backup is off",
-        "Android does not copy this app's data to the cloud."
+        "Android does not copy this app’s data to the cloud."
       ],
       [
         "We run no server",
@@ -204,7 +204,7 @@
       ],
       [
         "Export",
-        "Transactions come out as a CSV table. That file is not encrypted, and you choose where it goes."
+        "Transactions come out as CSV or JSON, or as a text report. These files are not encrypted, and you choose where they go."
       ],
       [
         "Look",
@@ -229,7 +229,7 @@
       ],
       [
         "Does it work offline?",
-        "Yes. The internet is only used to refresh currency rates. Without a connection the app uses the last rates it fetched."
+        "Yes. The internet is only used to refresh currency rates. Without a connection the app uses the last rates it fetched. If it has never been online, it uses the rates built into it."
       ],
       [
         "Which currencies are there?",
@@ -272,7 +272,7 @@
     "items": [
       [
         "I forgot my PIN",
-        "A PIN cannot be reset, which is what makes it a lock. If fingerprint unlock is on, use that. If not, uninstall the app, install it again and restore your backup file. Without a backup the records cannot be recovered."
+        "A PIN cannot be reset, not even by us. If fingerprint unlock is on, use that. If not, uninstall the app, install it again and restore your backup file. Without a backup the records cannot be recovered."
       ],
       [
         "I forgot my backup passphrase",

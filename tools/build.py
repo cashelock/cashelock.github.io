@@ -288,11 +288,16 @@ def shell(t, all_t, r, title, desc, body, page=""):
 '''
 
 
-def demo_cyrillic():
-    """The app's typeface has no Cyrillic. A phone fills in with Roboto and so
-    does the demo. Safe to run again after a new export."""
+def demo_page():
+    """What a new export of the demo lacks. Its typeface has no Cyrillic: a phone
+    fills in with Roboto and so does the demo. And it is a part of the site, not a
+    page of its own to be found in a search. Safe to run again."""
     f = ROOT / "app" / "index.html"
     s = f.read_text(encoding="utf-8")
+    if 'name="robots"' not in s:
+        s = s.replace("</head>", '<meta name="robots" content="noindex"></head>', 1)
+        f.write_text(s, encoding="utf-8", newline="\n")
+        print("patched app/index.html: noindex")
     if "cyrillic-fallback" in s:
         return
     weights = {"400Regular": "400", "500Medium": "500", "600SemiBold": "600", "700Bold": "600"}
@@ -309,7 +314,7 @@ def write(path, text):
 
 
 def main():
-    demo_cyrillic()
+    demo_page()
     all_t = [json.loads((ROOT / "tools" / "i18n" / f"{c}.json").read_text(encoding="utf-8")) for c in LANGS]
     for t in all_t:
         root = t["lang"] == "az"

@@ -14,10 +14,12 @@ const SETTINGS = "finmaster\\finmaster-settings", DATA = "finmaster\\finmaster-d
 function sampleMonth([card, cash, trip, salary, music, laptop, friend, book, power, groceries, taxi, forTrip, dinner, market]) {
   const id = () => crypto.randomUUID();
   const [w1, w2, w3] = [id(), id(), id()];
+  // The entries keep to the current month, so "this month" adds up on the 2nd as it does on the 23rd.
+  const now = new Date(), share = Math.min(1, (now.getDate() - 1) / 22);
   const ago = (days) => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - days); return d.toISOString(); };
-  const tx = (type, amount, category, days, walletId, description, more = {}) => ({ id: id(), type, amount, category, description, walletId, date: ago(days), currency: "AZN", source: "manual", ...more });
+  const tx = (type, amount, category, days, walletId, description, more = {}) => ({ id: id(), type, amount, category, description, walletId, date: ago(Math.round(days * share)), currency: "AZN", source: "manual", ...more });
   const budget = (category, limit) => ({ id: id(), category, limit, period: "monthly", currency: "AZN" });
-  const now = new Date(), month = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+  const month = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
   return {
     wallets: [
       { id: w1, name: card, type: "bank", openingBalance: 64000, currency: "AZN", icon: "CreditCard", gradientColors: ["#2563EB", "#1E40AF"] },

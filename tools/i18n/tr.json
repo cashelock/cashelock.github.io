@@ -3,7 +3,7 @@
   "name": "Türkçe",
   "short": "TR",
   "meta": {
-    "title": "Cashelock: paranızın hesabı kendi telefonunuzda",
+    "title": "Cashelock: paranızın kayıtları kendi telefonunuzda",
     "desc": "Android için gelir ve gider defteri. Hesap yok, reklam yok, yazdıklarınız telefonunuzda şifreli kalır."
   },
   "skip": "İçeriğe geç",
@@ -36,7 +36,7 @@
     "back": "Siteye dön",
     "opening": "Açılıyor…", "sample": "Örnek kayıtlarla",
     "failed": "Açılmadı", "failed_help": "Uygulama yüklenmedi. İnternetinizi kontrol edip yeniden deneyin.",
-    "status": "Yakında Google Play'de.",
+    "status": "Yakında Google Play’de.",
     "ask_view": "Telefonda ne görünsün?",
     "views": [
       [
@@ -99,8 +99,8 @@
     "words": "Tutarlar. Cüzdanlar. Kategoriler. Bütçeler. Hedefler. Borçlar. Abonelikler. Notlar.",
     "out_h": "Çıkan istek, olduğu gibi",
     "out": [
-      "Azerbaycan Merkez Bankası'nın kur tablosu. İstekte yalnızca günün tarihi var. Başarılı bir indirmeden sonra uygulama 24 saat yeniden sormaz.",
-      "Açtığınız her site gibi banka da IP adresinizi görür. Bülten çıkmayan günlerde tablo open.er-api.com adresinden gelir."
+      "Azerbaycan Merkez Bankası’nın kur tablosu. İstekte yalnızca günün tarihi var. Başarılı bir indirmeden sonra uygulama 24 saat yeniden sormaz.",
+      "Açtığınız her site gibi banka da IP adresinizi görür. Bülten çıkmayan günlerde tablo open.er-api.com adresinden gelir. Bültendeki bir kur olağandışı değişirse uygulama o adresle karşılaştırır."
     ],
     "facts": [
       [
@@ -129,7 +129,7 @@
         "Üç cüzdan: Banka kartı 2.490 manat, Nakit 120 manat, Seyahat 0 dolar"
       ],
       [
-        "Marketten çıkarken fişi çektiniz",
+        "Marketten çıkarken fişin fotoğrafını çektiniz",
         "Tutarı, mağazayı ve tarihi telefon kendisi okur. Kontrol edip onaylarsınız. Fotoğraf saklanmaz, hiçbir yere gitmez.",
         "Fişten okunan alanlar: 48,30 manat, Market, 5 Aralık"
       ],
@@ -139,24 +139,24 @@
         "Banka kartından 170,11 manat çıktı, Seyahat cüzdanına 100 dolar geldi"
       ],
       [
-        "Abonelik kendi yazıldı",
+        "Abonelik kendiliğinden kaydedildi",
         "Ödeme gününü bir kez belirlersiniz. O günden sonra uygulamayı ilk açtığınızda gider deftere işlenir.",
         "Müzik aboneliği, 9,90 manat gider"
       ],
       [
-        "Elvin'e kitap parası verdiniz",
+        "Elvin’e kitap parası verdiniz",
         "Kim size, siz kime borçlusunuz, ne kadar kaldı ve ne zamana kadar: hepsi tek listede.",
         "Elvin size 50 manat borçlu"
       ],
       [
         "Laptop için biriktiriyorsunuz",
         "Hedefe bir tutar ve bir tarih verirsiniz. Ayırdığınız para toplam bakiyede ayrıca gösterilir.",
-        "Laptop hedefi: 1.800 manatın 650'si birikti"
+        "Laptop hedefi: 1.800 manatın 650’si birikti"
       ],
       [
         "Yemek bütçesi bitmek üzere",
-        "Bütçe yüzde 85'e ulaşınca telefon haber verir. Limit haftalık, aylık ya da yıllık olabilir.",
-        "Yemek bütçesi: 250 manatın 215'i harcandı, 35 kaldı"
+        "Bütçe yüzde 85’e ulaşınca telefon haber verir. Limit haftalık, aylık ya da yıllık olabilir.",
+        "Yemek bütçesi: 250 manatın 215’i harcandı, 35 kaldı"
       ],
       [
         "Para nereye gitti",
@@ -177,9 +177,9 @@
       "date": "Tarih",
       "d5": "5 Aralık 2026",
       "music": "Müzik",
-      "sub_day": "Her ayın 14'ü",
+      "sub_day": "Her ayın 14’ü",
       "friend": "Elvin",
-      "owes": "Size borçlu, 15 Ocak'a kadar",
+      "owes": "Size borçlu, 15 Ocak’a kadar",
       "laptop": "Laptop",
       "food": "Yemek",
       "left": "Kalan",
@@ -196,7 +196,7 @@
     "rows": [
       [
         "Kilit",
-        "Altı haneli PIN kodu, isterseniz parmak izi. Beş yanlış PIN'den sonra uygulama bekletir."
+        "Altı haneli PIN kodu, isterseniz parmak izi. Beş yanlış PIN’den sonra uygulama bekletir."
       ],
       [
         "Yedek",
@@ -204,7 +204,7 @@
       ],
       [
         "Dışa aktarma",
-        "İşlemler CSV tablosu olarak çıkar. Bu dosya şifrelenmez, nereye gideceğini siz seçersiniz."
+        "İşlemler CSV ya da JSON dosyası veya metin raporu olarak çıkar. Bu dosyalar şifrelenmez, nereye gideceklerini siz seçersiniz."
       ],
       [
         "Görünüm",
@@ -225,11 +225,11 @@
       ],
       [
         "Bankama bağlanıyor mu?",
-        "Hayır. Gideri kendiniz yazarsınız ya da fişi çekersiniz. Uygulama banka girişinizi hiçbir zaman istemez."
+        "Hayır. Gideri kendiniz yazarsınız ya da fişin fotoğrafını çekersiniz. Uygulama banka girişinizi hiçbir zaman istemez."
       ],
       [
         "İnternetsiz çalışır mı?",
-        "Evet. İnternet yalnızca kurları yenilemek için gerekir. Bağlantı yoksa son indirilen kurlar kullanılır."
+        "Evet. İnternet yalnızca kurları yenilemek için gerekir. Bağlantı yoksa son indirilen kurlar kullanılır. Uygulama hiç internete bağlanmadıysa içindeki hazır kurları kullanır."
       ],
       [
         "Hangi para birimleri var?",
@@ -249,18 +249,18 @@
       ],
       [
         "Bu sayfadaki uygulama gerçek mi?",
-        "Evet, aynı kod. Yazdıklarınız yalnızca bu tarayıcıda kalır ama burada şifrelenmez. Parmak izi ve fiş tarayıcı yalnızca Android'de çalışır."
+        "Evet, aynı kod. Yazdıklarınız yalnızca bu tarayıcıda kalır ama burada şifrelenmez. Parmak izi ve fiş tarayıcı yalnızca Android’de çalışır."
       ]
     ]
   },
   "end": {
-    "h": "Yakında Google Play'de.",
+    "h": "Yakında Google Play’de.",
     "lead": "Tarih henüz belli değil. Uygulama mağazaya çıkınca bağlantı burada olacak. O zamana kadar bu sayfada kullanın."
   },
   "footer": {
     "support": "Destek",
     "privacy": "Gizlilik politikası (EN)",
-    "legal": "Google Play ve Android, Google LLC'nin ticari markalarıdır. © 2026 Cashelock"
+    "legal": "Google Play ve Android, Google LLC’nin ticari markalarıdır. © 2026 Cashelock"
   },
   "support": {
     "title": "Cashelock: destek",
@@ -272,7 +272,7 @@
     "items": [
       [
         "PIN kodumu unuttum",
-        "PIN kodu sıfırlanamaz, onu kilit yapan da budur. Parmak izi açıksa onunla girin. Değilse uygulamayı kaldırıp yeniden kurun ve yedek dosyanızdan geri yükleyin. Yedek yoksa kayıtlar geri gelmez."
+        "PIN kodu sıfırlanamaz, bunu biz de yapamayız. Parmak izi açıksa onunla girin. Değilse uygulamayı kaldırıp yeniden kurun ve yedek dosyanızdan geri yükleyin. Yedek yoksa kayıtlar geri gelmez."
       ],
       [
         "Yedek parolamı unuttum",
