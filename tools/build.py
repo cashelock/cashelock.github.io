@@ -302,8 +302,9 @@ def demo_page():
         print("patched app/index.html: noindex")
     if "demo-colours" not in s:
         # Android can darken light pages by itself: the app has its own dark theme.
-        # And a switch that is on gets a green thumb in the web build, whatever the accent.
-        fix = ':root{color-scheme:only light}[role="switch"]:has(>input:checked)>div:nth-of-type(2){background-color:#fff!important}'
+        # A switch that is on gets a green thumb in the web build, whatever the accent. And
+        # sums that Android shrinks to fit their card (adjustsFontSizeToFit) are cut off here.
+        fix = ':root{color-scheme:only light}[role="switch"]:has(>input:checked)>div:nth-of-type(2){background-color:#fff!important}[style*="JetBrainsMono_600SemiBold"][style*="font-size: 18px"]{font-size:min(18px,3.9vw)!important}'
         s = s.replace("</head>", f'<style id="demo-colours">{fix}</style></head>', 1)
         f.write_text(s, encoding="utf-8", newline="\n")
         print("patched app/index.html: colours")

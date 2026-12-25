@@ -78,6 +78,8 @@ Device holds the phone, Control changes the theme, the language and the lock.
   closed. The change goes over the page as the three bars: dark rises, light
   lets it sink. On a phone a theme picked inside the app is the page's theme
   too, so it is still there after closing the app.
+- With no theme chosen the app is on "System": it follows the device by itself
+  and is not restarted.
 - Every page says `color-scheme: only light` when it is light. Without `only`,
   Chrome's "Dark theme for websites" on Android greys a page set to light.
 - The lock is opened by the lock button only. A view picked while it is locked
@@ -107,8 +109,9 @@ module.exports = ({ config }) => ({
 
 Run `npx expo export -p web --output-dir <this repo>/app`, then delete
 `app.config.js` and run `python tools/build.py`, which adds the Cyrillic
-fallback font to `app/index.html`, keeps that page out of search results and
-stops the browser from darkening it. `/app` is right for a site at a domain
+fallback font to `app/index.html`, keeps that page out of search results,
+stops the browser from darkening it and mends two things the web build shows
+differently from Android (`demo_page`). `/app` is right for a site at a domain
 root; under a project path it needs that path in front.
 
 ## Publishing

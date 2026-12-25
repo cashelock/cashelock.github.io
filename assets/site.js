@@ -150,8 +150,9 @@ if (phone) {
   const views = $$("[data-view]"), lock = $("[data-lock]"), lockText = $("span", lock), live = $("[data-live]"), leave = $("[data-leave]");
   // A small screen shows no phone: the visitor's own is the frame, and the app opens over the page.
   const small = matchMedia("(max-width: 699px), (max-width: 1099px) and (max-height: 480px)");
-  /** app: "" while it is not running, then "opening", "ready" or "failed". own: the theme picked inside it. */
-  const state = { view: "home", locked: false, app: "", own: "", sample: true };
+  /** app: "" while it is not running, then "opening", "ready" or "failed". own: the theme picked inside it.
+      follows: the app is on "System" and changes with the visitor's device by itself. */
+  const state = { view: "home", locked: false, app: "", own: "", follows: true, sample: true };
   const full = () => phone.classList.contains("full");
   /** The strip above the screen is part of what the screen shows. */
   const tint = () => phone.classList.toggle("dark", ((!state.locked && state.own) || themeNow()) === "dark");
@@ -201,10 +202,10 @@ if (phone) {
 
   /** The app is a few megabytes: until it has drawn itself, its picture stands in. */
   function startApp() {
-    Object.assign(state, { app: "opening", own: "", sample: prepareApp(themeNow(), JSON.parse(phone.dataset.names)) });
+    Object.assign(state, { app: "opening", own: "", follows: !root.dataset.theme, sample: prepareApp(root.dataset.theme || "system", JSON.parse(phone.dataset.names)) });
     frame.hidden = false;
     // The page being left still shows its text for a moment: do not take it for the new one.
-    if (frame.contentDocument) frame.contentDocument.documentElement.dataset.left = "yes";
+    if (frame.contentDocument?.documentElement) frame.contentDocument.documentElement.dataset.left = "yes";
     // Not frame.src: that would add a step to the visitor's Back.
     frame.contentWindow.location.replace(new URL(frame.dataset.src, location.href));
     // So that the lock covers the app at once, on a slow line too.
@@ -234,9 +235,19 @@ if (phone) {
   /** The app changes its colours under a sheet of the new page colour: the strip above
       the screen goes with the sheet, not after it. */
   function followSheet(app) {
+    const follow = (sheet) => {
+      if (!sheet.isConnected) return;
+      const theme = parseInt(getComputedStyle(sheet).backgroundColor.slice(4), 10) < 128 ? "dark" : "light";
+      if (theme !== (state.own || themeNow())) picked(theme);
+    };
+    // Another pick while the sheet is up: it is the same sheet, turning to another colour.
+    const again = new MutationObserver((changes) => follow(changes[0].target));
     new MutationObserver((changes) => {
       const sheet = changes.flatMap((c) => [...c.addedNodes]).find((n) => n.dataset?.testid === "theme-fade");
-      if (sheet) picked(parseInt(getComputedStyle(sheet).backgroundColor.slice(4), 10) < 128 ? "dark" : "light");
+      if (!sheet) return;
+      follow(sheet);
+      again.disconnect();
+      again.observe(sheet, { attributes: true, attributeFilter: ["style"] });
     }).observe(app, { childList: true, subtree: true });
   }
   function stopApp() {
@@ -344,12 +355,21 @@ if (phone) {
     // What the phone should show may have changed while this picture was loading.
     if (img && img.src === picture().src) { latest++; put(img, false); } else paint();
   };
-  systemDark.addEventListener("change", () => { if (root.dataset.theme) return; showTheme(); if (state.app) startApp(); label(); paint(); });
+  systemDark.addEventListener("change", () => {
+    if (root.dataset.theme) return;
+    showTheme();
+    // An app that follows the device is left running, with whatever is being typed in it.
+    if (state.app && !state.follows) startApp();
+    state.own = "";
+    label();
+    paint();
+  });
 
-  // The app writes its settings where this page can see them.
+  // The app writes its settings where this page can see them. So does the app in another tab, which is not this one's business.
   addEventListener("storage", (ev) => {
-    if (ev.key !== SETTINGS || !ev.newValue || state.app !== "ready") return;
+    if (ev.key !== SETTINGS || !ev.newValue || state.app !== "ready" || document.hidden) return;
     const mode = JSON.parse(ev.newValue).state.themeMode;
+    state.follows = mode === "system";
     picked(mode === "system" ? systemTheme() : mode);
   });
 
