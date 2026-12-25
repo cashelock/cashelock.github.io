@@ -14,7 +14,7 @@ import re
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 LANGS = ["az", "en", "ru", "tr"]
 VIEWS = ["home", "add", "budgets", "analytics", "calendar"]
-ASSET_VERSION = "40"
+ASSET_VERSION = "41"
 # Public address. Only head tags that must be absolute use it. Change it here
 # if the site moves.
 SITE = "https://cashelock.github.io/"
@@ -291,14 +291,22 @@ def shell(t, all_t, r, title, desc, body, page=""):
 
 def demo_page():
     """What a new export of the demo lacks. Its typeface has no Cyrillic: a phone
-    fills in with Roboto and so does the demo. And it is a part of the site, not a
-    page of its own to be found in a search. Safe to run again."""
+    fills in with Roboto and so does the demo. It is a part of the site, not a page
+    of its own to be found in a search. And its colours are its own. Safe to run
+    again."""
     f = ROOT / "app" / "index.html"
     s = f.read_text(encoding="utf-8")
     if 'name="robots"' not in s:
         s = s.replace("</head>", '<meta name="robots" content="noindex"></head>', 1)
         f.write_text(s, encoding="utf-8", newline="\n")
         print("patched app/index.html: noindex")
+    if "demo-colours" not in s:
+        # Android can darken light pages by itself: the app has its own dark theme.
+        # And a switch that is on gets a green thumb in the web build, whatever the accent.
+        fix = ':root{color-scheme:only light}[role="switch"]:has(>input:checked)>div:nth-of-type(2){background-color:#fff!important}'
+        s = s.replace("</head>", f'<style id="demo-colours">{fix}</style></head>', 1)
+        f.write_text(s, encoding="utf-8", newline="\n")
+        print("patched app/index.html: colours")
     if "cyrillic-fallback" in s:
         return
     weights = {"400Regular": "400", "500Medium": "500", "600SemiBold": "600", "700Bold": "600"}

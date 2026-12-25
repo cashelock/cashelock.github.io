@@ -72,19 +72,28 @@ function prepareApp(theme, names) {
    A change goes over the page as the icon's three bars: dark rises, light lets it
    sink. The picture on the phone is loaded first, so page and phone turn together.
    The choice lasts until the tab is closed. */
-const PAPER = { light: "#f6f5fa", dark: "#0c0d0f" }, RISE = 760, LAG = 80;
+const PAPER = { light: "#f6f5fa", dark: "#0c0d0f" }, APP_PAPER = { light: "#f4f1ea", dark: "#0c0d0f" }, RISE = 760, LAG = 80;
 const systemTheme = () => (systemDark.matches ? "dark" : "light");
 const themeNow = () => root.dataset.theme || systemTheme();
 /** The phone, where there is one, adds its part of the change here. */
 const withTheme = { before: async () => {}, change: () => {} };
 /** asked: a theme chosen but not shown yet, while its picture loads. */
 let turns = 0, asked = "";
+/** What the browser's own bar stands over: the page, or the app when it covers the page. */
+let paper = PAPER;
 
 function showTheme() {
   $$("[data-theme-set]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.themeSet === themeNow())));
   $$("[data-theme-toggle]").forEach((b) => b.setAttribute("aria-pressed", String(themeNow() === "dark")));
   // The browser's own bar follows the system unless the visitor chose.
-  $$("meta[name=theme-color]").forEach((m) => { m.content = PAPER[root.dataset.theme || (m.media.includes("dark") ? "dark" : "light")]; });
+  $$("meta[name=theme-color]").forEach((m) => { m.content = paper[root.dataset.theme || (m.media.includes("dark") ? "dark" : "light")]; });
+}
+
+/** Choosing what the system has anyway is not a choice: the page goes on following it. */
+function keepTheme(theme) {
+  if (theme === systemTheme()) delete root.dataset.theme; else root.dataset.theme = theme;
+  try { sessionStorage.setItem("theme", root.dataset.theme || ""); } catch { /* storage is blocked: the choice lasts for this page */ }
+  showTheme();
 }
 
 /** The dark page cut to three round-topped bars, the right one tallest all the way, as in the icon. */
@@ -108,9 +117,7 @@ async function setTheme(theme, quiet = false) {
   if (theme === themeNow()) { asked = ""; return; }
   const change = () => {
     if (mine === turns) asked = "";
-    if (theme === systemTheme()) delete root.dataset.theme; else root.dataset.theme = theme;
-    try { sessionStorage.setItem("theme", root.dataset.theme || ""); } catch { /* storage is blocked: the choice lasts for this page */ }
-    showTheme();
+    keepTheme(theme);
     withTheme.change(picture);
   };
   if (quiet || !document.startViewTransition || document.hidden) { change(); return; }
@@ -213,8 +220,24 @@ if (phone) {
       if (page && !drawn && !(loadedAt && (!app || Date.now() - loadedAt > 12000))) return;
       clearInterval(waiting);
       state.app = drawn ? "ready" : "failed";
+      if (drawn) followSheet(app);
       label();
     }, 150);
+  }
+
+  /** A theme picked inside the app. When the app is all there is to see, it is the page's theme too. */
+  function picked(theme) {
+    state.own = theme;
+    if (full()) keepTheme(theme);
+    tint();
+  }
+  /** The app changes its colours under a sheet of the new page colour: the strip above
+      the screen goes with the sheet, not after it. */
+  function followSheet(app) {
+    new MutationObserver((changes) => {
+      const sheet = changes.flatMap((c) => [...c.addedNodes]).find((n) => n.dataset?.testid === "theme-fade");
+      if (sheet) picked(parseInt(getComputedStyle(sheet).backgroundColor.slice(4), 10) < 128 ? "dark" : "light");
+    }).observe(app, { childList: true, subtree: true });
   }
   function stopApp() {
     clearInterval(waiting);
@@ -237,6 +260,8 @@ if (phone) {
     wasLocked = state.locked;
     state.locked = false;
     phone.classList.add("full");
+    paper = APP_PAPER;
+    showTheme();
     rest(true);
     put(picture(), false);
     startApp();
@@ -246,6 +271,8 @@ if (phone) {
   function closeFull() {
     if (!full()) return;
     phone.classList.remove("full");
+    paper = PAPER;
+    showTheme();
     rest(false);
     stopApp();
     state.locked = wasLocked;
@@ -323,8 +350,7 @@ if (phone) {
   addEventListener("storage", (ev) => {
     if (ev.key !== SETTINGS || !ev.newValue || state.app !== "ready") return;
     const mode = JSON.parse(ev.newValue).state.themeMode;
-    state.own = mode === "system" ? systemTheme() : mode;
-    tint();
+    picked(mode === "system" ? systemTheme() : mode);
   });
 
   const fit = () => screen.style.setProperty("--fit", String(screen.clientWidth / 393));
